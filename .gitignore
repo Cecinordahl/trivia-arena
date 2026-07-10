@@ -1,0 +1,5 @@
+# OS
+.DS_Store
+
+# Local Gradle home (sandbox/dev-environment workaround, not needed on a normal machine)
+.gradle-home/
