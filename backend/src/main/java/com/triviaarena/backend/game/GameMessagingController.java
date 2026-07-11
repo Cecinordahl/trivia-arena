@@ -1,0 +1,34 @@
+package com.triviaarena.backend.game;
+
+import com.triviaarena.backend.room.RoomService;
+import org.springframework.messaging.handler.annotation.DestinationVariable;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
+import org.springframework.stereotype.Controller;
+
+@Controller
+public class GameMessagingController {
+
+    private final RoomService roomService;
+    private final GameService gameService;
+
+    public GameMessagingController(RoomService roomService, GameService gameService) {
+        this.roomService = roomService;
+        this.gameService = gameService;
+    }
+
+    @MessageMapping("/rooms/{code}/game/start")
+    public void start(@DestinationVariable String code, SimpMessageHeaderAccessor headerAccessor) {
+        roomService
+                .findBySessionId(headerAccessor.getSessionId())
+                .ifPresent(player -> gameService.startOrAdvance(code, player.getId()));
+    }
+
+    @MessageMapping("/rooms/{code}/game/answer")
+    public void answer(
+            @DestinationVariable String code, AnswerRequest request, SimpMessageHeaderAccessor headerAccessor) {
+        roomService
+                .findBySessionId(headerAccessor.getSessionId())
+                .ifPresent(player -> gameService.submitAnswer(code, player.getId(), request.optionIndex()));
+    }
+}

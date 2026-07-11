@@ -49,6 +49,13 @@ public class RoomService {
         return Optional.of(player);
     }
 
+    public Optional<Player> findBySessionId(String sessionId) {
+        return rooms.values().stream()
+                .flatMap(room -> room.getPlayers().values().stream())
+                .filter(player -> player.getSessionId().equals(sessionId))
+                .findFirst();
+    }
+
     public Optional<Room> removeBySessionId(String sessionId) {
         for (Room room : rooms.values()) {
             Iterator<Map.Entry<String, Player>> it = room.getPlayers().entrySet().iterator();
