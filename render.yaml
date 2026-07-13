@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: trivia-arena
+    env: docker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ALLOWED_ORIGIN_PATTERNS
+        value: http://localhost:*
