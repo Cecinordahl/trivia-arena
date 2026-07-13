@@ -52,7 +52,7 @@ class GameServiceTest {
 
     @Test
     void hostStartingGameBroadcastsInitialBoard() {
-        gameService.startGame(room.getCode(), host.getId());
+        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
 
         BoardMessage board = lastBoard();
         assertThat(board.categories()).isEqualTo(questionBank.categories());
@@ -64,14 +64,14 @@ class GameServiceTest {
 
     @Test
     void nonHostStartIsNoOp() {
-        gameService.startGame(room.getCode(), other.getId());
+        gameService.startGame(room.getCode(), other.getId(), GameService.DEFAULT_ANSWER_SECONDS);
 
         verifyNoInteractions(messagingTemplate);
     }
 
     @Test
     void onlyPickingTeamMaySelectACell() {
-        gameService.startGame(room.getCode(), host.getId());
+        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
 
         gameService.selectQuestion(room.getCode(), other.getId(), "Geography", 100);
         verify(messagingTemplate, org.mockito.Mockito.never())
@@ -83,7 +83,7 @@ class GameServiceTest {
 
     @Test
     void onlyPrimaryTeamMayAnswerDuringPrimaryWindow() {
-        gameService.startGame(room.getCode(), host.getId());
+        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
 
@@ -102,7 +102,7 @@ class GameServiceTest {
 
     @Test
     void wrongPrimaryAnswerOpensStealWindowAndOtherTeamCanWin() {
-        gameService.startGame(room.getCode(), host.getId());
+        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
         int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
@@ -128,7 +128,7 @@ class GameServiceTest {
 
     @Test
     void nobodyAnsweringCorrectlyLeavesControlWithOriginalTeam() {
-        gameService.startGame(room.getCode(), host.getId());
+        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
         int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
@@ -145,7 +145,7 @@ class GameServiceTest {
 
     @Test
     void timeoutDuringPrimaryWindowOpensStealWindow() {
-        gameService.startGame(room.getCode(), host.getId());
+        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
 
         gameService.endQuestion(room.getCode());
@@ -158,7 +158,7 @@ class GameServiceTest {
 
     @Test
     void timeoutDuringStealWindowEndsRoundWithNoWinnerAndIsIdempotent() {
-        gameService.startGame(room.getCode(), host.getId());
+        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
         int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
@@ -174,7 +174,7 @@ class GameServiceTest {
 
     @Test
     void exhaustingBoardFinishesGameWithCumulativeScore() {
-        gameService.startGame(room.getCode(), host.getId());
+        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
         int totalPoints = 0;
         for (String category : questionBank.categories()) {
             for (int points : questionBank.pointValues()) {
@@ -197,7 +197,7 @@ class GameServiceTest {
 
     @Test
     void selectingAlreadyUsedCellIsNoOp() {
-        gameService.startGame(room.getCode(), host.getId());
+        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
         gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
@@ -206,5 +206,15 @@ class GameServiceTest {
 
         verify(messagingTemplate, times(1))
                 .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), any(Object.class));
+    }
+
+    @Test
+    void requestedAnswerDurationIsClampedToAllowedRange() {
+        gameService.startGame(room.getCode(), host.getId(), 1);
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+
+        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate).convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), captor.capture());
+        assertThat(((QuestionMessage) captor.getValue()).durationSeconds()).isEqualTo(GameService.MIN_ANSWER_SECONDS);
     }
 }

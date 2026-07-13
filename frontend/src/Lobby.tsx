@@ -23,6 +23,15 @@ type LobbyProps = {
 type View = 'lobby' | 'board' | 'question' | 'results' | 'finished'
 
 const RESULTS_DISPLAY_MS = 4000
+const MIN_ANSWER_SECONDS = 10
+const MAX_ANSWER_SECONDS = 300
+const DEFAULT_ANSWER_SECONDS = 30
+
+function formatDuration(totalSeconds: number): string {
+  const minutes = Math.floor(totalSeconds / 60)
+  const seconds = totalSeconds % 60
+  return `${minutes}:${seconds.toString().padStart(2, '0')}`
+}
 
 function Lobby({ code, nickname, onLeave }: LobbyProps) {
   const [players, setPlayers] = useState<PlayerView[]>([])
@@ -31,6 +40,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
   const [question, setQuestion] = useState<QuestionMessage | null>(null)
   const [results, setResults] = useState<ResultsMessage | null>(null)
   const [teamInput, setTeamInput] = useState('')
+  const [answerSeconds, setAnswerSeconds] = useState(DEFAULT_ANSWER_SECONDS)
   const clientRef = useRef<Client | null>(null)
   const pendingBoardRef = useRef<BoardMessage | null>(null)
 
@@ -86,7 +96,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
   }
 
   function handleStart() {
-    if (clientRef.current) startGame(clientRef.current, code)
+    if (clientRef.current) startGame(clientRef.current, code, answerSeconds)
   }
 
   function handleSelect(category: string, points: number) {
@@ -130,6 +140,23 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
             </button>
             {myTeam && <p>Your team: {myTeam}</p>}
           </div>
+          {isHost && (
+            <div style={{ marginBottom: '1rem' }}>
+              <label>
+                Answer time: <strong>{formatDuration(answerSeconds)}</strong>
+                <br />
+                <input
+                  type="range"
+                  min={MIN_ANSWER_SECONDS}
+                  max={MAX_ANSWER_SECONDS}
+                  step={5}
+                  value={answerSeconds}
+                  onChange={(e) => setAnswerSeconds(Number(e.target.value))}
+                  style={{ width: '16rem' }}
+                />
+              </label>
+            </div>
+          )}
           {isHost && <button onClick={handleStart}>Start game</button>}
         </>
       )}

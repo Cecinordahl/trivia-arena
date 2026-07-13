@@ -10,9 +10,18 @@ type QuestionRoundProps = {
 
 function QuestionRound({ question, results, myTeam, onAnswer }: QuestionRoundProps) {
   const [selected, setSelected] = useState<number | null>(null)
+  const [secondsLeft, setSecondsLeft] = useState(question.durationSeconds)
 
   useEffect(() => {
     setSelected(null)
+  }, [question])
+
+  useEffect(() => {
+    setSecondsLeft(question.durationSeconds)
+    const interval = window.setInterval(() => {
+      setSecondsLeft((prev) => Math.max(0, prev - 1))
+    }, 1000)
+    return () => window.clearInterval(interval)
   }, [question])
 
   const canAnswer =
@@ -41,6 +50,9 @@ function QuestionRound({ question, results, myTeam, onAnswer }: QuestionRoundPro
             {question.stealPhase
               ? `Steal window! Any team except ${question.primaryTeam} can answer.`
               : `${question.primaryTeam} is answering...`}
+          </p>
+          <p style={{ fontSize: '1.5rem', fontWeight: 'bold', color: secondsLeft <= 5 ? 'crimson' : 'inherit' }}>
+            {String(secondsLeft).padStart(2, '0')}s
           </p>
           <p>{question.text}</p>
           <ul style={{ listStyle: 'none', padding: 0 }}>

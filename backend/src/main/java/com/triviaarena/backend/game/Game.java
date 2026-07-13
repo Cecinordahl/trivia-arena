@@ -10,6 +10,7 @@ import java.util.concurrent.ScheduledFuture;
 public class Game {
 
     private final String roomCode;
+    private final int answerDurationSeconds;
     private GamePhase phase = GamePhase.SELECTION;
     private final List<String> teamOrder;
     private final Map<String, Integer> teamScores = new HashMap<>();
@@ -21,15 +22,20 @@ public class Game {
     private final Set<String> attemptedTeams = new HashSet<>();
     private volatile ScheduledFuture<?> timeoutFuture;
 
-    public Game(String roomCode, List<String> teamOrder) {
+    public Game(String roomCode, List<String> teamOrder, int answerDurationSeconds) {
         this.roomCode = roomCode;
         this.teamOrder = teamOrder;
+        this.answerDurationSeconds = answerDurationSeconds;
         this.pickingTeam = teamOrder.isEmpty() ? null : teamOrder.get(0);
         teamOrder.forEach(team -> teamScores.put(team, 0));
     }
 
     public String getRoomCode() {
         return roomCode;
+    }
+
+    public int getAnswerDurationSeconds() {
+        return answerDurationSeconds;
     }
 
     public GamePhase getPhase() {

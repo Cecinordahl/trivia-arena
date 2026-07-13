@@ -17,8 +17,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class GameService {
 
-    static final int PRIMARY_WINDOW_SECONDS = 15;
-    static final int STEAL_WINDOW_SECONDS = 10;
+    static final int MIN_ANSWER_SECONDS = 10;
+    static final int MAX_ANSWER_SECONDS = 300;
+    static final int DEFAULT_ANSWER_SECONDS = 30;
 
     private final RoomService roomService;
     private final QuestionBank questionBank;
@@ -32,12 +33,13 @@ public class GameService {
         this.messagingTemplate = messagingTemplate;
     }
 
-    public void startGame(String code, String requestingPlayerId) {
+    public void startGame(String code, String requestingPlayerId, int requestedAnswerSeconds) {
         Room room = roomService.getRoom(code).orElse(null);
         if (room == null || !requestingPlayerId.equals(room.getHostPlayerId()) || games.containsKey(code)) {
             return;
         }
-        Game game = new Game(code, new ArrayList<>(room.getTeamOrder()));
+        int answerDurationSeconds = Math.max(MIN_ANSWER_SECONDS, Math.min(MAX_ANSWER_SECONDS, requestedAnswerSeconds));
+        Game game = new Game(code, new ArrayList<>(room.getTeamOrder()), answerDurationSeconds);
         games.put(code, game);
         broadcastBoard(code, game);
     }
@@ -72,7 +74,7 @@ public class GameService {
             game.setPhase(GamePhase.QUESTION);
             broadcastQuestion(code, game, false);
             game.setTimeoutFuture(
-                    scheduler.schedule(() -> endQuestion(code), PRIMARY_WINDOW_SECONDS, TimeUnit.SECONDS));
+                    scheduler.schedule(() -> endQuestion(code), game.getAnswerDurationSeconds(), TimeUnit.SECONDS));
         }
     }
 
@@ -135,8 +137,8 @@ public class GameService {
             if (otherTeamsExist) {
                 game.setStealOpen(true);
                 broadcastQuestion(code, game, true);
-                game.setTimeoutFuture(
-                        scheduler.schedule(() -> endQuestion(code), STEAL_WINDOW_SECONDS, TimeUnit.SECONDS));
+                game.setTimeoutFuture(scheduler.schedule(
+                        () -> endQuestion(code), game.getAnswerDurationSeconds(), TimeUnit.SECONDS));
             } else {
                 resolveRound(code, game, null);
             }
@@ -164,7 +166,6 @@ public class GameService {
 
     private void broadcastQuestion(String code, Game game, boolean stealPhase) {
         Question question = game.getCurrentQuestion();
-        int duration = stealPhase ? STEAL_WINDOW_SECONDS : PRIMARY_WINDOW_SECONDS;
         messagingTemplate.convertAndSend(
                 "/topic/rooms/" + code + "/question",
                 new QuestionMessage(
@@ -172,7 +173,7 @@ public class GameService {
                         question.points(),
                         question.text(),
                         question.options(),
-                        duration,
+                        game.getAnswerDurationSeconds(),
                         stealPhase,
                         game.getPrimaryTeam()));
     }

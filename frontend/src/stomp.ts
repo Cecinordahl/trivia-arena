@@ -96,8 +96,11 @@ export function joinTeam(client: Client, code: string, teamName: string): void {
   })
 }
 
-export function startGame(client: Client, code: string): void {
-  client.publish({ destination: `/app/rooms/${code}/game/start`, body: '{}' })
+export function startGame(client: Client, code: string, answerDurationSeconds: number): void {
+  client.publish({
+    destination: `/app/rooms/${code}/game/start`,
+    body: JSON.stringify({ answerDurationSeconds }),
+  })
 }
 
 export function selectQuestion(client: Client, code: string, category: string, points: number): void {

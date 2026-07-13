@@ -18,10 +18,11 @@ public class GameMessagingController {
     }
 
     @MessageMapping("/rooms/{code}/game/start")
-    public void start(@DestinationVariable String code, SimpMessageHeaderAccessor headerAccessor) {
+    public void start(
+            @DestinationVariable String code, StartGameRequest request, SimpMessageHeaderAccessor headerAccessor) {
         roomService
                 .findBySessionId(headerAccessor.getSessionId())
-                .ifPresent(player -> gameService.startGame(code, player.getId()));
+                .ifPresent(player -> gameService.startGame(code, player.getId(), request.answerDurationSeconds()));
     }
 
     @MessageMapping("/rooms/{code}/game/select")
