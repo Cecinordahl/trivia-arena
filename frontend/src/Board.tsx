@@ -15,7 +15,7 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
 
   return (
     <div>
-      <p>
+      <p className="board-turn">
         {board.pickingTeam ? (
           <>
             <strong>{board.pickingTeam}</strong>'s turn to pick{canPick ? ' — choose a square!' : ''}
@@ -24,13 +24,11 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
           'Waiting for teams to form...'
         )}
       </p>
-      <table style={{ borderCollapse: 'collapse', width: '100%' }}>
+      <table className="board-table">
         <thead>
           <tr>
             {board.categories.map((category) => (
-              <th key={category} style={{ padding: '0.5rem', border: '1px solid #ccc' }}>
-                {category}
-              </th>
+              <th key={category}>{category}</th>
             ))}
           </tr>
         </thead>
@@ -40,8 +38,8 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
               {board.categories.map((category) => {
                 const used = isUsed(category, points)
                 return (
-                  <td key={category} style={{ padding: '0.5rem', border: '1px solid #ccc', textAlign: 'center' }}>
-                    <button onClick={() => onSelect(category, points)} disabled={used || !canPick}>
+                  <td key={category}>
+                    <button className="board-cell" onClick={() => onSelect(category, points)} disabled={used || !canPick}>
                       {used ? '—' : points}
                     </button>
                   </td>
@@ -52,10 +50,11 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
         </tbody>
       </table>
       <h3>Scores</h3>
-      <ol>
+      <ol className="scoreboard">
         {board.scoreboard.map((entry) => (
           <li key={entry.teamName}>
-            {entry.teamName}: {entry.score}
+            <span>{entry.teamName}</span>
+            <span className="score">{entry.score}</span>
           </li>
         ))}
       </ol>

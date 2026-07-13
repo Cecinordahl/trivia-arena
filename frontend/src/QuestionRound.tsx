@@ -36,39 +36,45 @@ function QuestionRound({ question, results, myTeam, onAnswer }: QuestionRoundPro
 
   return (
     <div>
-      <h2>
-        {question.category} — {question.points}
+      <h2 className="question-header">
+        {question.category} — <span className="points">{question.points}</span>
       </h2>
       {results ? (
-        <>
+        <div className="results-banner">
           <p>Correct answer: {question.options[results.correctOptionIndex]}</p>
-          <p>{results.winningTeam ? `${results.winningTeam} won ${results.points} points!` : 'Nobody got it.'}</p>
-        </>
+          {results.winningTeam ? (
+            <p className="winner">{results.winningTeam} won {results.points} points!</p>
+          ) : (
+            <p className="no-winner">Nobody got it.</p>
+          )}
+        </div>
       ) : (
         <>
-          <p>
+          <p className="status-line">
             {question.stealPhase
               ? `Steal window! Any team except ${question.primaryTeam} can answer.`
               : `${question.primaryTeam} is answering...`}
           </p>
-          <p style={{ fontSize: '1.5rem', fontWeight: 'bold', color: secondsLeft <= 5 ? 'crimson' : 'inherit' }}>
-            {String(secondsLeft).padStart(2, '0')}s
-          </p>
-          <p>{question.text}</p>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
+          <p className={`countdown ${secondsLeft <= 5 ? 'low' : ''}`}>{String(secondsLeft).padStart(2, '0')}s</p>
+          <p className="question-text">{question.text}</p>
+          <ul className="options">
             {question.options.map((option, index) => (
               <li key={option}>
                 <button
                   onClick={() => handleAnswer(index)}
                   disabled={!canAnswer || selected !== null}
-                  style={{ fontWeight: selected === index ? 'bold' : 'normal' }}
+                  className={selected === index ? 'selected' : ''}
                 >
                   {option}
                 </button>
               </li>
             ))}
           </ul>
-          {!canAnswer && <p>Waiting for {question.stealPhase ? 'another team' : question.primaryTeam}...</p>}
+          {!canAnswer && (
+            <p className="status-line" style={{ marginTop: '1rem' }}>
+              Waiting for {question.stealPhase ? 'another team' : question.primaryTeam}...
+            </p>
+          )}
         </>
       )}
     </div>

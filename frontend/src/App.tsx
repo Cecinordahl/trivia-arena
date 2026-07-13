@@ -39,31 +39,37 @@ function App() {
   }
 
   return (
-    <main style={{ fontFamily: 'sans-serif', padding: '2rem' }}>
-      <h1>trivia-arena</h1>
-      <div style={{ marginBottom: '1rem' }}>
-        <label>
-          Nickname:{' '}
-          <input value={nickname} onChange={(e) => setNickname(e.target.value)} placeholder="Your name" />
-        </label>
+    <main className="app-shell">
+      <h1 className="title">Trivia Arena</h1>
+      <div className="card">
+        <div className="field">
+          <label htmlFor="nickname">Nickname</label>
+          <input
+            id="nickname"
+            value={nickname}
+            onChange={(e) => setNickname(e.target.value)}
+            placeholder="Your name"
+          />
+        </div>
+        <div className="row" style={{ marginBottom: '1rem' }}>
+          <button onClick={handleCreate} disabled={!nickname.trim()}>
+            Create room
+          </button>
+        </div>
+        <div className="row">
+          <input
+            value={joinCode}
+            onChange={(e) => setJoinCode(e.target.value)}
+            placeholder="Room code"
+            maxLength={4}
+            style={{ maxWidth: '10rem' }}
+          />
+          <button className="secondary" onClick={handleJoin} disabled={!nickname.trim() || !joinCode.trim()}>
+            Join room
+          </button>
+        </div>
+        {error && <p className="error-text" style={{ marginTop: '1rem' }}>{error}</p>}
       </div>
-      <div style={{ marginBottom: '1rem' }}>
-        <button onClick={handleCreate} disabled={!nickname.trim()}>
-          Create room
-        </button>
-      </div>
-      <div>
-        <input
-          value={joinCode}
-          onChange={(e) => setJoinCode(e.target.value)}
-          placeholder="Room code"
-          maxLength={4}
-        />
-        <button onClick={handleJoin} disabled={!nickname.trim() || !joinCode.trim()}>
-          Join room
-        </button>
-      </div>
-      {error && <p style={{ color: 'crimson' }}>{error}</p>}
     </main>
   )
 }

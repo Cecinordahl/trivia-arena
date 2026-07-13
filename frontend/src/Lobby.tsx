@@ -108,75 +108,87 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
   }
 
   return (
-    <main style={{ fontFamily: 'sans-serif', padding: '2rem' }}>
-      <h1>Room {code}</h1>
+    <main className="app-shell">
+      <h1 className="title">
+        Room <span className="room-code">{code}</span>
+      </h1>
 
       {view === 'lobby' && (
-        <>
-          <p>Players:</p>
-          <ul>
+        <div className="card">
+          <ul className="player-list">
             {players.map((player) => (
               <li key={player.id}>
-                {player.nickname}
-                {player.isHost ? ' (host)' : ''} — {player.teamName ?? 'no team yet'}
+                <span>{player.nickname}</span>
+                {player.isHost && <span className="chip host">Host</span>}
+                <span className="chip team">{player.teamName ?? 'No team yet'}</span>
               </li>
             ))}
             {players.length === 0 && <li>Connecting...</li>}
           </ul>
-          <div style={{ marginBottom: '1rem' }}>
-            <input
-              value={teamInput}
-              onChange={(e) => setTeamInput(e.target.value)}
-              placeholder={teams.length ? `Join a team, e.g. ${teams[0]}` : 'Create a team name'}
-              list="existing-teams"
-            />
-            <datalist id="existing-teams">
-              {teams.map((team) => (
-                <option key={team} value={team} />
-              ))}
-            </datalist>
-            <button onClick={handleJoinTeam} disabled={!teamInput.trim()}>
-              {myTeam ? 'Switch team' : 'Join team'}
-            </button>
+
+          <div className="field">
+            <label htmlFor="team-input">Team</label>
+            <div className="row">
+              <input
+                id="team-input"
+                value={teamInput}
+                onChange={(e) => setTeamInput(e.target.value)}
+                placeholder={teams.length ? `Join a team, e.g. ${teams[0]}` : 'Create a team name'}
+                list="existing-teams"
+              />
+              <datalist id="existing-teams">
+                {teams.map((team) => (
+                  <option key={team} value={team} />
+                ))}
+              </datalist>
+              <button className="secondary" onClick={handleJoinTeam} disabled={!teamInput.trim()}>
+                {myTeam ? 'Switch team' : 'Join team'}
+              </button>
+            </div>
             {myTeam && <p>Your team: {myTeam}</p>}
           </div>
+
           {isHost && (
-            <div style={{ marginBottom: '1rem' }}>
+            <div className="field">
               <label>
-                Answer time: <strong>{formatDuration(answerSeconds)}</strong>
-                <br />
-                <input
-                  type="range"
-                  min={MIN_ANSWER_SECONDS}
-                  max={MAX_ANSWER_SECONDS}
-                  step={5}
-                  value={answerSeconds}
-                  onChange={(e) => setAnswerSeconds(Number(e.target.value))}
-                  style={{ width: '16rem' }}
-                />
+                Answer time: <span className="slider-value">{formatDuration(answerSeconds)}</span>
               </label>
+              <input
+                type="range"
+                min={MIN_ANSWER_SECONDS}
+                max={MAX_ANSWER_SECONDS}
+                step={5}
+                value={answerSeconds}
+                onChange={(e) => setAnswerSeconds(Number(e.target.value))}
+              />
             </div>
           )}
           {isHost && <button onClick={handleStart}>Start game</button>}
-        </>
+        </div>
       )}
 
       {(view === 'board' || view === 'finished') && board && (
-        <Board board={board} myTeam={myTeam} onSelect={handleSelect} />
+        <div className="card">
+          <Board board={board} myTeam={myTeam} onSelect={handleSelect} />
+        </div>
       )}
 
       {(view === 'question' || view === 'results') && question && (
-        <QuestionRound
-          question={question}
-          results={view === 'results' ? results : null}
-          myTeam={myTeam}
-          onAnswer={handleAnswer}
-        />
+        <div className="card">
+          <QuestionRound
+            question={question}
+            results={view === 'results' ? results : null}
+            myTeam={myTeam}
+            onAnswer={handleAnswer}
+          />
+        </div>
       )}
 
-      {view === 'finished' && <h2>Game over!</h2>}
+      {view === 'finished' && <h2 className="game-over">Game over!</h2>}
 
-      <button onClick={onLeave}>Leave</button>
+      <button className="secondary" onClick={onLeave}>
+        Leave
+      </button>
     </main>
   )
 }
