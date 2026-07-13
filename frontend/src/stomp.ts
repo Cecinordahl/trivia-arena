@@ -4,6 +4,7 @@ export type PlayerView = {
   id: string
   nickname: string
   isHost: boolean
+  teamName: string | null
 }
 
 export type PlayerListResponse = {
@@ -11,30 +12,47 @@ export type PlayerListResponse = {
   players: PlayerView[]
 }
 
+export type TeamScore = {
+  teamName: string
+  score: number
+}
+
+export type BoardCell = {
+  category: string
+  points: number
+}
+
+export type BoardMessage = {
+  categories: string[]
+  pointValues: number[]
+  usedCells: BoardCell[]
+  pickingTeam: string | null
+  scoreboard: TeamScore[]
+  gameOver: boolean
+}
+
 export type QuestionMessage = {
-  questionIndex: number
-  totalQuestions: number
+  category: string
+  points: number
   text: string
   options: string[]
   durationSeconds: number
-}
-
-export type ScoreEntry = {
-  playerId: string
-  nickname: string
-  score: number
-  answeredCorrectly: boolean
+  stealPhase: boolean
+  primaryTeam: string
 }
 
 export type ResultsMessage = {
-  questionIndex: number
+  category: string
+  points: number
   correctOptionIndex: number
-  scoreboard: ScoreEntry[]
+  winningTeam: string | null
+  scoreboard: TeamScore[]
   gameOver: boolean
 }
 
 type RoomCallbacks = {
   onPlayers: (players: PlayerListResponse) => void
+  onBoard: (board: BoardMessage) => void
   onQuestion: (question: QuestionMessage) => void
   onResults: (results: ResultsMessage) => void
 }
@@ -52,6 +70,9 @@ export function connectToRoom(code: string, nickname: string, callbacks: RoomCal
       client.subscribe(`/topic/rooms/${code}/players`, (message) => {
         callbacks.onPlayers(JSON.parse(message.body) as PlayerListResponse)
       })
+      client.subscribe(`/topic/rooms/${code}/board`, (message) => {
+        callbacks.onBoard(JSON.parse(message.body) as BoardMessage)
+      })
       client.subscribe(`/topic/rooms/${code}/question`, (message) => {
         callbacks.onQuestion(JSON.parse(message.body) as QuestionMessage)
       })
@@ -68,8 +89,22 @@ export function connectToRoom(code: string, nickname: string, callbacks: RoomCal
   return client
 }
 
-export function startOrAdvanceGame(client: Client, code: string): void {
+export function joinTeam(client: Client, code: string, teamName: string): void {
+  client.publish({
+    destination: `/app/rooms/${code}/team`,
+    body: JSON.stringify({ teamName }),
+  })
+}
+
+export function startGame(client: Client, code: string): void {
   client.publish({ destination: `/app/rooms/${code}/game/start`, body: '{}' })
+}
+
+export function selectQuestion(client: Client, code: string, category: string, points: number): void {
+  client.publish({
+    destination: `/app/rooms/${code}/game/select`,
+    body: JSON.stringify({ category, points }),
+  })
 }
 
 export function submitAnswer(client: Client, code: string, optionIndex: number): void {

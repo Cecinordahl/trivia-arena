@@ -21,7 +21,15 @@ public class GameMessagingController {
     public void start(@DestinationVariable String code, SimpMessageHeaderAccessor headerAccessor) {
         roomService
                 .findBySessionId(headerAccessor.getSessionId())
-                .ifPresent(player -> gameService.startOrAdvance(code, player.getId()));
+                .ifPresent(player -> gameService.startGame(code, player.getId()));
+    }
+
+    @MessageMapping("/rooms/{code}/game/select")
+    public void select(
+            @DestinationVariable String code, SelectRequest request, SimpMessageHeaderAccessor headerAccessor) {
+        roomService
+                .findBySessionId(headerAccessor.getSessionId())
+                .ifPresent(player -> gameService.selectQuestion(code, player.getId(), request.category(), request.points()));
     }
 
     @MessageMapping("/rooms/{code}/game/answer")

@@ -49,6 +49,21 @@ public class RoomService {
         return Optional.of(player);
     }
 
+    public Optional<Room> setTeam(String code, String playerId, String teamName) {
+        Room room = rooms.get(code);
+        if (room == null) {
+            return Optional.empty();
+        }
+        Player player = room.getPlayers().get(playerId);
+        String trimmed = teamName == null ? "" : teamName.trim();
+        if (player == null || trimmed.isEmpty()) {
+            return Optional.empty();
+        }
+        room.getTeamOrder().addIfAbsent(trimmed);
+        player.setTeamName(trimmed);
+        return Optional.of(room);
+    }
+
     public Optional<Player> findBySessionId(String sessionId) {
         return rooms.values().stream()
                 .flatMap(room -> room.getPlayers().values().stream())

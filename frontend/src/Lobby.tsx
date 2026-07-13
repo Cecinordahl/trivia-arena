@@ -1,13 +1,18 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   connectToRoom,
-  startOrAdvanceGame,
+  joinTeam,
+  startGame,
+  selectQuestion,
   submitAnswer,
   type PlayerView,
+  type BoardMessage,
   type QuestionMessage,
   type ResultsMessage,
 } from './stomp'
 import type { Client } from '@stomp/stompjs'
+import Board from './Board'
+import QuestionRound from './QuestionRound'
 
 type LobbyProps = {
   code: string
@@ -15,28 +20,49 @@ type LobbyProps = {
   onLeave: () => void
 }
 
-type Phase = 'lobby' | 'question' | 'results' | 'finished'
+type View = 'lobby' | 'board' | 'question' | 'results' | 'finished'
+
+const RESULTS_DISPLAY_MS = 4000
 
 function Lobby({ code, nickname, onLeave }: LobbyProps) {
   const [players, setPlayers] = useState<PlayerView[]>([])
-  const [phase, setPhase] = useState<Phase>('lobby')
+  const [view, setView] = useState<View>('lobby')
+  const [board, setBoard] = useState<BoardMessage | null>(null)
   const [question, setQuestion] = useState<QuestionMessage | null>(null)
   const [results, setResults] = useState<ResultsMessage | null>(null)
-  const [selectedOption, setSelectedOption] = useState<number | null>(null)
+  const [teamInput, setTeamInput] = useState('')
   const clientRef = useRef<Client | null>(null)
+  const pendingBoardRef = useRef<BoardMessage | null>(null)
 
   useEffect(() => {
     const client = connectToRoom(code, nickname, {
       onPlayers: (list) => setPlayers(list.players),
+      onBoard: (b) => {
+        setView((prevView) => {
+          if (prevView === 'results') {
+            pendingBoardRef.current = b
+            return prevView
+          }
+          setBoard(b)
+          return b.gameOver ? 'finished' : 'board'
+        })
+      },
       onQuestion: (q) => {
         setQuestion(q)
         setResults(null)
-        setSelectedOption(null)
-        setPhase('question')
+        setView('question')
       },
       onResults: (r) => {
         setResults(r)
-        setPhase(r.gameOver ? 'finished' : 'results')
+        setView('results')
+        window.setTimeout(() => {
+          if (pendingBoardRef.current) {
+            const nextBoard = pendingBoardRef.current
+            pendingBoardRef.current = null
+            setBoard(nextBoard)
+            setView(nextBoard.gameOver ? 'finished' : 'board')
+          }
+        }, RESULTS_DISPLAY_MS)
       },
     })
     clientRef.current = client
@@ -46,81 +72,82 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
     }
   }, [code, nickname])
 
-  const isHost = players.find((player) => player.nickname === nickname)?.isHost ?? false
+  const me = players.find((player) => player.nickname === nickname)
+  const isHost = me?.isHost ?? false
+  const myTeam = me?.teamName ?? null
+  const teams = Array.from(new Set(players.map((p) => p.teamName).filter((t): t is string => t !== null)))
 
-  function handleStartOrAdvance() {
-    if (clientRef.current) startOrAdvanceGame(clientRef.current, code)
+  function handleJoinTeam() {
+    const name = teamInput.trim()
+    if (clientRef.current && name) {
+      joinTeam(clientRef.current, code, name)
+      setTeamInput('')
+    }
+  }
+
+  function handleStart() {
+    if (clientRef.current) startGame(clientRef.current, code)
+  }
+
+  function handleSelect(category: string, points: number) {
+    if (clientRef.current) selectQuestion(clientRef.current, code, category, points)
   }
 
   function handleAnswer(optionIndex: number) {
-    if (clientRef.current && selectedOption === null) {
-      setSelectedOption(optionIndex)
-      submitAnswer(clientRef.current, code, optionIndex)
-    }
+    if (clientRef.current) submitAnswer(clientRef.current, code, optionIndex)
   }
 
   return (
     <main style={{ fontFamily: 'sans-serif', padding: '2rem' }}>
       <h1>Room {code}</h1>
 
-      {phase === 'lobby' && (
+      {view === 'lobby' && (
         <>
           <p>Players:</p>
           <ul>
             {players.map((player) => (
               <li key={player.id}>
                 {player.nickname}
-                {player.isHost ? ' (host)' : ''}
+                {player.isHost ? ' (host)' : ''} — {player.teamName ?? 'no team yet'}
               </li>
             ))}
             {players.length === 0 && <li>Connecting...</li>}
           </ul>
-          {isHost && <button onClick={handleStartOrAdvance}>Start game</button>}
-        </>
-      )}
-
-      {phase === 'question' && question && (
-        <>
-          <p>
-            Question {question.questionIndex + 1} of {question.totalQuestions}
-          </p>
-          <h2>{question.text}</h2>
-          <ul style={{ listStyle: 'none', padding: 0 }}>
-            {question.options.map((option, index) => (
-              <li key={option}>
-                <button
-                  onClick={() => handleAnswer(index)}
-                  disabled={selectedOption !== null}
-                  style={{ fontWeight: selectedOption === index ? 'bold' : 'normal' }}
-                >
-                  {option}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </>
-      )}
-
-      {(phase === 'results' || phase === 'finished') && results && (
-        <>
-          <h2>{phase === 'finished' ? 'Game over' : 'Results'}</h2>
-          {phase === 'results' && (
-            <p>Correct answer: {question?.options[results.correctOptionIndex]}</p>
-          )}
-          <ol>
-            {results.scoreboard.map((entry) => (
-              <li key={entry.playerId}>
-                {entry.nickname}: {entry.score}
-              </li>
-            ))}
-          </ol>
-          {isHost && phase === 'results' && (
-            <button onClick={handleStartOrAdvance}>
-              {results.questionIndex + 1 >= (question?.totalQuestions ?? 0) ? 'See final results' : 'Next question'}
+          <div style={{ marginBottom: '1rem' }}>
+            <input
+              value={teamInput}
+              onChange={(e) => setTeamInput(e.target.value)}
+              placeholder={teams.length ? `Join a team, e.g. ${teams[0]}` : 'Create a team name'}
+              list="existing-teams"
+            />
+            <datalist id="existing-teams">
+              {teams.map((team) => (
+                <option key={team} value={team} />
+              ))}
+            </datalist>
+            <button onClick={handleJoinTeam} disabled={!teamInput.trim()}>
+              {myTeam ? 'Switch team' : 'Join team'}
             </button>
-          )}
+            {myTeam && <p>Your team: {myTeam}</p>}
+          </div>
+          {isHost && <button onClick={handleStart}>Start game</button>}
         </>
       )}
+
+      {(view === 'board' || view === 'finished') && board && (
+        <Board board={board} myTeam={myTeam} onSelect={handleSelect} />
+      )}
+
+      {(view === 'question' || view === 'results') && question && (
+        <QuestionRound
+          question={question}
+          results={view === 'results' ? results : null}
+          myTeam={myTeam}
+          onAnswer={handleAnswer}
+        />
+      )}
+
+      {view === 'finished' && <h2>Game over!</h2>}
 
       <button onClick={onLeave}>Leave</button>
     </main>

@@ -5,6 +5,7 @@ public class Player {
     private final String id;
     private final String nickname;
     private final String sessionId;
+    private volatile String teamName;
 
     public Player(String id, String nickname, String sessionId) {
         this.id = id;
@@ -22,5 +23,13 @@ public class Player {
 
     public String getSessionId() {
         return sessionId;
+    }
+
+    public String getTeamName() {
+        return teamName;
+    }
+
+    public void setTeamName(String teamName) {
+        this.teamName = teamName;
     }
 }

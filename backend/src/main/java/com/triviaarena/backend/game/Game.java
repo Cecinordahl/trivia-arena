@@ -1,33 +1,35 @@
 package com.triviaarena.backend.game;
 
 import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.ScheduledFuture;
 
 public class Game {
 
     private final String roomCode;
-    private int currentIndex = -1;
-    // RESULTS (not QUESTION) so submitAnswer no-ops before the host has started the game.
-    private GamePhase phase = GamePhase.RESULTS;
-    private final Map<String, Integer> scores = new HashMap<>();
-    private final Map<String, Integer> currentAnswers = new HashMap<>();
+    private GamePhase phase = GamePhase.SELECTION;
+    private final List<String> teamOrder;
+    private final Map<String, Integer> teamScores = new HashMap<>();
+    private final Set<BoardCell> usedCells = new HashSet<>();
+    private String pickingTeam;
+    private Question currentQuestion;
+    private String primaryTeam;
+    private boolean stealOpen;
+    private final Set<String> attemptedTeams = new HashSet<>();
     private volatile ScheduledFuture<?> timeoutFuture;
 
-    public Game(String roomCode) {
+    public Game(String roomCode, List<String> teamOrder) {
         this.roomCode = roomCode;
+        this.teamOrder = teamOrder;
+        this.pickingTeam = teamOrder.isEmpty() ? null : teamOrder.get(0);
+        teamOrder.forEach(team -> teamScores.put(team, 0));
     }
 
     public String getRoomCode() {
         return roomCode;
-    }
-
-    public int getCurrentIndex() {
-        return currentIndex;
-    }
-
-    public void setCurrentIndex(int currentIndex) {
-        this.currentIndex = currentIndex;
     }
 
     public GamePhase getPhase() {
@@ -38,12 +40,52 @@ public class Game {
         this.phase = phase;
     }
 
-    public Map<String, Integer> getScores() {
-        return scores;
+    public List<String> getTeamOrder() {
+        return teamOrder;
     }
 
-    public Map<String, Integer> getCurrentAnswers() {
-        return currentAnswers;
+    public Map<String, Integer> getTeamScores() {
+        return teamScores;
+    }
+
+    public Set<BoardCell> getUsedCells() {
+        return usedCells;
+    }
+
+    public String getPickingTeam() {
+        return pickingTeam;
+    }
+
+    public void setPickingTeam(String pickingTeam) {
+        this.pickingTeam = pickingTeam;
+    }
+
+    public Question getCurrentQuestion() {
+        return currentQuestion;
+    }
+
+    public void setCurrentQuestion(Question currentQuestion) {
+        this.currentQuestion = currentQuestion;
+    }
+
+    public String getPrimaryTeam() {
+        return primaryTeam;
+    }
+
+    public void setPrimaryTeam(String primaryTeam) {
+        this.primaryTeam = primaryTeam;
+    }
+
+    public boolean isStealOpen() {
+        return stealOpen;
+    }
+
+    public void setStealOpen(boolean stealOpen) {
+        this.stealOpen = stealOpen;
+    }
+
+    public Set<String> getAttemptedTeams() {
+        return attemptedTeams;
     }
 
     public ScheduledFuture<?> getTimeoutFuture() {

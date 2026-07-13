@@ -55,4 +55,27 @@ class RoomServiceTest {
 
         assertThat(roomService.removeBySessionId("unknown")).isEmpty();
     }
+
+    @Test
+    void setTeamAssignsPlayerAndRecordsTeamOrder() {
+        Room room = roomService.createRoom();
+        Player alice = roomService.joinRoom(room.getCode(), "alice", "session-1").orElseThrow();
+        Player bob = roomService.joinRoom(room.getCode(), "bob", "session-2").orElseThrow();
+
+        roomService.setTeam(room.getCode(), alice.getId(), "  Red Team  ");
+        roomService.setTeam(room.getCode(), bob.getId(), "Blue Team");
+
+        assertThat(alice.getTeamName()).isEqualTo("Red Team");
+        assertThat(room.getTeamOrder()).containsExactly("Red Team", "Blue Team");
+    }
+
+    @Test
+    void setTeamIgnoresBlankNameAndUnknownRoom() {
+        Room room = roomService.createRoom();
+        Player alice = roomService.joinRoom(room.getCode(), "alice", "session-1").orElseThrow();
+
+        assertThat(roomService.setTeam(room.getCode(), alice.getId(), "   ")).isEmpty();
+        assertThat(roomService.setTeam("NOPE", alice.getId(), "Red Team")).isEmpty();
+        assertThat(alice.getTeamName()).isNull();
+    }
 }

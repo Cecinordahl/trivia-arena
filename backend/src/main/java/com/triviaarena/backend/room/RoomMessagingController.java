@@ -26,6 +26,15 @@ public class RoomMessagingController {
         roomService.joinRoom(code, request.nickname(), sessionId).ifPresent(player -> broadcastPlayers(code));
     }
 
+    @MessageMapping("/rooms/{code}/team")
+    public void setTeam(@DestinationVariable String code, TeamRequest request, SimpMessageHeaderAccessor headerAccessor) {
+        roomService
+                .findBySessionId(headerAccessor.getSessionId())
+                .ifPresent(player -> roomService
+                        .setTeam(code, player.getId(), request.teamName())
+                        .ifPresent(room -> broadcastPlayers(code)));
+    }
+
     @EventListener
     public void onSessionDisconnect(SessionDisconnectEvent event) {
         SimpMessageHeaderAccessor headerAccessor = SimpMessageHeaderAccessor.wrap(event.getMessage());

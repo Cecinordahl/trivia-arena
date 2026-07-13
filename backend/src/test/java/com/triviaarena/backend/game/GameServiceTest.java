@@ -1,9 +1,9 @@
 package com.triviaarena.backend.game;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
@@ -32,105 +32,179 @@ class GameServiceTest {
         room = roomService.createRoom();
         host = roomService.joinRoom(room.getCode(), "alice", "session-1").orElseThrow();
         other = roomService.joinRoom(room.getCode(), "bob", "session-2").orElseThrow();
+        roomService.setTeam(room.getCode(), host.getId(), "Red");
+        roomService.setTeam(room.getCode(), other.getId(), "Blue");
+    }
+
+    private BoardMessage lastBoard() {
+        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate, org.mockito.Mockito.atLeastOnce())
+                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/board"), captor.capture());
+        return (BoardMessage) captor.getAllValues().get(captor.getAllValues().size() - 1);
+    }
+
+    private ResultsMessage lastResults() {
+        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate, org.mockito.Mockito.atLeastOnce())
+                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/results"), captor.capture());
+        return (ResultsMessage) captor.getAllValues().get(captor.getAllValues().size() - 1);
     }
 
     @Test
-    void hostStartingGameBroadcastsFirstQuestion() {
-        gameService.startOrAdvance(room.getCode(), host.getId());
+    void hostStartingGameBroadcastsInitialBoard() {
+        gameService.startGame(room.getCode(), host.getId());
 
-        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
-        verify(messagingTemplate).convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), captor.capture());
-        QuestionMessage message = (QuestionMessage) captor.getValue();
-        assertThat(message.questionIndex()).isEqualTo(0);
-        assertThat(message.text()).isEqualTo(questionBank.get(0).text());
-        assertThat(message.options()).isEqualTo(questionBank.get(0).options());
+        BoardMessage board = lastBoard();
+        assertThat(board.categories()).isEqualTo(questionBank.categories());
+        assertThat(board.pointValues()).isEqualTo(questionBank.pointValues());
+        assertThat(board.usedCells()).isEmpty();
+        assertThat(board.pickingTeam()).isEqualTo("Red");
+        assertThat(board.gameOver()).isFalse();
     }
 
     @Test
     void nonHostStartIsNoOp() {
-        gameService.startOrAdvance(room.getCode(), other.getId());
+        gameService.startGame(room.getCode(), other.getId());
 
         verifyNoInteractions(messagingTemplate);
     }
 
     @Test
-    void allPlayersAnsweringEndsQuestionImmediatelyWithCorrectScores() {
-        gameService.startOrAdvance(room.getCode(), host.getId());
-        Question question = questionBank.get(0);
-        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+    void onlyPickingTeamMaySelectACell() {
+        gameService.startGame(room.getCode(), host.getId());
 
-        gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
-        gameService.submitAnswer(room.getCode(), other.getId(), wrongIndex);
+        gameService.selectQuestion(room.getCode(), other.getId(), "Geography", 100);
+        verify(messagingTemplate, org.mockito.Mockito.never())
+                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), any(Object.class));
 
-        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
-        verify(messagingTemplate).convertAndSend(eq("/topic/rooms/" + room.getCode() + "/results"), captor.capture());
-        ResultsMessage results = (ResultsMessage) captor.getValue();
-        assertThat(results.gameOver()).isFalse();
-        assertThat(results.scoreboard())
-                .anySatisfy(entry -> {
-                    assertThat(entry.playerId()).isEqualTo(host.getId());
-                    assertThat(entry.score()).isEqualTo(GameService.POINTS_PER_CORRECT_ANSWER);
-                    assertThat(entry.answeredCorrectly()).isTrue();
-                })
-                .anySatisfy(entry -> {
-                    assertThat(entry.playerId()).isEqualTo(other.getId());
-                    assertThat(entry.score()).isZero();
-                    assertThat(entry.answeredCorrectly()).isFalse();
-                });
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+        verify(messagingTemplate).convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), any(Object.class));
     }
 
     @Test
-    void duplicateAnswerFromSamePlayerIsIgnored() {
-        gameService.startOrAdvance(room.getCode(), host.getId());
-        Question question = questionBank.get(0);
-        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+    void onlyPrimaryTeamMayAnswerDuringPrimaryWindow() {
+        gameService.startGame(room.getCode(), host.getId());
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+        Question question = questionBank.find("Geography", 100).orElseThrow();
+
+        gameService.submitAnswer(room.getCode(), other.getId(), question.correctOptionIndex());
+        verify(messagingTemplate, org.mockito.Mockito.never())
+                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/results"), any(Object.class));
 
         gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
-        gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
-        verify(messagingTemplate, never())
-                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/results"), org.mockito.ArgumentMatchers.any(Object.class));
-
-        gameService.submitAnswer(room.getCode(), other.getId(), wrongIndex);
-
-        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
-        verify(messagingTemplate).convertAndSend(eq("/topic/rooms/" + room.getCode() + "/results"), captor.capture());
-        ResultsMessage results = (ResultsMessage) captor.getValue();
+        ResultsMessage results = lastResults();
+        assertThat(results.winningTeam()).isEqualTo("Red");
         assertThat(results.scoreboard())
-                .filteredOn(entry -> entry.playerId().equals(host.getId()))
+                .filteredOn(entry -> entry.teamName().equals("Red"))
                 .singleElement()
-                .satisfies(entry -> assertThat(entry.score()).isEqualTo(GameService.POINTS_PER_CORRECT_ANSWER));
+                .satisfies(entry -> assertThat(entry.score()).isEqualTo(100));
     }
 
     @Test
-    void endQuestionCalledDirectlySimulatesTimeoutAndIsIdempotent() {
-        gameService.startOrAdvance(room.getCode(), host.getId());
+    void wrongPrimaryAnswerOpensStealWindowAndOtherTeamCanWin() {
+        gameService.startGame(room.getCode(), host.getId());
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+        Question question = questionBank.find("Geography", 100).orElseThrow();
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+
+        gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
+        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate, times(2))
+                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), captor.capture());
+        QuestionMessage stealMessage = (QuestionMessage) captor.getAllValues().get(1);
+        assertThat(stealMessage.stealPhase()).isTrue();
+
+        // The primary team can't steal from itself.
+        gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
+        verify(messagingTemplate, org.mockito.Mockito.never())
+                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/results"), any(Object.class));
+
+        gameService.submitAnswer(room.getCode(), other.getId(), question.correctOptionIndex());
+        ResultsMessage results = lastResults();
+        assertThat(results.winningTeam()).isEqualTo("Blue");
+        BoardMessage board = lastBoard();
+        assertThat(board.pickingTeam()).isEqualTo("Blue");
+    }
+
+    @Test
+    void nobodyAnsweringCorrectlyLeavesControlWithOriginalTeam() {
+        gameService.startGame(room.getCode(), host.getId());
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+        Question question = questionBank.find("Geography", 100).orElseThrow();
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+
+        gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
+        gameService.submitAnswer(room.getCode(), other.getId(), wrongIndex);
+
+        ResultsMessage results = lastResults();
+        assertThat(results.winningTeam()).isNull();
+        BoardMessage board = lastBoard();
+        assertThat(board.pickingTeam()).isEqualTo("Red");
+        assertThat(board.usedCells()).containsExactly(new BoardCell("Geography", 100));
+    }
+
+    @Test
+    void timeoutDuringPrimaryWindowOpensStealWindow() {
+        gameService.startGame(room.getCode(), host.getId());
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+
+        gameService.endQuestion(room.getCode());
+
+        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate, times(2))
+                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), captor.capture());
+        assertThat(((QuestionMessage) captor.getAllValues().get(1)).stealPhase()).isTrue();
+    }
+
+    @Test
+    void timeoutDuringStealWindowEndsRoundWithNoWinnerAndIsIdempotent() {
+        gameService.startGame(room.getCode(), host.getId());
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+        Question question = questionBank.find("Geography", 100).orElseThrow();
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+        gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
 
         gameService.endQuestion(room.getCode());
         gameService.endQuestion(room.getCode());
 
         verify(messagingTemplate, times(1))
-                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/results"), org.mockito.ArgumentMatchers.any(Object.class));
+                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/results"), any(Object.class));
+        assertThat(lastResults().winningTeam()).isNull();
     }
 
     @Test
-    void advancingPastLastQuestionFinishesGameWithCumulativeScore() {
-        String code = room.getCode();
-        for (int i = 0; i < questionBank.size(); i++) {
-            gameService.startOrAdvance(code, host.getId());
-            Question question = questionBank.get(i);
-            gameService.submitAnswer(code, host.getId(), question.correctOptionIndex());
-            gameService.submitAnswer(code, other.getId(), question.correctOptionIndex());
+    void exhaustingBoardFinishesGameWithCumulativeScore() {
+        gameService.startGame(room.getCode(), host.getId());
+        int totalPoints = 0;
+        for (String category : questionBank.categories()) {
+            for (int points : questionBank.pointValues()) {
+                gameService.selectQuestion(room.getCode(), host.getId(), category, points);
+                Question question = questionBank.find(category, points).orElseThrow();
+                gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
+                totalPoints += points;
+            }
         }
 
-        gameService.startOrAdvance(code, host.getId());
+        int expectedTotal = totalPoints;
+        BoardMessage board = lastBoard();
+        assertThat(board.gameOver()).isTrue();
+        assertThat(board.usedCells()).hasSize(questionBank.totalCells());
+        assertThat(board.scoreboard())
+                .filteredOn(entry -> entry.teamName().equals("Red"))
+                .singleElement()
+                .satisfies(entry -> assertThat(entry.score()).isEqualTo(expectedTotal));
+    }
 
-        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
-        verify(messagingTemplate, times(questionBank.size() + 1))
-                .convertAndSend(eq("/topic/rooms/" + code + "/results"), captor.capture());
-        ResultsMessage finalResults = (ResultsMessage) captor.getAllValues().get(captor.getAllValues().size() - 1);
-        assertThat(finalResults.gameOver()).isTrue();
-        assertThat(finalResults.scoreboard())
-                .allSatisfy(entry ->
-                        assertThat(entry.score()).isEqualTo(questionBank.size() * GameService.POINTS_PER_CORRECT_ANSWER));
+    @Test
+    void selectingAlreadyUsedCellIsNoOp() {
+        gameService.startGame(room.getCode(), host.getId());
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+        Question question = questionBank.find("Geography", 100).orElseThrow();
+        gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
+
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+
+        verify(messagingTemplate, times(1))
+                .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), any(Object.class));
     }
 }
