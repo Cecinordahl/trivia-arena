@@ -24,31 +24,37 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
           'Waiting for teams to form...'
         )}
       </p>
-      <table className="board-table">
-        <thead>
-          <tr>
-            {board.categories.map((category) => (
-              <th key={category}>{category}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {board.pointValues.map((points) => (
-            <tr key={points}>
-              {board.categories.map((category) => {
-                const used = isUsed(category, points)
-                return (
-                  <td key={category}>
-                    <button className="board-cell" onClick={() => onSelect(category, points)} disabled={used || !canPick}>
-                      {used ? '—' : points}
-                    </button>
-                  </td>
-                )
-              })}
+      <div className="board-scroll">
+        <table className="board-table">
+          <thead>
+            <tr>
+              {board.categories.map((category) => (
+                <th key={category}>{category}</th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {board.pointValues.map((points) => (
+              <tr key={points}>
+                {board.categories.map((category) => {
+                  const used = isUsed(category, points)
+                  return (
+                    <td key={category}>
+                      <button
+                        className="board-cell"
+                        onClick={() => onSelect(category, points)}
+                        disabled={used || !canPick}
+                      >
+                        {used ? '—' : points}
+                      </button>
+                    </td>
+                  )
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
       <h3>Scores</h3>
       <ol className="scoreboard">
         {board.scoreboard.map((entry) => (

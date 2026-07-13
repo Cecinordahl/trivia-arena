@@ -228,20 +228,33 @@ input[type='range'] {
   color: var(--gold);
 }
 
+.board-scroll {
+  overflow-x: auto;
+  margin: 0 -1.5rem;
+  padding: 0 1.5rem;
+}
+
 .board-table {
   width: 100%;
+  min-width: max-content;
   border-collapse: separate;
   border-spacing: 6px;
   table-layout: fixed;
 }
 
+.board-table th,
+.board-table td {
+  width: 92px;
+}
+
 .board-table th {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   padding-bottom: 0.4rem;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .board-cell {
