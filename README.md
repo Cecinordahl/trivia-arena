@@ -1,0 +1,58 @@
+# Trivia Arena
+
+A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a shared board; teams join a room, buzz in on questions across 12 categories, and can steal points on missed answers.
+
+## How it works
+
+- **Host** creates a room, organizes players into teams, and starts the game from a lobby.
+- **Board** shows 12 categories x 5 point values (100–500). Whoever's turn it is picks a question.
+- **Question round** reveals a multiple-choice question with a host-configurable countdown timer.
+- **Scoring** — a correct answer awards the team points; a wrong or missed answer opens a steal opportunity for the other team.
+- State (rooms, teams, board, scores) is pushed to all connected clients in real time over WebSocket/STOMP.
+
+## Stack
+
+- **Backend** — Java 25, Spring Boot 3 (Web + WebSocket), Gradle
+- **Frontend** — React 19, TypeScript, Vite, `@stomp/stompjs`
+- **Deploy** — single Docker image (frontend built and served as static assets from the Spring Boot backend), configured for Render via `render.yaml`
+
+## Running locally
+
+### Backend
+
+```bash
+cd backend
+./gradlew bootRun
+```
+
+Runs on `http://localhost:8080`.
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Runs on Vite's dev server and connects to the backend over WebSocket at `localhost:8080`.
+
+## Running with Docker
+
+```bash
+docker build -t trivia-arena .
+docker run -p 8080:8080 trivia-arena
+```
+
+This builds the frontend, copies it into the Spring Boot backend's static resources, and serves everything from a single JAR on port 8080.
+
+## Configuration
+
+| Env var | Purpose | Default |
+|---|---|---|
+| `PORT` | Server port | `8080` |
+| `APP_ALLOWED_ORIGIN_PATTERNS` | Allowed CORS/WebSocket origin patterns | `http://localhost:*` |
+
+## License
+
+All rights reserved — see [LICENSE](LICENSE). Source is viewable for portfolio purposes only; no permission is granted to copy, modify, or distribute it.
