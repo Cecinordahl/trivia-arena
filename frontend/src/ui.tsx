@@ -1,0 +1,66 @@
+import { useState, type ReactNode } from 'react'
+
+const CATEGORY_ICONS: Record<string, string> = {
+  Geography: '🌍',
+  Science: '🔬',
+  History: '🏛️',
+  'Movies & TV': '🎬',
+  Sports: '⚽',
+  Music: '🎵',
+  'Food & Drink': '🍕',
+  Literature: '📚',
+  Technology: '💻',
+  'Art & Architecture': '🎨',
+  Mythology: '🐉',
+  Animals: '🦊',
+}
+
+export function categoryIcon(category: string): string {
+  return CATEGORY_ICONS[category] ?? '❓'
+}
+
+const AVATAR_COLORS = ['#7fa6e0', '#e59a7a', '#8cc49a', '#c99ae0', '#e8c25a', '#6fc3c9', '#e58fae', '#a3a8d6']
+
+export function Avatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md' }) {
+  let hash = 0
+  for (const ch of name) hash = (hash * 31 + ch.charCodeAt(0)) >>> 0
+  return (
+    <span className={`avatar avatar-${size}`} style={{ background: AVATAR_COLORS[hash % AVATAR_COLORS.length] }} aria-hidden>
+      {name.trim().charAt(0).toUpperCase() || '?'}
+    </span>
+  )
+}
+
+export function Title({ children }: { children: ReactNode }) {
+  return (
+    <h1 className="title">
+      <span className="sparkle sparkle-left" aria-hidden>
+        ✦
+      </span>
+      {children}
+      <span className="sparkle sparkle-right" aria-hidden>
+        ✦
+      </span>
+    </h1>
+  )
+}
+
+export function CopyButton({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false)
+  return (
+    <button
+      type="button"
+      className="icon-button"
+      aria-label="Copy code"
+      title={copied ? 'Copied!' : 'Copy code'}
+      onClick={() => {
+        void navigator.clipboard?.writeText(text).then(() => {
+          setCopied(true)
+          window.setTimeout(() => setCopied(false), 1500)
+        })
+      }}
+    >
+      {copied ? '✓' : '⧉'}
+    </button>
+  )
+}

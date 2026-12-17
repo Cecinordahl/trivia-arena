@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { PlayerView, RoomState, TeamView } from './stomp'
+import { Avatar, CopyButton } from './ui'
 
 const MIN_ANSWER_SECONDS = 10
 const MAX_ANSWER_SECONDS = 300
@@ -130,16 +131,18 @@ function WaitingStage({ state, me, answerSeconds, onAnswerSecondsChange, actions
     <div className="card">
       <p className="share">
         Share this code: <span className="room-code">{state.roomCode}</span>
+        <CopyButton text={state.roomCode} />
       </p>
       {isTeams && (
         <p className="progress">
-          <strong>{playing.length}</strong> of <strong>{state.expectedPlayers}</strong> players have joined
+          <span aria-hidden>👥</span> <strong>{playing.length}</strong> of <strong>{state.expectedPlayers}</strong> players have joined
         </p>
       )}
 
       <ul className="player-list">
         {state.players.map((player) => (
           <li key={player.id}>
+            <Avatar name={player.nickname} />
             <PlayerName player={player} />
             {player.isHost && <span className="chip host">Host</span>}
             {!player.playing && <span className="chip">Not playing</span>}
@@ -180,7 +183,7 @@ function WaitingStage({ state, me, answerSeconds, onAnswerSecondsChange, actions
             />
           ) : (
             <p className="hint">
-              Waiting for players to join...{' '}
+              Waiting for players to join... <span aria-hidden>⏳</span>{' '}
               <button className="link" onClick={() => setEditingCount(true)}>
                 Change number of players
               </button>
@@ -265,6 +268,7 @@ function TeamCard({
       <ul className="member-list">
         {members.map((member) => (
           <li key={member.id}>
+            <Avatar name={member.nickname} size="sm" />
             <PlayerName player={member} />
             {member.id === team.captainId && <span className="chip host">Captain</span>}
             {member.id === me?.id && <span className="chip team">You</span>}

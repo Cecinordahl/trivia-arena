@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { QuestionMessage, ResultsMessage } from './stomp'
+import { categoryIcon } from './ui'
 
 type QuestionRoundProps = {
   question: QuestionMessage
@@ -37,13 +38,16 @@ function QuestionRound({ question, results, myTeam, onAnswer }: QuestionRoundPro
   return (
     <div>
       <h2 className="question-header">
-        {question.category} — <span className="points">{question.points}</span>
+        <span aria-hidden>{categoryIcon(question.category)}</span> {question.category} —{' '}
+        <span className="points">{question.points}</span>
       </h2>
       {results ? (
         <div className="results-banner">
-          <p>Correct answer: {question.options[results.correctOptionIndex]}</p>
+          <p>
+            Correct answer: <strong>{question.options[results.correctOptionIndex]}</strong> <span className="check">✓</span>
+          </p>
           {results.winningTeam ? (
-            <p className="winner">{results.winningTeam} won {results.points} points!</p>
+            <p className="winner">✨ {results.winningTeam} won {results.points} points! 🪙</p>
           ) : (
             <p className="no-winner">Nobody got it.</p>
           )}

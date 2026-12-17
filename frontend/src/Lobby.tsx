@@ -18,6 +18,7 @@ import type { Client } from '@stomp/stompjs'
 import Board from './Board'
 import QuestionRound from './QuestionRound'
 import Setup, { type SetupActions } from './Setup'
+import { Avatar, Title } from './ui'
 
 type LobbyProps = {
   code: string
@@ -104,10 +105,10 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
 
   return (
     <main className="app-shell">
-      <h1 className="title">{roomState?.gameName ?? 'Trivia Arena'}</h1>
+      <Title>{roomState?.gameName ?? 'Trivia Arena'}</Title>
       {myTeam && view !== 'lobby' && (
         <p className="playing-as">
-          Playing as <strong>{myTeam}</strong>
+          <Avatar name={myTeam} size="sm" /> Playing as <strong>{myTeam}</strong>
         </p>
       )}
 
@@ -145,7 +146,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
 
       {view === 'finished' && <h2 className="game-over">Game over!</h2>}
 
-      <button className="secondary" onClick={onLeave}>
+      <button className="danger" onClick={onLeave}>
         Leave
       </button>
     </main>
