@@ -52,7 +52,7 @@ function QuestionRound({ question, results, myTeam, onAnswer }: QuestionRoundPro
         <>
           <p className="status-line">
             {question.stealPhase
-              ? `Steal window! Any team except ${question.primaryTeam} can answer.`
+              ? `Steal! Anyone except ${question.primaryTeam} can answer.`
               : `${question.primaryTeam} is answering...`}
           </p>
           <p className={`countdown ${secondsLeft <= 5 ? 'low' : ''}`}>{String(secondsLeft).padStart(2, '0')}s</p>
@@ -72,7 +72,7 @@ function QuestionRound({ question, results, myTeam, onAnswer }: QuestionRoundPro
           </ul>
           {!canAnswer && (
             <p className="status-line" style={{ marginTop: '1rem' }}>
-              Waiting for {question.stealPhase ? 'another team' : question.primaryTeam}...
+              Waiting for {question.stealPhase ? 'the others' : question.primaryTeam}...
             </p>
           )}
         </>

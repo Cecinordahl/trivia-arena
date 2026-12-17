@@ -8,9 +8,12 @@ import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
+import com.triviaarena.backend.room.GameMode;
 import com.triviaarena.backend.room.Player;
 import com.triviaarena.backend.room.Room;
 import com.triviaarena.backend.room.RoomService;
+import com.triviaarena.backend.room.RoomSettings;
+import com.triviaarena.backend.room.TeamAssignment;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -29,11 +32,15 @@ class GameServiceTest {
 
     @BeforeEach
     void setUp() {
-        room = roomService.createRoom();
+        room = roomService.createRoom(
+                new RoomSettings("Quiz night", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL));
         host = roomService.joinRoom(room.getCode(), "alice", "session-1").orElseThrow();
         other = roomService.joinRoom(room.getCode(), "bob", "session-2").orElseThrow();
-        roomService.setTeam(room.getCode(), host.getId(), "Red");
-        roomService.setTeam(room.getCode(), other.getId(), "Blue");
+        roomService.confirmPlayers(room.getCode(), host.getId());
+        roomService.assignPlayer(room.getCode(), host.getId(), host.getId(), 1);
+        roomService.assignPlayer(room.getCode(), host.getId(), other.getId(), 2);
+        roomService.renameTeam(room.getCode(), host.getId(), 1, "Red");
+        roomService.renameTeam(room.getCode(), other.getId(), 2, "Blue");
     }
 
     private BoardMessage lastBoard() {
@@ -216,5 +223,34 @@ class GameServiceTest {
         ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
         verify(messagingTemplate).convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), captor.capture());
         assertThat(((QuestionMessage) captor.getValue()).durationSeconds()).isEqualTo(GameService.MIN_ANSWER_SECONDS);
+    }
+
+    @Test
+    void singleModeUsesPlayerNamesAndSkipsHostWhoOnlyHosts() {
+        Room solo = roomService.createRoom(new RoomSettings("Solo", GameMode.SINGLE, false, 0, 0, null));
+        Player soloHost = roomService.joinRoom(solo.getCode(), "host", "s-1").orElseThrow();
+        roomService.joinRoom(solo.getCode(), "carol", "s-2").orElseThrow();
+        roomService.joinRoom(solo.getCode(), "dave", "s-3").orElseThrow();
+
+        assertThat(gameService.startGame(solo.getCode(), soloHost.getId(), 30)).isTrue();
+
+        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate).convertAndSend(eq("/topic/rooms/" + solo.getCode() + "/board"), captor.capture());
+        BoardMessage board = (BoardMessage) captor.getValue();
+        assertThat(board.scoreboard()).extracting(TeamScore::teamName).containsExactlyInAnyOrder("carol", "dave");
+        assertThat(board.pickingTeam()).isEqualTo("carol");
+        assertThat(roomService.joinRoom(solo.getCode(), "erin", "s-4")).isEmpty();
+    }
+
+    @Test
+    void teamsGameCannotStartBeforeTeamsAreSetUp() {
+        Room fresh = roomService.createRoom(
+                new RoomSettings("Fresh", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL));
+        Player freshHost = roomService.joinRoom(fresh.getCode(), "host", "f-1").orElseThrow();
+        roomService.joinRoom(fresh.getCode(), "zed", "f-2").orElseThrow();
+
+        assertThat(gameService.startGame(fresh.getCode(), freshHost.getId(), 30)).isFalse();
+        roomService.confirmPlayers(fresh.getCode(), freshHost.getId());
+        assertThat(gameService.startGame(fresh.getCode(), freshHost.getId(), 30)).isFalse();
     }
 }

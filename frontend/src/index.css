@@ -88,6 +88,8 @@ p {
 }
 
 input[type='text'],
+input[type='number'],
+select,
 input:not([type]) {
   background: var(--bg);
   border: 1px solid var(--panel-border);
@@ -392,4 +394,244 @@ input[type='range'] {
 .game-over {
   text-align: center;
   color: var(--gold);
+}
+
+/* ---------- Landing ---------- */
+
+.landing {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+}
+
+.landing-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.75rem 1.5rem;
+  font-size: 1.35rem;
+}
+
+.landing-option span,
+.choice-option span {
+  font-size: 0.9rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* ---------- Forms ---------- */
+
+fieldset.choice {
+  border: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+fieldset.choice legend {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.4rem;
+}
+
+.choice-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0.6rem;
+}
+
+.choice-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  text-align: left;
+  background: var(--bg);
+  border: 1px solid var(--panel-border);
+  color: var(--text);
+}
+
+.choice-option:hover:not(:disabled) {
+  background: var(--bg);
+  border-color: var(--accent);
+}
+
+.choice-option.selected,
+.choice-option.selected:hover:not(:disabled) {
+  background: var(--used-cell);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 1px var(--gold);
+}
+
+.field-row {
+  align-items: flex-start;
+}
+
+.field-row .field {
+  flex: 1 1 140px;
+}
+
+.form-actions {
+  justify-content: space-between;
+  margin-top: 0.5rem;
+}
+
+.code-input {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 1.5rem !important;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  max-width: 12rem;
+}
+
+.number-input {
+  max-width: 6rem;
+}
+
+.inline-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+button.link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--accent-hover);
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+button.link:hover:not(:disabled) {
+  background: none;
+  color: var(--gold);
+}
+
+.hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
+}
+
+.center {
+  text-align: center;
+}
+
+/* ---------- Lobby ---------- */
+
+.share {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-weight: 600;
+}
+
+.progress {
+  font-size: 1.1rem;
+}
+
+.progress strong {
+  color: var(--gold);
+}
+
+.disconnected {
+  opacity: 0.5;
+  text-decoration: line-through;
+}
+
+.callout {
+  border: 1px solid var(--gold);
+  background: rgba(255, 210, 63, 0.08);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+}
+
+.host-panel {
+  border-top: 1px solid var(--panel-border);
+  padding-top: 1rem;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.team-card {
+  background: var(--bg);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+
+.team-card.mine {
+  border-color: var(--gold);
+}
+
+.team-card.unassigned {
+  border-style: dashed;
+  margin-top: 1rem;
+}
+
+.team-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.team-card h3 {
+  color: var(--gold);
+  overflow-wrap: anywhere;
+}
+
+.rename-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.member-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.member-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.team-select {
+  margin-left: auto;
+  width: auto !important;
+  padding: 0.3rem 0.5rem !important;
+  font-size: 0.85rem !important;
+}
+
+.playing-as {
+  text-align: center;
+  color: var(--text-muted);
+  margin-top: -1.25rem;
+}
+
+.playing-as strong {
+  color: var(--gold);
+}
+
+.host-panel:first-child {
+  border-top: none;
+  padding-top: 0;
 }

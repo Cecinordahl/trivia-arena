@@ -1,6 +1,6 @@
 package com.triviaarena.backend.room;
 
-import java.util.Optional;
+import java.util.function.Predicate;
 import org.springframework.context.event.EventListener;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -21,31 +21,57 @@ public class RoomMessagingController {
     }
 
     @MessageMapping("/rooms/{code}/join")
-    public void join(@DestinationVariable String code, JoinRequest request, SimpMessageHeaderAccessor headerAccessor) {
-        String sessionId = headerAccessor.getSessionId();
-        roomService.joinRoom(code, request.nickname(), sessionId).ifPresent(player -> broadcastPlayers(code));
+    public void join(@DestinationVariable String code, JoinRequest request, SimpMessageHeaderAccessor headers) {
+        roomService.joinRoom(code, request.nickname(), headers.getSessionId()).ifPresent(player -> broadcastState(code));
     }
 
-    @MessageMapping("/rooms/{code}/team")
-    public void setTeam(@DestinationVariable String code, TeamRequest request, SimpMessageHeaderAccessor headerAccessor) {
-        roomService
-                .findBySessionId(headerAccessor.getSessionId())
-                .ifPresent(player -> roomService
-                        .setTeam(code, player.getId(), request.teamName())
-                        .ifPresent(room -> broadcastPlayers(code)));
+    @MessageMapping("/rooms/{code}/expected-players")
+    public void setExpectedPlayers(
+            @DestinationVariable String code, ExpectedPlayersRequest request, SimpMessageHeaderAccessor headers) {
+        asPlayer(code, headers, playerId -> roomService.setExpectedPlayers(code, playerId, request.count()));
+    }
+
+    @MessageMapping("/rooms/{code}/confirm-players")
+    public void confirmPlayers(@DestinationVariable String code, SimpMessageHeaderAccessor headers) {
+        asPlayer(code, headers, playerId -> roomService.confirmPlayers(code, playerId));
+    }
+
+    @MessageMapping("/rooms/{code}/shuffle")
+    public void shuffle(@DestinationVariable String code, SimpMessageHeaderAccessor headers) {
+        asPlayer(code, headers, playerId -> roomService.shuffleTeams(code, playerId));
+    }
+
+    @MessageMapping("/rooms/{code}/assign")
+    public void assign(@DestinationVariable String code, AssignTeamRequest request, SimpMessageHeaderAccessor headers) {
+        asPlayer(code, headers,
+                playerId -> roomService.assignPlayer(code, playerId, request.playerId(), request.teamNumber()));
+    }
+
+    @MessageMapping("/rooms/{code}/rename-team")
+    public void renameTeam(
+            @DestinationVariable String code, RenameTeamRequest request, SimpMessageHeaderAccessor headers) {
+        asPlayer(code, headers,
+                playerId -> roomService.renameTeam(code, playerId, request.teamNumber(), request.name()));
     }
 
     @EventListener
     public void onSessionDisconnect(SessionDisconnectEvent event) {
-        SimpMessageHeaderAccessor headerAccessor = SimpMessageHeaderAccessor.wrap(event.getMessage());
-        Optional<Room> room = roomService.removeBySessionId(headerAccessor.getSessionId());
-        room.ifPresent(r -> broadcastPlayers(r.getCode()));
+        SimpMessageHeaderAccessor headers = SimpMessageHeaderAccessor.wrap(event.getMessage());
+        roomService.handleDisconnect(headers.getSessionId()).ifPresent(room -> broadcastState(room.getCode()));
     }
 
-    private void broadcastPlayers(String code) {
+    /** Runs the action as the player behind this connection and broadcasts the room if it changed. */
+    private void asPlayer(String code, SimpMessageHeaderAccessor headers, Predicate<String> action) {
+        roomService
+                .findBySessionId(headers.getSessionId())
+                .filter(player -> action.test(player.getId()))
+                .ifPresent(player -> broadcastState(code));
+    }
+
+    public void broadcastState(String code) {
         roomService
                 .getRoom(code)
                 .ifPresent(room -> messagingTemplate.convertAndSend(
-                        "/topic/rooms/" + code + "/players", PlayerListResponse.of(room)));
+                        "/topic/rooms/" + code + "/state", RoomStateResponse.of(room)));
     }
 }

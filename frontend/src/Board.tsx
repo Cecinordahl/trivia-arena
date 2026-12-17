@@ -21,7 +21,7 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
             <strong>{board.pickingTeam}</strong>'s turn to pick{canPick ? ' — choose a square!' : ''}
           </>
         ) : (
-          'Waiting for teams to form...'
+          'Waiting for players...'
         )}
       </p>
       <div className="board-scroll">

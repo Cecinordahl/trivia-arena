@@ -1,7 +1,9 @@
 package com.triviaarena.backend.room;
 
 import java.security.SecureRandom;
-import java.util.Iterator;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.UUID;
@@ -11,6 +13,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class RoomService {
 
+    static final int MAX_NICKNAME_LENGTH = 20;
+    static final int MAX_TEAM_NAME_LENGTH = 24;
+
     // Excludes visually ambiguous characters (0/O, 1/I).
     private static final String CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
     private static final int CODE_LENGTH = 4;
@@ -18,12 +23,12 @@ public class RoomService {
     private final Map<String, Room> rooms = new ConcurrentHashMap<>();
     private final SecureRandom random = new SecureRandom();
 
-    public Room createRoom() {
+    public Room createRoom(RoomSettings settings) {
         String code;
         Room room;
         do {
             code = generateCode();
-            room = new Room(code);
+            room = new Room(code, settings);
         } while (rooms.putIfAbsent(code, room) != null);
         return room;
     }
@@ -36,57 +41,222 @@ public class RoomService {
         return Optional.ofNullable(rooms.get(code));
     }
 
+    public JoinCheck checkJoin(String code, String nickname) {
+        Room room = rooms.get(code);
+        if (room == null) {
+            return JoinCheck.NOT_FOUND;
+        }
+        synchronized (room) {
+            return check(room, normalize(nickname));
+        }
+    }
+
+    /**
+     * The first player becomes the host. A player whose connection dropped can come back under the same name, even
+     * after joining has closed.
+     */
     public Optional<Player> joinRoom(String code, String nickname, String sessionId) {
         Room room = rooms.get(code);
         if (room == null) {
             return Optional.empty();
         }
-        Player player = new Player(UUID.randomUUID().toString(), nickname, sessionId);
-        room.getPlayers().put(player.getId(), player);
-        if (room.getHostPlayerId() == null) {
-            room.setHostPlayerId(player.getId());
+        String name = normalize(nickname);
+        synchronized (room) {
+            if (check(room, name) != JoinCheck.OK) {
+                return Optional.empty();
+            }
+            Optional<Player> returning = findByName(room, name);
+            if (returning.isPresent()) {
+                returning.get().reconnect(sessionId);
+                return returning;
+            }
+            boolean isHost = room.getHostPlayerId() == null;
+            boolean playing = !isHost || room.getSettings().hostPlays();
+            Player player = new Player(UUID.randomUUID().toString(), name, sessionId, playing, room.nextSequence());
+            room.getPlayers().put(player.getId(), player);
+            if (isHost) {
+                room.setHostPlayerId(player.getId());
+            }
+            return Optional.of(player);
         }
-        return Optional.of(player);
     }
 
-    public Optional<Room> setTeam(String code, String playerId, String teamName) {
+    /** Host only, while players are joining in teams mode. */
+    public boolean setExpectedPlayers(String code, String hostId, int count) {
+        return withTeamsRoom(code, hostId, LobbyStage.WAITING, room -> {
+            if (count < room.getSettings().teamCount() || count > RoomSettings.MAX_PLAYERS) {
+                return false;
+            }
+            room.setExpectedPlayers(count);
+            return true;
+        });
+    }
+
+    /**
+     * Host confirms that everyone has joined. Closes joining and moves on to teams; with random assignment the
+     * players are shuffled onto teams now, so the order people joined in decides nothing.
+     */
+    public boolean confirmPlayers(String code, String hostId) {
+        return withTeamsRoom(code, hostId, LobbyStage.WAITING, room -> {
+            int playing = room.playingPlayers().size();
+            if (playing < room.getExpectedPlayers() || playing < room.getSettings().teamCount()) {
+                return false;
+            }
+            room.setStage(LobbyStage.TEAMS);
+            if (room.getSettings().assignment() == TeamAssignment.RANDOM) {
+                shuffle(room);
+            }
+            return true;
+        });
+    }
+
+    /** Host only, random assignment: deal the players onto teams again. */
+    public boolean shuffleTeams(String code, String hostId) {
+        return withTeamsRoom(code, hostId, LobbyStage.TEAMS, room -> {
+            if (room.getSettings().assignment() != TeamAssignment.RANDOM) {
+                return false;
+            }
+            shuffle(room);
+            return true;
+        });
+    }
+
+    /** Host only, manual assignment. A null team number takes the player off their team. */
+    public boolean assignPlayer(String code, String hostId, String playerId, Integer teamNumber) {
+        return withTeamsRoom(code, hostId, LobbyStage.TEAMS, room -> {
+            Player player = room.getPlayers().get(playerId);
+            if (room.getSettings().assignment() != TeamAssignment.MANUAL
+                    || player == null
+                    || !player.isPlaying()
+                    || (teamNumber != null && room.team(teamNumber).isEmpty())) {
+                return false;
+            }
+            assign(room, player, teamNumber);
+            return true;
+        });
+    }
+
+    /** Only a team's captain may rename it, and only before the game starts. Names must be unique. */
+    public boolean renameTeam(String code, String playerId, int teamNumber, String name) {
         Room room = rooms.get(code);
         if (room == null) {
-            return Optional.empty();
+            return false;
         }
-        Player player = room.getPlayers().get(playerId);
-        String trimmed = teamName == null ? "" : teamName.trim();
-        if (player == null || trimmed.isEmpty()) {
-            return Optional.empty();
+        String trimmed = normalize(name);
+        synchronized (room) {
+            Team team = room.team(teamNumber).orElse(null);
+            if (room.getStage() != LobbyStage.TEAMS
+                    || team == null
+                    || !playerId.equals(team.getCaptainPlayerId())
+                    || trimmed.isEmpty()
+                    || trimmed.length() > MAX_TEAM_NAME_LENGTH
+                    || room.getTeams().stream()
+                            .anyMatch(t -> t != team && t.getName().equalsIgnoreCase(trimmed))) {
+                return false;
+            }
+            team.setName(trimmed);
+            return true;
         }
-        room.getTeamOrder().addIfAbsent(trimmed);
-        player.setTeamName(trimmed);
-        return Optional.of(room);
     }
 
     public Optional<Player> findBySessionId(String sessionId) {
         return rooms.values().stream()
                 .flatMap(room -> room.getPlayers().values().stream())
-                .filter(player -> player.getSessionId().equals(sessionId))
+                .filter(player -> sessionId.equals(player.getSessionId()))
                 .findFirst();
     }
 
-    public Optional<Room> removeBySessionId(String sessionId) {
+    /**
+     * While players are joining, someone who leaves is removed. The host, and anyone once joining has closed, is
+     * only marked as disconnected so they can come back under the same name.
+     */
+    public Optional<Room> handleDisconnect(String sessionId) {
         for (Room room : rooms.values()) {
-            Iterator<Map.Entry<String, Player>> it = room.getPlayers().entrySet().iterator();
-            while (it.hasNext()) {
-                Map.Entry<String, Player> entry = it.next();
-                if (entry.getValue().getSessionId().equals(sessionId)) {
-                    it.remove();
-                    if (entry.getKey().equals(room.getHostPlayerId())) {
-                        room.setHostPlayerId(
-                                room.getPlayers().values().stream().findFirst().map(Player::getId).orElse(null));
+            synchronized (room) {
+                for (Player player : room.getPlayers().values()) {
+                    if (!sessionId.equals(player.getSessionId())) {
+                        continue;
+                    }
+                    if (room.getStage() == LobbyStage.WAITING && !player.getId().equals(room.getHostPlayerId())) {
+                        room.getPlayers().remove(player.getId());
+                    } else {
+                        player.markDisconnected();
                     }
                     return Optional.of(room);
                 }
             }
         }
         return Optional.empty();
+    }
+
+    private JoinCheck check(Room room, String name) {
+        if (name.isEmpty() || name.length() > MAX_NICKNAME_LENGTH) {
+            return JoinCheck.INVALID_NAME;
+        }
+        Optional<Player> existing = findByName(room, name);
+        if (existing.isPresent()) {
+            return existing.get().isConnected() ? JoinCheck.NAME_TAKEN : JoinCheck.OK;
+        }
+        return room.getStage() == LobbyStage.WAITING ? JoinCheck.OK : JoinCheck.LOCKED;
+    }
+
+    private Optional<Player> findByName(Room room, String name) {
+        return room.getPlayers().values().stream()
+                .filter(p -> p.getNickname().equalsIgnoreCase(name))
+                .findFirst();
+    }
+
+    private boolean withTeamsRoom(
+            String code, String hostId, LobbyStage stage, java.util.function.Predicate<Room> action) {
+        Room room = rooms.get(code);
+        if (room == null) {
+            return false;
+        }
+        synchronized (room) {
+            if (room.getSettings().mode() != GameMode.TEAMS
+                    || room.getStage() != stage
+                    || !hostId.equals(room.getHostPlayerId())) {
+                return false;
+            }
+            return action.test(room);
+        }
+    }
+
+    /** Must hold the room's monitor. The first player dealt onto each team becomes its captain. */
+    private void shuffle(Room room) {
+        List<Player> players = new ArrayList<>(room.playingPlayers());
+        Collections.shuffle(players, random);
+        room.getTeams().forEach(team -> team.setCaptainPlayerId(null));
+        players.forEach(player -> player.assignTeam(null, 0));
+        int teamCount = room.getTeams().size();
+        for (int i = 0; i < players.size(); i++) {
+            assign(room, players.get(i), (i % teamCount) + 1);
+        }
+    }
+
+    /** Must hold the room's monitor. Keeps each team's captain as the earliest player put on it. */
+    private void assign(Room room, Player player, Integer teamNumber) {
+        Integer previous = player.getTeamNumber();
+        player.assignTeam(teamNumber, room.nextSequence());
+        if (previous != null && !previous.equals(teamNumber)) {
+            room.team(previous).ifPresent(team -> {
+                if (player.getId().equals(team.getCaptainPlayerId())) {
+                    List<Player> members = room.membersOf(previous);
+                    team.setCaptainPlayerId(members.isEmpty() ? null : members.getFirst().getId());
+                }
+            });
+        }
+        if (teamNumber != null) {
+            room.team(teamNumber).ifPresent(team -> {
+                if (team.getCaptainPlayerId() == null) {
+                    team.setCaptainPlayerId(player.getId());
+                }
+            });
+        }
+    }
+
+    private static String normalize(String value) {
+        return value == null ? "" : value.trim();
     }
 
     private String generateCode() {

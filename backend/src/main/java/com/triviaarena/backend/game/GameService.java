@@ -1,5 +1,6 @@
 package com.triviaarena.backend.game;
 
+import com.triviaarena.backend.room.LobbyStage;
 import com.triviaarena.backend.room.Player;
 import com.triviaarena.backend.room.Room;
 import com.triviaarena.backend.room.RoomService;
@@ -33,15 +34,25 @@ public class GameService {
         this.messagingTemplate = messagingTemplate;
     }
 
-    public void startGame(String code, String requestingPlayerId, int requestedAnswerSeconds) {
+    /** Returns true if the game started. */
+    public boolean startGame(String code, String requestingPlayerId, int requestedAnswerSeconds) {
         Room room = roomService.getRoom(code).orElse(null);
-        if (room == null || !requestingPlayerId.equals(room.getHostPlayerId()) || games.containsKey(code)) {
-            return;
+        if (room == null) {
+            return false;
         }
-        int answerDurationSeconds = Math.max(MIN_ANSWER_SECONDS, Math.min(MAX_ANSWER_SECONDS, requestedAnswerSeconds));
-        Game game = new Game(code, new ArrayList<>(room.getTeamOrder()), answerDurationSeconds);
-        games.put(code, game);
+        Game game;
+        synchronized (room) {
+            if (!requestingPlayerId.equals(room.getHostPlayerId()) || games.containsKey(code) || !room.isReadyToStart()) {
+                return false;
+            }
+            int answerDurationSeconds =
+                    Math.max(MIN_ANSWER_SECONDS, Math.min(MAX_ANSWER_SECONDS, requestedAnswerSeconds));
+            game = new Game(code, new ArrayList<>(room.competitorNames()), answerDurationSeconds);
+            games.put(code, game);
+            room.setStage(LobbyStage.STARTED);
+        }
         broadcastBoard(code, game);
+        return true;
     }
 
     public void selectQuestion(String code, String playerId, String category, int points) {
@@ -51,11 +62,12 @@ public class GameService {
             return;
         }
         Player player = room.getPlayers().get(playerId);
-        if (player == null || player.getTeamName() == null) {
+        String team = player == null ? null : room.teamNameOf(player);
+        if (team == null) {
             return;
         }
         synchronized (game) {
-            if (game.getPhase() != GamePhase.SELECTION || !player.getTeamName().equals(game.getPickingTeam())) {
+            if (game.getPhase() != GamePhase.SELECTION || !team.equals(game.getPickingTeam())) {
                 return;
             }
             BoardCell cell = new BoardCell(category, points);
@@ -68,7 +80,7 @@ public class GameService {
             }
             game.getUsedCells().add(cell);
             game.setCurrentQuestion(question);
-            game.setPrimaryTeam(player.getTeamName());
+            game.setPrimaryTeam(team);
             game.getAttemptedTeams().clear();
             game.setStealOpen(false);
             game.setPhase(GamePhase.QUESTION);
@@ -85,10 +97,10 @@ public class GameService {
             return;
         }
         Player player = room.getPlayers().get(playerId);
-        if (player == null || player.getTeamName() == null) {
+        String team = player == null ? null : room.teamNameOf(player);
+        if (team == null) {
             return;
         }
-        String team = player.getTeamName();
         synchronized (game) {
             if (game.getPhase() != GamePhase.QUESTION || game.getAttemptedTeams().contains(team)) {
                 return;

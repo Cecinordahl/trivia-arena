@@ -1,23 +1,38 @@
-export type HealthResponse = {
-  status: string
-  service: string
-  timestamp: string
+export type GameMode = 'SINGLE' | 'TEAMS'
+export type TeamAssignment = 'RANDOM' | 'MANUAL'
+
+export type CreateRoomRequest = {
+  gameName: string
+  mode: GameMode
+  hostPlays: boolean
+  expectedPlayers?: number
+  teamCount?: number
+  assignment?: TeamAssignment
 }
 
-async function json<T>(res: Response): Promise<T> {
-  if (!res.ok) throw new Error(`Request failed: ${res.status}`)
-  return res.json() as Promise<T>
+async function errorMessage(res: Response): Promise<string> {
+  try {
+    const body = (await res.json()) as { error?: string }
+    if (body.error) return body.error
+  } catch {
+    // not JSON
+  }
+  return `Request failed: ${res.status}`
 }
 
-export function getHealth(): Promise<HealthResponse> {
-  return fetch('/api/health').then(json<HealthResponse>)
+export async function createRoom(request: CreateRoomRequest): Promise<{ code: string }> {
+  const res = await fetch('/api/rooms', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(request),
+  })
+  if (!res.ok) throw new Error(await errorMessage(res))
+  return res.json() as Promise<{ code: string }>
 }
 
-export function createRoom(): Promise<{ code: string }> {
-  return fetch('/api/rooms', { method: 'POST' }).then(json<{ code: string }>)
-}
-
-export async function roomExists(code: string): Promise<boolean> {
-  const res = await fetch(`/api/rooms/${encodeURIComponent(code)}`)
-  return res.ok
+/** Checks the code and name before connecting. Throws with a readable reason if joining isn't possible. */
+export async function checkJoin(code: string, nickname: string): Promise<{ gameName: string }> {
+  const res = await fetch(`/api/rooms/${encodeURIComponent(code)}?nickname=${encodeURIComponent(nickname)}`)
+  if (!res.ok) throw new Error(await errorMessage(res))
+  return res.json() as Promise<{ gameName: string }>
 }

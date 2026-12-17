@@ -1,5 +1,6 @@
 package com.triviaarena.backend.game;
 
+import com.triviaarena.backend.room.RoomMessagingController;
 import com.triviaarena.backend.room.RoomService;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -11,10 +12,13 @@ public class GameMessagingController {
 
     private final RoomService roomService;
     private final GameService gameService;
+    private final RoomMessagingController roomMessaging;
 
-    public GameMessagingController(RoomService roomService, GameService gameService) {
+    public GameMessagingController(
+            RoomService roomService, GameService gameService, RoomMessagingController roomMessaging) {
         this.roomService = roomService;
         this.gameService = gameService;
+        this.roomMessaging = roomMessaging;
     }
 
     @MessageMapping("/rooms/{code}/game/start")
@@ -22,7 +26,8 @@ public class GameMessagingController {
             @DestinationVariable String code, StartGameRequest request, SimpMessageHeaderAccessor headerAccessor) {
         roomService
                 .findBySessionId(headerAccessor.getSessionId())
-                .ifPresent(player -> gameService.startGame(code, player.getId(), request.answerDurationSeconds()));
+                .filter(player -> gameService.startGame(code, player.getId(), request.answerDurationSeconds()))
+                .ifPresent(player -> roomMessaging.broadcastState(code));
     }
 
     @MessageMapping("/rooms/{code}/game/select")

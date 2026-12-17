@@ -1,15 +1,38 @@
 import { Client } from '@stomp/stompjs'
 
+import type { GameMode, TeamAssignment } from './api'
+
+export type LobbyStage = 'WAITING' | 'TEAMS' | 'STARTED'
+
 export type PlayerView = {
   id: string
   nickname: string
   isHost: boolean
+  playing: boolean
+  connected: boolean
+  teamNumber: number | null
   teamName: string | null
 }
 
-export type PlayerListResponse = {
+export type TeamView = {
+  number: number
+  name: string
+  captainId: string | null
+}
+
+export type RoomState = {
+  version: number
   roomCode: string
+  gameName: string
+  mode: GameMode
+  hostPlays: boolean
+  expectedPlayers: number
+  teamCount: number
+  assignment: TeamAssignment | null
+  stage: LobbyStage
+  readyToStart: boolean
   players: PlayerView[]
+  teams: TeamView[]
 }
 
 export type TeamScore = {
@@ -51,7 +74,7 @@ export type ResultsMessage = {
 }
 
 type RoomCallbacks = {
-  onPlayers: (players: PlayerListResponse) => void
+  onState: (state: RoomState) => void
   onBoard: (board: BoardMessage) => void
   onQuestion: (question: QuestionMessage) => void
   onResults: (results: ResultsMessage) => void
@@ -67,8 +90,8 @@ export function connectToRoom(code: string, nickname: string, callbacks: RoomCal
     brokerURL: brokerUrl(),
     reconnectDelay: 2000,
     onConnect: () => {
-      client.subscribe(`/topic/rooms/${code}/players`, (message) => {
-        callbacks.onPlayers(JSON.parse(message.body) as PlayerListResponse)
+      client.subscribe(`/topic/rooms/${code}/state`, (message) => {
+        callbacks.onState(JSON.parse(message.body) as RoomState)
       })
       client.subscribe(`/topic/rooms/${code}/board`, (message) => {
         callbacks.onBoard(JSON.parse(message.body) as BoardMessage)
@@ -89,11 +112,28 @@ export function connectToRoom(code: string, nickname: string, callbacks: RoomCal
   return client
 }
 
-export function joinTeam(client: Client, code: string, teamName: string): void {
-  client.publish({
-    destination: `/app/rooms/${code}/team`,
-    body: JSON.stringify({ teamName }),
-  })
+function send(client: Client, code: string, path: string, body: object = {}): void {
+  client.publish({ destination: `/app/rooms/${code}/${path}`, body: JSON.stringify(body) })
+}
+
+export function setExpectedPlayers(client: Client, code: string, count: number): void {
+  send(client, code, 'expected-players', { count })
+}
+
+export function confirmPlayers(client: Client, code: string): void {
+  send(client, code, 'confirm-players')
+}
+
+export function shuffleTeams(client: Client, code: string): void {
+  send(client, code, 'shuffle')
+}
+
+export function assignTeam(client: Client, code: string, playerId: string, teamNumber: number | null): void {
+  send(client, code, 'assign', { playerId, teamNumber })
+}
+
+export function renameTeam(client: Client, code: string, teamNumber: number, name: string): void {
+  send(client, code, 'rename-team', { teamNumber, name })
 }
 
 export function startGame(client: Client, code: string, answerDurationSeconds: number): void {

@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from 'react'
 import {
   connectToRoom,
-  joinTeam,
+  setExpectedPlayers,
+  confirmPlayers,
+  shuffleTeams,
+  assignTeam,
+  renameTeam,
   startGame,
   selectQuestion,
   submitAnswer,
-  type PlayerView,
+  type RoomState,
   type BoardMessage,
   type QuestionMessage,
   type ResultsMessage,
@@ -13,6 +17,7 @@ import {
 import type { Client } from '@stomp/stompjs'
 import Board from './Board'
 import QuestionRound from './QuestionRound'
+import Setup, { type SetupActions } from './Setup'
 
 type LobbyProps = {
   code: string
@@ -23,30 +28,21 @@ type LobbyProps = {
 type View = 'lobby' | 'board' | 'question' | 'results' | 'finished'
 
 const RESULTS_DISPLAY_MS = 4000
-const MIN_ANSWER_SECONDS = 10
-const MAX_ANSWER_SECONDS = 300
 const DEFAULT_ANSWER_SECONDS = 30
 
-function formatDuration(totalSeconds: number): string {
-  const minutes = Math.floor(totalSeconds / 60)
-  const seconds = totalSeconds % 60
-  return `${minutes}:${seconds.toString().padStart(2, '0')}`
-}
-
 function Lobby({ code, nickname, onLeave }: LobbyProps) {
-  const [players, setPlayers] = useState<PlayerView[]>([])
+  const [roomState, setRoomState] = useState<RoomState | null>(null)
   const [view, setView] = useState<View>('lobby')
   const [board, setBoard] = useState<BoardMessage | null>(null)
   const [question, setQuestion] = useState<QuestionMessage | null>(null)
   const [results, setResults] = useState<ResultsMessage | null>(null)
-  const [teamInput, setTeamInput] = useState('')
   const [answerSeconds, setAnswerSeconds] = useState(DEFAULT_ANSWER_SECONDS)
   const clientRef = useRef<Client | null>(null)
   const pendingBoardRef = useRef<BoardMessage | null>(null)
 
   useEffect(() => {
     const client = connectToRoom(code, nickname, {
-      onPlayers: (list) => setPlayers(list.players),
+      onState: (next) => setRoomState((prev) => (prev && prev.version > next.version ? prev : next)),
       onBoard: (b) => {
         setView((prevView) => {
           if (prevView === 'results') {
@@ -82,21 +78,20 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
     }
   }, [code, nickname])
 
-  const me = players.find((player) => player.nickname === nickname)
-  const isHost = me?.isHost ?? false
+  const me = roomState?.players.find((player) => player.nickname.toLowerCase() === nickname.toLowerCase())
   const myTeam = me?.teamName ?? null
-  const teams = Array.from(new Set(players.map((p) => p.teamName).filter((t): t is string => t !== null)))
 
-  function handleJoinTeam() {
-    const name = teamInput.trim()
-    if (clientRef.current && name) {
-      joinTeam(clientRef.current, code, name)
-      setTeamInput('')
-    }
+  function withClient(action: (client: Client) => void) {
+    if (clientRef.current) action(clientRef.current)
   }
 
-  function handleStart() {
-    if (clientRef.current) startGame(clientRef.current, code, answerSeconds)
+  const actions: SetupActions = {
+    setExpectedPlayers: (count) => withClient((c) => setExpectedPlayers(c, code, count)),
+    confirmPlayers: () => withClient((c) => confirmPlayers(c, code)),
+    shuffleTeams: () => withClient((c) => shuffleTeams(c, code)),
+    assignTeam: (playerId, teamNumber) => withClient((c) => assignTeam(c, code, playerId, teamNumber)),
+    renameTeam: (teamNumber, name) => withClient((c) => renameTeam(c, code, teamNumber, name)),
+    startGame: () => withClient((c) => startGame(c, code, answerSeconds)),
   }
 
   function handleSelect(category: string, points: number) {
@@ -109,63 +104,27 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
 
   return (
     <main className="app-shell">
-      <h1 className="title">
-        Room <span className="room-code">{code}</span>
-      </h1>
-
-      {view === 'lobby' && (
-        <div className="card">
-          <ul className="player-list">
-            {players.map((player) => (
-              <li key={player.id}>
-                <span>{player.nickname}</span>
-                {player.isHost && <span className="chip host">Host</span>}
-                <span className="chip team">{player.teamName ?? 'No team yet'}</span>
-              </li>
-            ))}
-            {players.length === 0 && <li>Connecting...</li>}
-          </ul>
-
-          <div className="field">
-            <label htmlFor="team-input">Team</label>
-            <div className="row">
-              <input
-                id="team-input"
-                value={teamInput}
-                onChange={(e) => setTeamInput(e.target.value)}
-                placeholder={teams.length ? `Join a team, e.g. ${teams[0]}` : 'Create a team name'}
-                list="existing-teams"
-              />
-              <datalist id="existing-teams">
-                {teams.map((team) => (
-                  <option key={team} value={team} />
-                ))}
-              </datalist>
-              <button className="secondary" onClick={handleJoinTeam} disabled={!teamInput.trim()}>
-                {myTeam ? 'Switch team' : 'Join team'}
-              </button>
-            </div>
-            {myTeam && <p>Your team: {myTeam}</p>}
-          </div>
-
-          {isHost && (
-            <div className="field">
-              <label>
-                Answer time: <span className="slider-value">{formatDuration(answerSeconds)}</span>
-              </label>
-              <input
-                type="range"
-                min={MIN_ANSWER_SECONDS}
-                max={MAX_ANSWER_SECONDS}
-                step={5}
-                value={answerSeconds}
-                onChange={(e) => setAnswerSeconds(Number(e.target.value))}
-              />
-            </div>
-          )}
-          {isHost && <button onClick={handleStart}>Start game</button>}
-        </div>
+      <h1 className="title">{roomState?.gameName ?? 'Trivia Arena'}</h1>
+      {myTeam && view !== 'lobby' && (
+        <p className="playing-as">
+          Playing as <strong>{myTeam}</strong>
+        </p>
       )}
+
+      {view === 'lobby' &&
+        (roomState ? (
+          <Setup
+            state={roomState}
+            me={me}
+            answerSeconds={answerSeconds}
+            onAnswerSecondsChange={setAnswerSeconds}
+            actions={actions}
+          />
+        ) : (
+          <div className="card">
+            <p>Connecting...</p>
+          </div>
+        ))}
 
       {(view === 'board' || view === 'finished') && board && (
         <div className="card">
