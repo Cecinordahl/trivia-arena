@@ -1,4 +1,5 @@
 import type { BoardMessage } from './stomp'
+import { Avatar, categoryIcon } from './ui'
 
 type BoardProps = {
   board: BoardMessage
@@ -29,7 +30,12 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
           <thead>
             <tr>
               {board.categories.map((category) => (
-                <th key={category}>{category}</th>
+                <th key={category}>
+                  <span className="category-icon" aria-hidden>
+                    {categoryIcon(category)}
+                  </span>
+                  {category}
+                </th>
               ))}
             </tr>
           </thead>
@@ -45,7 +51,7 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
                         onClick={() => onSelect(category, points)}
                         disabled={used || !canPick}
                       >
-                        {used ? '—' : points}
+                        {used ? '' : points}
                       </button>
                     </td>
                   )
@@ -59,7 +65,10 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
       <ol className="scoreboard">
         {board.scoreboard.map((entry) => (
           <li key={entry.teamName}>
-            <span>{entry.teamName}</span>
+            <span className="score-name">
+              <Avatar name={entry.teamName} size="sm" />
+              {entry.teamName}
+            </span>
             <span className="score">{entry.score}</span>
           </li>
         ))}

@@ -1,6 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { checkJoin, createRoom, type GameMode, type TeamAssignment } from './api'
 import Lobby from './Lobby'
+import { Title } from './ui'
 
 type Screen = 'choose' | 'create' | 'join'
 
@@ -30,8 +31,11 @@ function Choice<T extends string | boolean>({ label, value, options, onChange }:
             aria-pressed={option.value === value}
             onClick={() => onChange(option.value)}
           >
-            <strong>{option.label}</strong>
-            <span>{option.hint}</span>
+            <span className="choice-marker" aria-hidden />
+            <span className="choice-text">
+              <strong>{option.label}</strong>
+              <span>{option.hint}</span>
+            </span>
           </button>
         ))}
       </div>
@@ -135,24 +139,36 @@ function App() {
 
   return (
     <main className="app-shell">
-      <h1 className="title">Trivia Arena</h1>
+      <Title>Trivia Arena</Title>
 
       {screen === 'choose' && (
         <div className="landing">
-          <button className="landing-option" onClick={() => go('create')}>
-            <strong>Create a game</strong>
-            <span>Host a new game and invite players</span>
+          <button className="landing-option create" onClick={() => go('create')}>
+            <span className="landing-icon" aria-hidden>
+              🎤
+            </span>
+            <span className="landing-text">
+              <strong>Create a game</strong>
+              <span>Host a new game and invite players</span>
+            </span>
           </button>
-          <button className="landing-option secondary" onClick={() => go('join')}>
-            <strong>Join a game</strong>
-            <span>Enter the code from your host</span>
+          <button className="landing-option join" onClick={() => go('join')}>
+            <span className="landing-icon" aria-hidden>
+              🎟️
+            </span>
+            <span className="landing-text">
+              <strong>Join a game</strong>
+              <span>Enter the code from your host</span>
+            </span>
           </button>
         </div>
       )}
 
       {screen === 'create' && (
         <form className="card" onSubmit={handleCreate}>
-          <h2>Create a game</h2>
+          <h2 className="card-header">
+            <span aria-hidden>📋</span> Create a game
+          </h2>
           <Field id="game-name" label="Game name">
             <input
               id="game-name"
@@ -242,7 +258,9 @@ function App() {
 
       {screen === 'join' && (
         <form className="card" onSubmit={handleJoin}>
-          <h2>Join a game</h2>
+          <h2 className="card-header">
+            <span aria-hidden>🎟️</span> Join a game
+          </h2>
           <Field id="join-code" label="Game code">
             <input
               id="join-code"
