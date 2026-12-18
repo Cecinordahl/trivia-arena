@@ -1018,6 +1018,16 @@ input[type='range'] {
   opacity: 0.6;
 }
 
+.missed-note {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  background: #fff4cf;
+  border: 3px solid var(--gold-dark);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 0 #e0b04a;
+}
+
 .results-banner {
   text-align: center;
   font-size: 1.2rem;

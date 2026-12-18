@@ -73,10 +73,15 @@ export type ResultsMessage = {
   gameOver: boolean
 }
 
+export type WrongAnswerMessage = {
+  teamName: string
+}
+
 type RoomCallbacks = {
   onState: (state: RoomState) => void
   onBoard: (board: BoardMessage) => void
   onQuestion: (question: QuestionMessage) => void
+  onWrongAnswer: (wrong: WrongAnswerMessage) => void
   onResults: (results: ResultsMessage) => void
 }
 
@@ -98,6 +103,9 @@ export function connectToRoom(code: string, nickname: string, callbacks: RoomCal
       })
       client.subscribe(`/topic/rooms/${code}/question`, (message) => {
         callbacks.onQuestion(JSON.parse(message.body) as QuestionMessage)
+      })
+      client.subscribe(`/topic/rooms/${code}/wrong`, (message) => {
+        callbacks.onWrongAnswer(JSON.parse(message.body) as WrongAnswerMessage)
       })
       client.subscribe(`/topic/rooms/${code}/results`, (message) => {
         callbacks.onResults(JSON.parse(message.body) as ResultsMessage)

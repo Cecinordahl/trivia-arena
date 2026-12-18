@@ -112,6 +112,7 @@ public class GameService {
                 cancelTimeout(game);
                 resolveRound(code, game, team);
             } else {
+                messagingTemplate.convertAndSend("/topic/rooms/" + code + "/wrong", new WrongAnswerMessage(team));
                 handleWrongAttempt(code, room, game);
             }
         }

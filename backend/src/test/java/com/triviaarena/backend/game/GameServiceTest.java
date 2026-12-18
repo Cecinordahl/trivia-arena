@@ -152,6 +152,21 @@ class GameServiceTest {
     }
 
     @Test
+    void wrongAnswersAreAnnouncedButTimeoutsAreNot() {
+        String topic = "/topic/rooms/" + room.getCode() + "/wrong";
+        gameService.startGame(room.getCode(), host.getId());
+        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+        Question question = questionBank.find("Geography", 100).orElseThrow();
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+
+        gameService.endQuestion(room.getCode());
+        verify(messagingTemplate, org.mockito.Mockito.never()).convertAndSend(eq(topic), any(Object.class));
+
+        gameService.submitAnswer(room.getCode(), other.getId(), wrongIndex);
+        verify(messagingTemplate).convertAndSend(topic, (Object) new WrongAnswerMessage("Blue"));
+    }
+
+    @Test
     void timeoutDuringPrimaryWindowOpensStealWindow() {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);

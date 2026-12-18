@@ -6,10 +6,12 @@ type QuestionRoundProps = {
   question: QuestionMessage
   results: ResultsMessage | null
   myTeam: string | null
+  /** My team has already answered this question incorrectly. */
+  answeredWrong: boolean
   onAnswer: (optionIndex: number) => void
 }
 
-function QuestionRound({ question, results, myTeam, onAnswer }: QuestionRoundProps) {
+function QuestionRound({ question, results, myTeam, answeredWrong, onAnswer }: QuestionRoundProps) {
   const [selected, setSelected] = useState<number | null>(null)
   const [secondsLeft, setSecondsLeft] = useState(question.durationSeconds)
 
@@ -26,7 +28,12 @@ function QuestionRound({ question, results, myTeam, onAnswer }: QuestionRoundPro
   }, [question])
 
   const canAnswer =
-    myTeam !== null && (question.stealPhase ? myTeam !== question.primaryTeam : myTeam === question.primaryTeam)
+    myTeam !== null &&
+    !answeredWrong &&
+    (question.stealPhase ? myTeam !== question.primaryTeam : myTeam === question.primaryTeam)
+
+  // My team had its chance: it answered wrong, or ran out of time and the steal phase opened.
+  const missed = answeredWrong || (question.stealPhase && myTeam === question.primaryTeam)
 
   function handleAnswer(optionIndex: number) {
     if (canAnswer && selected === null) {
@@ -74,10 +81,17 @@ function QuestionRound({ question, results, myTeam, onAnswer }: QuestionRoundPro
               </li>
             ))}
           </ul>
-          {!canAnswer && (
-            <p className="status-line" style={{ marginTop: '1rem' }}>
-              Waiting for {question.stealPhase ? 'the others' : question.primaryTeam}...
+          {missed ? (
+            <p className="missed-note" role="status">
+              <strong>{answeredWrong ? '🤔 Hmm, not quite right!' : '⏰ Time’s up!'}</strong> Let’s see if anyone else
+              knows it...
             </p>
+          ) : (
+            !canAnswer && (
+              <p className="status-line" style={{ marginTop: '1rem' }}>
+                Waiting for {question.stealPhase ? 'the others' : question.primaryTeam}...
+              </p>
+            )
           )}
         </>
       )}

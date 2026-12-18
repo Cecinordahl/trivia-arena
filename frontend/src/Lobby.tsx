@@ -36,6 +36,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
   const [board, setBoard] = useState<BoardMessage | null>(null)
   const [question, setQuestion] = useState<QuestionMessage | null>(null)
   const [results, setResults] = useState<ResultsMessage | null>(null)
+  const [wrongTeams, setWrongTeams] = useState<string[]>([])
   const clientRef = useRef<Client | null>(null)
   const pendingBoardRef = useRef<BoardMessage | null>(null)
 
@@ -54,9 +55,12 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
       },
       onQuestion: (q) => {
         setQuestion(q)
+        // The steal phase continues the same question, so keep who already got it wrong.
+        if (!q.stealPhase) setWrongTeams([])
         setResults(null)
         setView('question')
       },
+      onWrongAnswer: ({ teamName }) => setWrongTeams((prev) => [...prev, teamName]),
       onResults: (r) => {
         setResults(r)
         setView('results')
@@ -131,6 +135,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
             question={question}
             results={view === 'results' ? results : null}
             myTeam={myTeam}
+            answeredWrong={myTeam !== null && wrongTeams.includes(myTeam)}
             onAnswer={handleAnswer}
           />
         </div>
