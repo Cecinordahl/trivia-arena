@@ -1,8 +1,10 @@
-import { useLayoutEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { ApiError, checkJoin, createRoom, fetchCategories, type BoardType, type GameMode, type TeamAssignment } from './api'
 import { useI18n, type ErrorCode } from './i18n'
 import Lobby from './Lobby'
+import { currentGame, enterGame, forgetGame, leaveGame, type SavedGame } from './savedGames'
 import { categoryIcon, LanguageSwitch, Title } from './ui'
+import YourGames from './YourGames'
 
 type Screen = 'choose' | 'create' | 'join'
 
@@ -70,7 +72,9 @@ function Field({ id, label, children }: { id: string; label: ReactNode; children
 function App() {
   const { t, categoryName } = useI18n()
   const [screen, setScreen] = useState<Screen>('choose')
-  const [session, setSession] = useState<{ code: string; nickname: string; board: BoardType } | null>(null)
+  const [session, setSession] = useState<SavedGame | null>(null)
+  // The game that was open in this tab before a refresh, while we check that it still exists.
+  const [resuming, setResuming] = useState(currentGame)
   const [error, setError] = useState<ErrorCode | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -95,10 +99,35 @@ function App() {
   const [joinName, setJoinName] = useState('')
 
   // The colors follow the board: the game's own, or the one being chosen on the create page.
-  const theme = session?.board ?? (screen === 'create' ? boardType : 'CLASSIC')
+  const theme = (session ?? resuming)?.board ?? (screen === 'create' ? boardType : 'CLASSIC')
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme.toLowerCase()
   }, [theme])
+
+  useEffect(() => {
+    if (!resuming) return
+    let active = true
+    checkJoin(resuming.code, resuming.nickname)
+      .then(() => {
+        if (active) setSession(resuming)
+      })
+      .catch((err: unknown) => {
+        if (!active) return
+        leaveGame()
+        if (err instanceof ApiError && err.code) forgetGame(resuming)
+      })
+      .finally(() => {
+        if (active) setResuming(null)
+      })
+    return () => {
+      active = false
+    }
+  }, [resuming])
+
+  function enter(game: SavedGame) {
+    enterGame(game)
+    setSession(game)
+  }
 
   function go(next: Screen) {
     setError(null)
@@ -146,7 +175,7 @@ function App() {
         board: boardType,
         categories,
       })
-      setSession({ code: room.code, nickname: hostName.trim(), board: boardType })
+      enter({ code: room.code, nickname: hostName.trim(), board: boardType })
     } catch (err) {
       setError(toErrorCode(err))
     } finally {
@@ -154,21 +183,24 @@ function App() {
     }
   }
 
-  async function handleJoin(e: FormEvent) {
-    e.preventDefault()
-    const code = joinCode.trim().toUpperCase()
-    const nickname = joinName.trim()
-    if (!code || !nickname) return
+  async function join(code: string, nickname: string) {
     setError(null)
     setBusy(true)
     try {
       const { board } = await checkJoin(code, nickname)
-      setSession({ code, nickname, board })
+      enter({ code, nickname, board })
     } catch (err) {
       setError(toErrorCode(err))
     } finally {
       setBusy(false)
     }
+  }
+
+  function handleJoin(e: FormEvent) {
+    e.preventDefault()
+    const code = joinCode.trim().toUpperCase()
+    const nickname = joinName.trim()
+    if (code && nickname) void join(code, nickname)
   }
 
   if (session) {
@@ -177,6 +209,7 @@ function App() {
         code={session.code}
         nickname={session.nickname}
         onLeave={() => {
+          leaveGame()
           setSession(null)
           go('choose')
         }}
@@ -189,8 +222,16 @@ function App() {
       <LanguageSwitch />
       <Title>Trivia Arena</Title>
 
-      {screen === 'choose' && (
+      {resuming && (
+        <div className="card">
+          <p>{t.connecting}</p>
+        </div>
+      )}
+
+      {screen === 'choose' && !resuming && (
         <div className="landing">
+          <YourGames disabled={busy} onEnter={(game) => void join(game.code, game.nickname)} />
+          {error && <p className="error-text">{t.errors[error]}</p>}
           <button className="landing-option create" onClick={() => void openCreate()}>
             <span className="landing-icon" aria-hidden>
               🎤

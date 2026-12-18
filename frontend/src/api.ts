@@ -1,6 +1,16 @@
+import { playerKey } from './savedGames'
+
 export type GameMode = 'SINGLE' | 'TEAMS'
 export type BoardType = 'CLASSIC' | 'CHRISTMAS'
 export type TeamAssignment = 'RANDOM' | 'MANUAL'
+export type LobbyStage = 'WAITING' | 'TEAMS' | 'STARTED' | 'FINISHED'
+
+export type JoinInfo = {
+  gameName: string
+  board: BoardType
+  stage: LobbyStage
+  isHost: boolean
+}
 
 export type CreateRoomRequest = {
   gameName: string
@@ -52,8 +62,10 @@ export async function createRoom(request: CreateRoomRequest): Promise<{ code: st
 }
 
 /** Checks the code and name before connecting. Throws an ApiError with a code if joining isn't possible. */
-export async function checkJoin(code: string, nickname: string): Promise<{ gameName: string; board: BoardType }> {
-  const res = await fetch(`/api/rooms/${encodeURIComponent(code)}?nickname=${encodeURIComponent(nickname)}`)
+export async function checkJoin(code: string, nickname: string): Promise<JoinInfo> {
+  const res = await fetch(`/api/rooms/${encodeURIComponent(code)}?nickname=${encodeURIComponent(nickname)}`, {
+    headers: { 'X-Player-Key': playerKey() },
+  })
   if (!res.ok) throw await toError(res)
-  return res.json() as Promise<{ gameName: string; board: BoardType }>
+  return res.json() as Promise<JoinInfo>
 }

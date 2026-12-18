@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -38,16 +39,25 @@ public class RoomController {
         }
     }
 
-    /** Checks a join before the client connects, so it can show why it can't join. */
+    /**
+     * Checks a join before the client connects, so it can show why it can't join. Also tells a returning player how far
+     * the game has come.
+     */
     @GetMapping("/{code}")
-    public ResponseEntity<Map<String, String>> checkJoin(
-            @PathVariable String code, @RequestParam(defaultValue = "") String nickname) {
-        JoinCheck check = roomService.checkJoin(code, nickname);
+    public ResponseEntity<Map<String, Object>> checkJoin(
+            @PathVariable String code,
+            @RequestParam(defaultValue = "") String nickname,
+            @RequestHeader(name = "X-Player-Key", required = false) String playerKey) {
+        JoinCheck check = roomService.checkJoin(code, nickname, playerKey);
         return switch (check) {
             case OK -> {
-                RoomSettings settings = roomService.getRoom(code).orElseThrow().getSettings();
+                Room room = roomService.getRoom(code).orElseThrow();
+                RoomSettings settings = room.getSettings();
                 yield ResponseEntity.ok(Map.of(
-                        "gameName", settings.gameName(), "board", settings.board().name()));
+                        "gameName", settings.gameName(),
+                        "board", settings.board().name(),
+                        "stage", room.getStage().name(),
+                        "isHost", roomService.isHost(room, nickname)));
             }
             case NOT_FOUND -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(joinError(check));
             case INVALID_NAME -> ResponseEntity.badRequest().body(joinError(check));
@@ -56,7 +66,7 @@ public class RoomController {
     }
 
     /** The code lets clients show the reason in the player's language. */
-    private static Map<String, String> joinError(JoinCheck check) {
+    private static Map<String, Object> joinError(JoinCheck check) {
         return Map.of("error", check.message(), "code", check.name());
     }
 }

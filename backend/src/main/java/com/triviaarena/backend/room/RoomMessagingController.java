@@ -22,7 +22,9 @@ public class RoomMessagingController {
 
     @MessageMapping("/rooms/{code}/join")
     public void join(@DestinationVariable String code, JoinRequest request, SimpMessageHeaderAccessor headers) {
-        roomService.joinRoom(code, request.nickname(), headers.getSessionId()).ifPresent(player -> broadcastState(code));
+        roomService
+                .joinRoom(code, request.nickname(), headers.getSessionId(), request.playerKey())
+                .ifPresent(player -> broadcastState(code));
     }
 
     @MessageMapping("/rooms/{code}/expected-players")

@@ -1,5 +1,6 @@
 package com.triviaarena.backend.game;
 
+import java.time.Instant;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -21,6 +22,7 @@ public class Game {
     private String primaryTeam;
     private boolean stealOpen;
     private final Set<String> attemptedTeams = new HashSet<>();
+    private Instant answerDeadline;
     private volatile ScheduledFuture<?> timeoutFuture;
 
     public Game(String roomCode, List<String> teamOrder, int answerDurationSeconds, List<String> categories) {
@@ -97,8 +99,18 @@ public class Game {
         this.stealOpen = stealOpen;
     }
 
+    /** Teams that have answered the current question; while it is still open, that means they answered wrong. */
     public Set<String> getAttemptedTeams() {
         return attemptedTeams;
+    }
+
+    /** When the current answering window closes. */
+    public Instant getAnswerDeadline() {
+        return answerDeadline;
+    }
+
+    public void setAnswerDeadline(Instant answerDeadline) {
+        this.answerDeadline = answerDeadline;
     }
 
     public ScheduledFuture<?> getTimeoutFuture() {

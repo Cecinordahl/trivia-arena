@@ -525,6 +525,27 @@ button.link:active:not(:disabled) {
   color: var(--ink);
 }
 
+/* ---------- Your games ---------- */
+
+.your-games,
+.your-games .player-list {
+  margin-bottom: 0;
+}
+
+.your-game {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: anywhere;
+}
+
+.your-game-details {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
 /* ---------- Choice options ---------- */
 
 fieldset.choice {

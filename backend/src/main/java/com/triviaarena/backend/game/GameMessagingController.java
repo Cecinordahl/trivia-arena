@@ -5,6 +5,7 @@ import com.triviaarena.backend.room.RoomService;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
+import org.springframework.messaging.simp.annotation.SubscribeMapping;
 import org.springframework.stereotype.Controller;
 
 @Controller
@@ -27,6 +28,12 @@ public class GameMessagingController {
                 .findBySessionId(headerAccessor.getSessionId())
                 .filter(player -> gameService.startGame(code, player.getId()))
                 .ifPresent(player -> roomMessaging.broadcastState(code));
+    }
+
+    /** Sent only to the client that subscribes, so a player who comes back sees the game as it is now. */
+    @SubscribeMapping("/rooms/{code}/game")
+    public GameSnapshot current(@DestinationVariable String code) {
+        return gameService.snapshot(code).orElse(null);
     }
 
     @MessageMapping("/rooms/{code}/game/select")

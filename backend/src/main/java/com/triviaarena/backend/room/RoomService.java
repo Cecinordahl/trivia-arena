@@ -41,38 +41,39 @@ public class RoomService {
         return Optional.ofNullable(rooms.get(code));
     }
 
-    public JoinCheck checkJoin(String code, String nickname) {
+    public JoinCheck checkJoin(String code, String nickname, String playerKey) {
         Room room = rooms.get(code);
         if (room == null) {
             return JoinCheck.NOT_FOUND;
         }
         synchronized (room) {
-            return check(room, normalize(nickname));
+            return check(room, normalize(nickname), playerKey);
         }
     }
 
     /**
      * The first player becomes the host. A player whose connection dropped can come back under the same name, even
-     * after joining has closed.
+     * after joining has closed. With the same player key they can do so before the server has noticed the drop.
      */
-    public Optional<Player> joinRoom(String code, String nickname, String sessionId) {
+    public Optional<Player> joinRoom(String code, String nickname, String sessionId, String playerKey) {
         Room room = rooms.get(code);
         if (room == null) {
             return Optional.empty();
         }
         String name = normalize(nickname);
         synchronized (room) {
-            if (check(room, name) != JoinCheck.OK) {
+            if (check(room, name, playerKey) != JoinCheck.OK) {
                 return Optional.empty();
             }
             Optional<Player> returning = findByName(room, name);
             if (returning.isPresent()) {
-                returning.get().reconnect(sessionId);
+                returning.get().reconnect(sessionId, playerKey);
                 return returning;
             }
             boolean isHost = room.getHostPlayerId() == null;
             boolean playing = !isHost || room.getSettings().hostPlays();
-            Player player = new Player(UUID.randomUUID().toString(), name, sessionId, playing, room.nextSequence());
+            Player player = new Player(
+                    UUID.randomUUID().toString(), name, sessionId, playerKey, playing, room.nextSequence());
             room.getPlayers().put(player.getId(), player);
             if (isHost) {
                 room.setHostPlayerId(player.getId());
@@ -189,15 +190,22 @@ public class RoomService {
         return Optional.empty();
     }
 
-    private JoinCheck check(Room room, String name) {
+    private JoinCheck check(Room room, String name, String playerKey) {
         if (name.isEmpty() || name.length() > MAX_NICKNAME_LENGTH) {
             return JoinCheck.INVALID_NAME;
         }
         Optional<Player> existing = findByName(room, name);
         if (existing.isPresent()) {
-            return existing.get().isConnected() ? JoinCheck.NAME_TAKEN : JoinCheck.OK;
+            Player player = existing.get();
+            return player.isConnected() && !player.hasKey(playerKey) ? JoinCheck.NAME_TAKEN : JoinCheck.OK;
         }
         return room.getStage() == LobbyStage.WAITING ? JoinCheck.OK : JoinCheck.LOCKED;
+    }
+
+    public boolean isHost(Room room, String nickname) {
+        return findByName(room, normalize(nickname))
+                .filter(player -> player.getId().equals(room.getHostPlayerId()))
+                .isPresent();
     }
 
     private Optional<Player> findByName(Room room, String name) {

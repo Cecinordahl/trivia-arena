@@ -9,6 +9,7 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 
 import com.triviaarena.backend.room.GameMode;
+import com.triviaarena.backend.room.LobbyStage;
 import com.triviaarena.backend.room.Player;
 import com.triviaarena.backend.room.Room;
 import com.triviaarena.backend.room.RoomService;
@@ -35,8 +36,8 @@ class GameServiceTest {
     void setUp() {
         room = roomService.createRoom(
                 new RoomSettings("Quiz night", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, Board.CLASSIC, questionBank.categories(Board.CLASSIC)));
-        host = roomService.joinRoom(room.getCode(), "alice", "session-1").orElseThrow();
-        other = roomService.joinRoom(room.getCode(), "bob", "session-2").orElseThrow();
+        host = roomService.joinRoom(room.getCode(), "alice", "session-1", "a-key").orElseThrow();
+        other = roomService.joinRoom(room.getCode(), "bob", "session-2", "a-key").orElseThrow();
         roomService.confirmPlayers(room.getCode(), host.getId());
         roomService.assignPlayer(room.getCode(), host.getId(), host.getId(), 1);
         roomService.assignPlayer(room.getCode(), host.getId(), other.getId(), 2);
@@ -218,6 +219,7 @@ class GameServiceTest {
 
         BoardMessage board = lastBoard();
         assertThat(board.gameOver()).isTrue();
+        assertThat(room.getStage()).isEqualTo(LobbyStage.FINISHED);
         assertThat(board.usedCells()).hasSize(questionBank.categories(Board.CLASSIC).size() * questionBank.pointValues().size());
         assertThat(board.scoreboard())
                 .containsExactlyInAnyOrder(new TeamScore("Red", redPoints), new TeamScore("Blue", bluePoints));
@@ -240,7 +242,7 @@ class GameServiceTest {
     void gameUsesTheAnswerTimeAndCategoriesChosenAtCreation() {
         Room solo = roomService.createRoom(new RoomSettings(
                 "Solo", GameMode.SINGLE, true, 0, 0, null, 75, Board.CLASSIC, List.of("Science", "Music")));
-        Player soloHost = roomService.joinRoom(solo.getCode(), "host", "c-1").orElseThrow();
+        Player soloHost = roomService.joinRoom(solo.getCode(), "host", "c-1", "a-key").orElseThrow();
         String topic = "/topic/rooms/" + solo.getCode();
         gameService.startGame(solo.getCode(), soloHost.getId());
 
@@ -271,9 +273,9 @@ class GameServiceTest {
     void singleModeUsesPlayerNamesAndSkipsHostWhoOnlyHosts() {
         Room solo = roomService.createRoom(new RoomSettings(
                 "Solo", GameMode.SINGLE, false, 0, 0, null, 30, Board.CLASSIC, questionBank.categories(Board.CLASSIC)));
-        Player soloHost = roomService.joinRoom(solo.getCode(), "host", "s-1").orElseThrow();
-        roomService.joinRoom(solo.getCode(), "carol", "s-2").orElseThrow();
-        roomService.joinRoom(solo.getCode(), "dave", "s-3").orElseThrow();
+        Player soloHost = roomService.joinRoom(solo.getCode(), "host", "s-1", "a-key").orElseThrow();
+        roomService.joinRoom(solo.getCode(), "carol", "s-2", "a-key").orElseThrow();
+        roomService.joinRoom(solo.getCode(), "dave", "s-3", "a-key").orElseThrow();
 
         assertThat(gameService.startGame(solo.getCode(), soloHost.getId())).isTrue();
 
@@ -282,7 +284,7 @@ class GameServiceTest {
         BoardMessage board = (BoardMessage) captor.getValue();
         assertThat(board.scoreboard()).extracting(TeamScore::teamName).containsExactlyInAnyOrder("carol", "dave");
         assertThat(board.pickingTeam()).isEqualTo("carol");
-        assertThat(roomService.joinRoom(solo.getCode(), "erin", "s-4")).isEmpty();
+        assertThat(roomService.joinRoom(solo.getCode(), "erin", "s-4", "a-key")).isEmpty();
     }
 
     @Test
@@ -290,9 +292,9 @@ class GameServiceTest {
         Room solo = roomService.createRoom(new RoomSettings(
                 "Solo", GameMode.SINGLE, true, 0, 0, null, 30, Board.CLASSIC, questionBank.categories(Board.CLASSIC)));
         String code = solo.getCode();
-        Player ann = roomService.joinRoom(code, "ann", "t-1").orElseThrow();
-        Player ben = roomService.joinRoom(code, "ben", "t-2").orElseThrow();
-        Player cat = roomService.joinRoom(code, "cat", "t-3").orElseThrow();
+        Player ann = roomService.joinRoom(code, "ann", "t-1", "a-key").orElseThrow();
+        Player ben = roomService.joinRoom(code, "ben", "t-2", "a-key").orElseThrow();
+        Player cat = roomService.joinRoom(code, "cat", "t-3", "a-key").orElseThrow();
         gameService.startGame(code, ann.getId());
 
         // A correct answer doesn't keep the turn.
@@ -328,11 +330,43 @@ class GameServiceTest {
     }
 
     @Test
+    void snapshotFollowsTheGameForPlayersWhoComeBack() {
+        String code = room.getCode();
+        assertThat(gameService.snapshot(code)).isEmpty();
+
+        gameService.startGame(code, host.getId());
+        assertThat(gameService.snapshot(code).orElseThrow())
+                .isEqualTo(new GameSnapshot(lastBoard(), null, List.of()));
+
+        gameService.selectQuestion(code, host.getId(), "Geography", 100);
+        Question question = questionBank.find("Geography", 100).orElseThrow();
+        GameSnapshot answering = gameService.snapshot(code).orElseThrow();
+        assertThat(answering.question().en()).isEqualTo(question.en());
+        assertThat(answering.question().stealPhase()).isFalse();
+        assertThat(answering.question().durationSeconds()).isBetween(25, 30);
+        assertThat(answering.wrongTeams()).isEmpty();
+
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
+        gameService.submitAnswer(code, host.getId(), wrongIndex);
+        GameSnapshot steal = gameService.snapshot(code).orElseThrow();
+        assertThat(steal.question().stealPhase()).isTrue();
+        assertThat(steal.wrongTeams()).containsExactly("Red");
+
+        gameService.submitAnswer(code, other.getId(), question.correctOptionIndex());
+        assertThat(gameService.snapshot(code).orElseThrow().question()).isNull();
+
+        // Running out of time isn't a wrong answer.
+        gameService.selectQuestion(code, other.getId(), "Geography", 200);
+        gameService.endQuestion(code);
+        assertThat(gameService.snapshot(code).orElseThrow().wrongTeams()).isEmpty();
+    }
+
+    @Test
     void teamsGameCannotStartBeforeTeamsAreSetUp() {
         Room fresh = roomService.createRoom(
                 new RoomSettings("Fresh", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, Board.CLASSIC, questionBank.categories(Board.CLASSIC)));
-        Player freshHost = roomService.joinRoom(fresh.getCode(), "host", "f-1").orElseThrow();
-        roomService.joinRoom(fresh.getCode(), "zed", "f-2").orElseThrow();
+        Player freshHost = roomService.joinRoom(fresh.getCode(), "host", "f-1", "a-key").orElseThrow();
+        roomService.joinRoom(fresh.getCode(), "zed", "f-2", "a-key").orElseThrow();
 
         assertThat(gameService.startGame(fresh.getCode(), freshHost.getId())).isFalse();
         roomService.confirmPlayers(fresh.getCode(), freshHost.getId());

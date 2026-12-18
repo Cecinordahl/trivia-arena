@@ -7,14 +7,16 @@ public class Player {
     private final boolean playing;
     private final long joinOrder;
     private volatile String sessionId;
+    private volatile String playerKey;
     private volatile boolean connected = true;
     private volatile Integer teamNumber;
     private volatile long assignedOrder;
 
-    public Player(String id, String nickname, String sessionId, boolean playing, long joinOrder) {
+    public Player(String id, String nickname, String sessionId, String playerKey, boolean playing, long joinOrder) {
         this.id = id;
         this.nickname = nickname;
         this.sessionId = sessionId;
+        this.playerKey = playerKey;
         this.playing = playing;
         this.joinOrder = joinOrder;
     }
@@ -40,8 +42,13 @@ public class Player {
         return sessionId;
     }
 
-    void reconnect(String sessionId) {
+    boolean hasKey(String key) {
+        return playerKey != null && playerKey.equals(key);
+    }
+
+    void reconnect(String sessionId, String playerKey) {
         this.sessionId = sessionId;
+        this.playerKey = playerKey;
         this.connected = true;
     }
 

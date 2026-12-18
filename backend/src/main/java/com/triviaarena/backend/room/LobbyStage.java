@@ -6,5 +6,7 @@ public enum LobbyStage {
     /** Teams mode only: the host confirmed the players; teams are being assigned and named. Joining is closed. */
     TEAMS,
     /** The game is running. Joining is closed. */
-    STARTED
+    STARTED,
+    /** The whole board has been played. */
+    FINISHED
 }

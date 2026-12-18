@@ -1,8 +1,7 @@
 import { Client } from '@stomp/stompjs'
 
-import type { GameMode, TeamAssignment } from './api'
-
-export type LobbyStage = 'WAITING' | 'TEAMS' | 'STARTED'
+import type { GameMode, LobbyStage, TeamAssignment } from './api'
+import { playerKey } from './savedGames'
 
 export type PlayerView = {
   id: string
@@ -82,12 +81,21 @@ export type WrongAnswerMessage = {
   teamName: string
 }
 
+/** The game as it is right now. The question is null between questions. */
+export type GameSnapshot = {
+  board: BoardMessage
+  question: QuestionMessage | null
+  wrongTeams: string[]
+}
+
 type RoomCallbacks = {
   onState: (state: RoomState) => void
   onBoard: (board: BoardMessage) => void
   onQuestion: (question: QuestionMessage) => void
   onWrongAnswer: (wrong: WrongAnswerMessage) => void
   onResults: (results: ResultsMessage) => void
+  /** Sent on every (re)connect once the game has started, to catch up on anything missed. */
+  onSnapshot: (snapshot: GameSnapshot) => void
 }
 
 function brokerUrl(): string {
@@ -117,7 +125,10 @@ export function connectToRoom(code: string, nickname: string, callbacks: RoomCal
       })
       client.publish({
         destination: `/app/rooms/${code}/join`,
-        body: JSON.stringify({ nickname }),
+        body: JSON.stringify({ nickname, playerKey: playerKey() }),
+      })
+      client.subscribe(`/app/rooms/${code}/game`, (message) => {
+        callbacks.onSnapshot(JSON.parse(message.body) as GameSnapshot)
       })
     },
   })

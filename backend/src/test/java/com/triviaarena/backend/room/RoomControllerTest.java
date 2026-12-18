@@ -12,7 +12,8 @@ import org.springframework.http.ResponseEntity;
 
 class RoomControllerTest {
 
-    private final RoomController controller = new RoomController(new RoomService(), new QuestionBank());
+    private final RoomService roomService = new RoomService();
+    private final RoomController controller = new RoomController(roomService, new QuestionBank());
 
     private ResponseEntity<Map<String, String>> create(Board board, String... categories) {
         return controller.createRoom(
@@ -28,9 +29,17 @@ class RoomControllerTest {
     }
 
     @Test
-    void joiningPlayersAreToldWhichBoardIsUsed() {
+    void returningPlayersAreToldAboutTheGameAndWhetherTheyHostIt() {
         String code = create(Board.CHRISTMAS, "The Nativity").getBody().get("code");
 
-        assertThat(controller.checkJoin(code, "bob").getBody()).containsEntry("board", "CHRISTMAS");
+        roomService.joinRoom(code, "alice", "session-1", "alice-key");
+
+        assertThat(controller.checkJoin(code, "Alice", "alice-key").getBody())
+                .containsEntry("gameName", "Quiz")
+                .containsEntry("board", "CHRISTMAS")
+                .containsEntry("stage", "WAITING")
+                .containsEntry("isHost", true);
+        assertThat(controller.checkJoin(code, "bob", null).getBody()).containsEntry("isHost", false);
+        assertThat(controller.checkJoin(code, "alice", null).getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
     }
 }

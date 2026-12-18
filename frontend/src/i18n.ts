@@ -8,6 +8,14 @@ const en = {
   createGameHint: 'Host a new game and invite players',
   joinGame: 'Join a game',
   joinGameHint: 'Enter the code from your host',
+  yourGames: 'Your games',
+  openGame: 'Open',
+  stages: {
+    WAITING: 'Waiting for players',
+    TEAMS: 'Setting up teams',
+    STARTED: 'In progress',
+    FINISHED: 'Finished',
+  },
 
   // Create and join forms
   gameName: 'Game name',
@@ -133,6 +141,14 @@ const no: Messages = {
   createGameHint: 'Start et nytt spill og inviter spillere',
   joinGame: 'Bli med i et spill',
   joinGameHint: 'Skriv inn koden fra verten',
+  yourGames: 'Dine spill',
+  openGame: 'Åpne',
+  stages: {
+    WAITING: 'Venter på spillere',
+    TEAMS: 'Setter opp lag',
+    STARTED: 'Pågår',
+    FINISHED: 'Ferdig',
+  },
 
   gameName: 'Navn på spillet',
   gameNamePlaceholder: 'f.eks. Fredagsquiz',

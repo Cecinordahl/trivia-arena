@@ -43,24 +43,35 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
   const pendingBoardRef = useRef<BoardMessage | null>(null)
 
   useEffect(() => {
+    function showBoard(b: BoardMessage) {
+      setView((prevView) => {
+        if (prevView === 'results') {
+          pendingBoardRef.current = b
+          return prevView
+        }
+        setBoard(b)
+        return b.gameOver ? 'finished' : 'board'
+      })
+    }
+
+    function showQuestion(q: QuestionMessage) {
+      setQuestion(q)
+      setResults(null)
+      setView('question')
+    }
+
     const client = connectToRoom(code, nickname, {
       onState: (next) => setRoomState((prev) => (prev && prev.version > next.version ? prev : next)),
-      onBoard: (b) => {
-        setView((prevView) => {
-          if (prevView === 'results') {
-            pendingBoardRef.current = b
-            return prevView
-          }
-          setBoard(b)
-          return b.gameOver ? 'finished' : 'board'
-        })
-      },
+      onBoard: showBoard,
       onQuestion: (q) => {
-        setQuestion(q)
+        showQuestion(q)
         // The steal phase continues the same question, so keep who already got it wrong.
         if (!q.stealPhase) setWrongTeams([])
-        setResults(null)
-        setView('question')
+      },
+      onSnapshot: (snapshot) => {
+        setWrongTeams(snapshot.wrongTeams)
+        if (snapshot.question) showQuestion(snapshot.question)
+        else showBoard(snapshot.board)
       },
       onWrongAnswer: ({ teamName }) => setWrongTeams((prev) => [...prev, teamName]),
       onResults: (r) => {
@@ -118,7 +129,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
       )}
 
       {view === 'lobby' &&
-        (roomState ? (
+        (roomState && (roomState.stage === 'WAITING' || roomState.stage === 'TEAMS') ? (
           <Setup state={roomState} me={me} actions={actions} />
         ) : (
           <div className="card">

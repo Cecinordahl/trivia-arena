@@ -20,7 +20,7 @@ class RoomServiceTest {
     }
 
     private Player join(Room room, String name) {
-        return roomService.joinRoom(room.getCode(), name, "session-" + name).orElseThrow();
+        return roomService.joinRoom(room.getCode(), name, "session-" + name, "key-" + name).orElseThrow();
     }
 
     @Test
@@ -74,10 +74,10 @@ class RoomServiceTest {
         Room room = teamsRoom(2, 2, TeamAssignment.RANDOM, true);
         join(room, "Alice");
 
-        assertThat(roomService.checkJoin(room.getCode(), "alice ")).isEqualTo(JoinCheck.NAME_TAKEN);
-        assertThat(roomService.joinRoom(room.getCode(), "ALICE", "other")).isEmpty();
-        assertThat(roomService.checkJoin("NOPE", "bob")).isEqualTo(JoinCheck.NOT_FOUND);
-        assertThat(roomService.checkJoin(room.getCode(), "  ")).isEqualTo(JoinCheck.INVALID_NAME);
+        assertThat(roomService.checkJoin(room.getCode(), "alice ", "other-key")).isEqualTo(JoinCheck.NAME_TAKEN);
+        assertThat(roomService.joinRoom(room.getCode(), "ALICE", "other", "other-key")).isEmpty();
+        assertThat(roomService.checkJoin("NOPE", "bob", "other-key")).isEqualTo(JoinCheck.NOT_FOUND);
+        assertThat(roomService.checkJoin(room.getCode(), "  ", "other-key")).isEqualTo(JoinCheck.INVALID_NAME);
     }
 
     @Test
@@ -91,7 +91,7 @@ class RoomServiceTest {
         assertThat(roomService.confirmPlayers(room.getCode(), host.getId())).isTrue();
 
         assertThat(room.getStage()).isEqualTo(LobbyStage.TEAMS);
-        assertThat(roomService.checkJoin(room.getCode(), "carol")).isEqualTo(JoinCheck.LOCKED);
+        assertThat(roomService.checkJoin(room.getCode(), "carol", "other-key")).isEqualTo(JoinCheck.LOCKED);
     }
 
     @Test
@@ -193,13 +193,27 @@ class RoomServiceTest {
         assertThat(room.getPlayers()).containsOnlyKeys(host.getId(), bob.getId());
         assertThat(host.isConnected()).isFalse();
 
-        roomService.joinRoom(room.getCode(), "alice", "new-session").orElseThrow();
+        roomService.joinRoom(room.getCode(), "alice", "new-session", "a-key").orElseThrow();
         roomService.confirmPlayers(room.getCode(), host.getId());
         roomService.handleDisconnect("session-bob");
         assertThat(room.getPlayers()).containsKey(bob.getId());
 
-        Player back = roomService.joinRoom(room.getCode(), "Bob", "bob-again").orElseThrow();
+        Player back = roomService.joinRoom(room.getCode(), "Bob", "bob-again", "a-key").orElseThrow();
         assertThat(back).isSameAs(bob);
         assertThat(bob.isConnected()).isTrue();
+    }
+
+    @Test
+    void aPlayersOwnBrowserCanTakeOverAConnectionThatLooksAlive() {
+        Room room = teamsRoom(2, 2, TeamAssignment.RANDOM, true);
+        Player host = join(room, "alice");
+
+        assertThat(roomService.joinRoom(room.getCode(), "alice", "stranger", "other-key")).isEmpty();
+        assertThat(roomService.joinRoom(room.getCode(), "alice", "stranger", null)).isEmpty();
+        assertThat(roomService.joinRoom(room.getCode(), "alice", "new-session", "key-alice")).containsSame(host);
+
+        // The old connection closing afterwards must not mark the player as gone.
+        roomService.handleDisconnect("session-alice");
+        assertThat(host.isConnected()).isTrue();
     }
 }
