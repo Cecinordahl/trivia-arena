@@ -1,5 +1,6 @@
 package com.triviaarena.backend.room;
 
+import com.triviaarena.backend.game.Board;
 import java.util.List;
 
 public record CreateRoomRequest(
@@ -10,6 +11,7 @@ public record CreateRoomRequest(
         Integer teamCount,
         TeamAssignment assignment,
         Integer answerSeconds,
+        Board board,
         List<String> categories) {
 
     RoomSettings toSettings() {
@@ -21,6 +23,7 @@ public record CreateRoomRequest(
                 teamCount == null ? 0 : teamCount,
                 assignment,
                 answerSeconds == null ? RoomSettings.DEFAULT_ANSWER_SECONDS : answerSeconds,
+                board == null ? Board.CLASSIC : board,
                 categories);
     }
 }

@@ -121,6 +121,12 @@ public class Room {
                 : teams.stream().map(Team::getName).toList();
     }
 
+    /** Whether anyone competing under this name is connected right now. */
+    public boolean isConnected(String competitorName) {
+        return players.values().stream()
+                .anyMatch(player -> player.isConnected() && competitorName.equals(teamNameOf(player)));
+    }
+
     public boolean isReadyToStart() {
         List<Player> playing = playingPlayers();
         if (settings.mode() == GameMode.SINGLE) {

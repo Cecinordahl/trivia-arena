@@ -34,7 +34,7 @@ class GameServiceTest {
     @BeforeEach
     void setUp() {
         room = roomService.createRoom(
-                new RoomSettings("Quiz night", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, questionBank.categories(Board.CLASSIC)));
+                new RoomSettings("Quiz night", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, Board.CLASSIC, questionBank.categories(Board.CLASSIC)));
         host = roomService.joinRoom(room.getCode(), "alice", "session-1").orElseThrow();
         other = roomService.joinRoom(room.getCode(), "bob", "session-2").orElseThrow();
         roomService.confirmPlayers(room.getCode(), host.getId());
@@ -135,7 +135,7 @@ class GameServiceTest {
     }
 
     @Test
-    void nobodyAnsweringCorrectlyLeavesControlWithOriginalTeam() {
+    void nobodyAnsweringCorrectlyPassesTheTurnOn() {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
@@ -147,7 +147,7 @@ class GameServiceTest {
         ResultsMessage results = lastResults();
         assertThat(results.winningTeam()).isNull();
         BoardMessage board = lastBoard();
-        assertThat(board.pickingTeam()).isEqualTo("Red");
+        assertThat(board.pickingTeam()).isEqualTo("Blue");
         assertThat(board.usedCells()).containsExactly(new BoardCell("Geography", 100));
     }
 
@@ -198,24 +198,29 @@ class GameServiceTest {
     @Test
     void exhaustingBoardFinishesGameWithCumulativeScore() {
         gameService.startGame(room.getCode(), host.getId());
-        int totalPoints = 0;
+        int redPoints = 0;
+        int bluePoints = 0;
+        boolean redsTurn = true;
         for (String category : questionBank.categories(Board.CLASSIC)) {
             for (int points : questionBank.pointValues()) {
-                gameService.selectQuestion(room.getCode(), host.getId(), category, points);
+                String picker = (redsTurn ? host : other).getId();
+                gameService.selectQuestion(room.getCode(), picker, category, points);
                 Question question = questionBank.find(category, points).orElseThrow();
-                gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
-                totalPoints += points;
+                gameService.submitAnswer(room.getCode(), picker, question.correctOptionIndex());
+                if (redsTurn) {
+                    redPoints += points;
+                } else {
+                    bluePoints += points;
+                }
+                redsTurn = !redsTurn;
             }
         }
 
-        int expectedTotal = totalPoints;
         BoardMessage board = lastBoard();
         assertThat(board.gameOver()).isTrue();
         assertThat(board.usedCells()).hasSize(questionBank.categories(Board.CLASSIC).size() * questionBank.pointValues().size());
         assertThat(board.scoreboard())
-                .filteredOn(entry -> entry.teamName().equals("Red"))
-                .singleElement()
-                .satisfies(entry -> assertThat(entry.score()).isEqualTo(expectedTotal));
+                .containsExactlyInAnyOrder(new TeamScore("Red", redPoints), new TeamScore("Blue", bluePoints));
     }
 
     @Test
@@ -225,7 +230,7 @@ class GameServiceTest {
         Question question = questionBank.find("Geography", 100).orElseThrow();
         gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
 
-        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+        gameService.selectQuestion(room.getCode(), other.getId(), "Geography", 100);
 
         verify(messagingTemplate, times(1))
                 .convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), any(Object.class));
@@ -234,7 +239,7 @@ class GameServiceTest {
     @Test
     void gameUsesTheAnswerTimeAndCategoriesChosenAtCreation() {
         Room solo = roomService.createRoom(new RoomSettings(
-                "Solo", GameMode.SINGLE, true, 0, 0, null, 75, List.of("Science", "Music")));
+                "Solo", GameMode.SINGLE, true, 0, 0, null, 75, Board.CLASSIC, List.of("Science", "Music")));
         Player soloHost = roomService.joinRoom(solo.getCode(), "host", "c-1").orElseThrow();
         String topic = "/topic/rooms/" + solo.getCode();
         gameService.startGame(solo.getCode(), soloHost.getId());
@@ -265,7 +270,7 @@ class GameServiceTest {
     @Test
     void singleModeUsesPlayerNamesAndSkipsHostWhoOnlyHosts() {
         Room solo = roomService.createRoom(new RoomSettings(
-                "Solo", GameMode.SINGLE, false, 0, 0, null, 30, questionBank.categories(Board.CLASSIC)));
+                "Solo", GameMode.SINGLE, false, 0, 0, null, 30, Board.CLASSIC, questionBank.categories(Board.CLASSIC)));
         Player soloHost = roomService.joinRoom(solo.getCode(), "host", "s-1").orElseThrow();
         roomService.joinRoom(solo.getCode(), "carol", "s-2").orElseThrow();
         roomService.joinRoom(solo.getCode(), "dave", "s-3").orElseThrow();
@@ -281,9 +286,51 @@ class GameServiceTest {
     }
 
     @Test
+    void turnsGoRoundInOrderWhoeverWinsAndSkipPlayersWhoLeft() {
+        Room solo = roomService.createRoom(new RoomSettings(
+                "Solo", GameMode.SINGLE, true, 0, 0, null, 30, Board.CLASSIC, questionBank.categories(Board.CLASSIC)));
+        String code = solo.getCode();
+        Player ann = roomService.joinRoom(code, "ann", "t-1").orElseThrow();
+        Player ben = roomService.joinRoom(code, "ben", "t-2").orElseThrow();
+        Player cat = roomService.joinRoom(code, "cat", "t-3").orElseThrow();
+        gameService.startGame(code, ann.getId());
+
+        // A correct answer doesn't keep the turn.
+        playRound(code, ann, ann, 100);
+        assertThat(lastPicker(code)).isEqualTo("ben");
+        // A steal doesn't take it: ann wins ben's question, but cat is next.
+        playRound(code, ben, ann, 200);
+        assertThat(lastPicker(code)).isEqualTo("cat");
+        playRound(code, cat, cat, 300);
+        assertThat(lastPicker(code)).isEqualTo("ann");
+
+        roomService.handleDisconnect("t-2");
+        playRound(code, ann, ann, 400);
+        assertThat(lastPicker(code)).isEqualTo("cat");
+    }
+
+    /** The picker chooses a Geography question; if someone else is to win it, the picker answers wrong first. */
+    private void playRound(String code, Player picker, Player winner, int points) {
+        gameService.selectQuestion(code, picker.getId(), "Geography", points);
+        Question question = questionBank.find("Geography", points).orElseThrow();
+        if (picker != winner) {
+            int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
+            gameService.submitAnswer(code, picker.getId(), wrongIndex);
+        }
+        gameService.submitAnswer(code, winner.getId(), question.correctOptionIndex());
+    }
+
+    private String lastPicker(String code) {
+        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate, org.mockito.Mockito.atLeastOnce())
+                .convertAndSend(eq("/topic/rooms/" + code + "/board"), captor.capture());
+        return ((BoardMessage) captor.getValue()).pickingTeam();
+    }
+
+    @Test
     void teamsGameCannotStartBeforeTeamsAreSetUp() {
         Room fresh = roomService.createRoom(
-                new RoomSettings("Fresh", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, questionBank.categories(Board.CLASSIC)));
+                new RoomSettings("Fresh", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, Board.CLASSIC, questionBank.categories(Board.CLASSIC)));
         Player freshHost = roomService.joinRoom(fresh.getCode(), "host", "f-1").orElseThrow();
         roomService.joinRoom(fresh.getCode(), "zed", "f-2").orElseThrow();
 

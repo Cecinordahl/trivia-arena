@@ -42,11 +42,6 @@ public class QuestionBank {
         return categories.get(board);
     }
 
-    /** Whether all of these categories exist and belong to the same board. */
-    public boolean areOnOneBoard(List<String> chosen) {
-        return categories.values().stream().anyMatch(available -> available.containsAll(chosen));
-    }
-
     public List<Integer> pointValues() {
         return POINT_VALUES;
     }

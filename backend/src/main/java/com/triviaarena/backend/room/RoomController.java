@@ -28,8 +28,8 @@ public class RoomController {
     public ResponseEntity<Map<String, String>> createRoom(@RequestBody CreateRoomRequest request) {
         try {
             RoomSettings settings = request.toSettings();
-            if (!questionBank.areOnOneBoard(settings.categories())) {
-                throw new IllegalArgumentException("Choose categories from one board");
+            if (!questionBank.categories(settings.board()).containsAll(settings.categories())) {
+                throw new IllegalArgumentException("Choose categories from the chosen board");
             }
             Room room = roomService.createRoom(settings);
             return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("code", room.getCode()));
@@ -44,8 +44,11 @@ public class RoomController {
             @PathVariable String code, @RequestParam(defaultValue = "") String nickname) {
         JoinCheck check = roomService.checkJoin(code, nickname);
         return switch (check) {
-            case OK -> ResponseEntity.ok(Map.of(
-                    "gameName", roomService.getRoom(code).orElseThrow().getSettings().gameName()));
+            case OK -> {
+                RoomSettings settings = roomService.getRoom(code).orElseThrow().getSettings();
+                yield ResponseEntity.ok(Map.of(
+                        "gameName", settings.gameName(), "board", settings.board().name()));
+            }
             case NOT_FOUND -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(joinError(check));
             case INVALID_NAME -> ResponseEntity.badRequest().body(joinError(check));
             case NAME_TAKEN, LOCKED -> ResponseEntity.status(HttpStatus.CONFLICT).body(joinError(check));

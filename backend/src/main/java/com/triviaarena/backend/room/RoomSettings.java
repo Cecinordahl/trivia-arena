@@ -1,5 +1,6 @@
 package com.triviaarena.backend.room;
 
+import com.triviaarena.backend.game.Board;
 import java.util.List;
 
 /** What the host chose when creating the game. Always valid: the constructor rejects anything else. */
@@ -11,6 +12,7 @@ public record RoomSettings(
         int teamCount,
         TeamAssignment assignment,
         int answerSeconds,
+        Board board,
         List<String> categories) {
 
     public static final int MAX_GAME_NAME_LENGTH = 40;
@@ -32,6 +34,9 @@ public record RoomSettings(
         if (answerSeconds < MIN_ANSWER_SECONDS || answerSeconds > MAX_ANSWER_SECONDS) {
             throw new IllegalArgumentException(
                     "Answer time must be " + MIN_ANSWER_SECONDS + "-" + MAX_ANSWER_SECONDS + " seconds");
+        }
+        if (board == null) {
+            throw new IllegalArgumentException("Choose a board");
         }
         if (categories == null || categories.isEmpty()) {
             throw new IllegalArgumentException("Choose at least one category");

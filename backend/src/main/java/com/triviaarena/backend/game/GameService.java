@@ -110,7 +110,7 @@ public class GameService {
             game.getAttemptedTeams().add(team);
             if (optionIndex == game.getCurrentQuestion().correctOptionIndex()) {
                 cancelTimeout(game);
-                resolveRound(code, game, team);
+                resolveRound(code, room, game, team);
             } else {
                 messagingTemplate.convertAndSend("/topic/rooms/" + code + "/wrong", new WrongAnswerMessage(team));
                 handleWrongAttempt(code, room, game);
@@ -133,7 +133,7 @@ public class GameService {
                 game.getAttemptedTeams().add(game.getPrimaryTeam());
                 handleWrongAttempt(code, room, game);
             } else {
-                resolveRound(code, game, null);
+                resolveRound(code, room, game, null);
             }
         }
     }
@@ -150,29 +150,45 @@ public class GameService {
                 game.setTimeoutFuture(scheduler.schedule(
                         () -> endQuestion(code), game.getAnswerDurationSeconds(), TimeUnit.SECONDS));
             } else {
-                resolveRound(code, game, null);
+                resolveRound(code, room, game, null);
             }
         } else {
             boolean anyRemaining = game.getTeamOrder().stream()
                     .anyMatch(team -> !team.equals(game.getPrimaryTeam()) && !game.getAttemptedTeams().contains(team));
             if (!anyRemaining) {
                 cancelTimeout(game);
-                resolveRound(code, game, null);
+                resolveRound(code, room, game, null);
             }
         }
     }
 
     /** Must be called while holding the {@code game} monitor. */
-    private void resolveRound(String code, Game game, String winningTeam) {
+    private void resolveRound(String code, Room room, Game game, String winningTeam) {
         if (winningTeam != null) {
             game.getTeamScores().merge(winningTeam, game.getCurrentQuestion().points(), Integer::sum);
-            game.setPickingTeam(winningTeam);
         }
+        game.setPickingTeam(nextTeam(room, game));
         int totalCells = game.getCategories().size() * questionBank.pointValues().size();
         boolean finished = game.getUsedCells().size() >= totalCells;
         broadcastResults(code, game, winningTeam, finished);
         game.setPhase(finished ? GamePhase.FINISHED : GamePhase.SELECTION);
         broadcastBoard(code, game);
+    }
+
+    /**
+     * Turns go round in a fixed order, whoever won the question. Teams with nobody connected are skipped, so the game
+     * doesn't wait for someone who left.
+     */
+    private String nextTeam(Room room, Game game) {
+        List<String> order = game.getTeamOrder();
+        int current = order.indexOf(game.getPickingTeam());
+        for (int step = 1; step < order.size(); step++) {
+            String candidate = order.get((current + step) % order.size());
+            if (room.isConnected(candidate)) {
+                return candidate;
+            }
+        }
+        return game.getPickingTeam();
     }
 
     private void broadcastQuestion(String code, Game game, boolean stealPhase) {

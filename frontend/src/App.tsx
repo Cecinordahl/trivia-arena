@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
+import { useLayoutEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { ApiError, checkJoin, createRoom, fetchCategories, type BoardType, type GameMode, type TeamAssignment } from './api'
 import { useI18n, type ErrorCode } from './i18n'
 import Lobby from './Lobby'
@@ -70,7 +70,7 @@ function Field({ id, label, children }: { id: string; label: ReactNode; children
 function App() {
   const { t, categoryName } = useI18n()
   const [screen, setScreen] = useState<Screen>('choose')
-  const [session, setSession] = useState<{ code: string; nickname: string } | null>(null)
+  const [session, setSession] = useState<{ code: string; nickname: string; board: BoardType } | null>(null)
   const [error, setError] = useState<ErrorCode | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -93,6 +93,12 @@ function App() {
   // Join
   const [joinCode, setJoinCode] = useState('')
   const [joinName, setJoinName] = useState('')
+
+  // The colors follow the board: the game's own, or the one being chosen on the create page.
+  const theme = session?.board ?? (screen === 'create' ? boardType : 'CLASSIC')
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = theme.toLowerCase()
+  }, [theme])
 
   function go(next: Screen) {
     setError(null)
@@ -137,9 +143,10 @@ function App() {
         hostPlays,
         ...(mode === 'TEAMS' ? { expectedPlayers: playerCount, teamCount, assignment } : {}),
         answerSeconds,
+        board: boardType,
         categories,
       })
-      setSession({ code: room.code, nickname: hostName.trim() })
+      setSession({ code: room.code, nickname: hostName.trim(), board: boardType })
     } catch (err) {
       setError(toErrorCode(err))
     } finally {
@@ -155,8 +162,8 @@ function App() {
     setError(null)
     setBusy(true)
     try {
-      await checkJoin(code, nickname)
-      setSession({ code, nickname })
+      const { board } = await checkJoin(code, nickname)
+      setSession({ code, nickname, board })
     } catch (err) {
       setError(toErrorCode(err))
     } finally {

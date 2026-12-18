@@ -10,6 +10,7 @@ export type CreateRoomRequest = {
   teamCount?: number
   assignment?: TeamAssignment
   answerSeconds: number
+  board: BoardType
   categories: string[]
 }
 
@@ -51,8 +52,8 @@ export async function createRoom(request: CreateRoomRequest): Promise<{ code: st
 }
 
 /** Checks the code and name before connecting. Throws an ApiError with a code if joining isn't possible. */
-export async function checkJoin(code: string, nickname: string): Promise<{ gameName: string }> {
+export async function checkJoin(code: string, nickname: string): Promise<{ gameName: string; board: BoardType }> {
   const res = await fetch(`/api/rooms/${encodeURIComponent(code)}?nickname=${encodeURIComponent(nickname)}`)
   if (!res.ok) throw await toError(res)
-  return res.json() as Promise<{ gameName: string }>
+  return res.json() as Promise<{ gameName: string; board: BoardType }>
 }

@@ -5,7 +5,7 @@ A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a
 ## How it works
 
 - **Host** creates a room, choosing the answer time and which categories to include, then organizes players into teams, and starts the game from a lobby.
-- **Board** shows the chosen categories x 5 point values (100–500). Whoever's turn it is picks a question.
+- **Board** shows the chosen categories x 5 point values (100–500). Players or teams take turns picking a question, one each, whoever won the last one.
 - **Question round** reveals a multiple-choice question with a countdown timer.
 - **Scoring** — a correct answer awards the team points; a wrong or missed answer opens a steal opportunity for the other team.
 - **Boards** — the host picks the classic board or the Christmas board (11 categories of its own).
