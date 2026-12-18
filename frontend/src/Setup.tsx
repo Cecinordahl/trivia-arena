@@ -2,8 +2,6 @@ import { useState } from 'react'
 import type { PlayerView, RoomState, TeamView } from './stomp'
 import { Avatar, CopyButton } from './ui'
 
-const MIN_ANSWER_SECONDS = 10
-const MAX_ANSWER_SECONDS = 300
 const MAX_PLAYERS = 50
 const MAX_TEAM_NAME = 24
 
@@ -19,15 +17,7 @@ export type SetupActions = {
 type SetupProps = {
   state: RoomState
   me: PlayerView | undefined
-  answerSeconds: number
-  onAnswerSecondsChange: (seconds: number) => void
   actions: SetupActions
-}
-
-function formatDuration(totalSeconds: number): string {
-  const minutes = Math.floor(totalSeconds / 60)
-  const seconds = totalSeconds % 60
-  return `${minutes}:${seconds.toString().padStart(2, '0')}`
 }
 
 function PlayerName({ player }: { player: PlayerView }) {
@@ -79,17 +69,7 @@ function ExpectedPlayersEditor({
   )
 }
 
-function StartPanel({
-  state,
-  answerSeconds,
-  onAnswerSecondsChange,
-  onStart,
-}: {
-  state: RoomState
-  answerSeconds: number
-  onAnswerSecondsChange: (seconds: number) => void
-  onStart: () => void
-}) {
+function StartPanel({ state, onStart }: { state: RoomState; onStart: () => void }) {
   const playing = state.players.filter((p) => p.playing)
   let blocker: string | null = null
   if (!state.readyToStart) {
@@ -99,19 +79,6 @@ function StartPanel({
   }
   return (
     <div className="host-panel">
-      <div className="field">
-        <label>
-          Answer time: <span className="slider-value">{formatDuration(answerSeconds)}</span>
-        </label>
-        <input
-          type="range"
-          min={MIN_ANSWER_SECONDS}
-          max={MAX_ANSWER_SECONDS}
-          step={5}
-          value={answerSeconds}
-          onChange={(e) => onAnswerSecondsChange(Number(e.target.value))}
-        />
-      </div>
       <button onClick={onStart} disabled={!state.readyToStart}>
         Start game
       </button>
@@ -120,7 +87,7 @@ function StartPanel({
   )
 }
 
-function WaitingStage({ state, me, answerSeconds, onAnswerSecondsChange, actions }: SetupProps) {
+function WaitingStage({ state, me, actions }: SetupProps) {
   const [editingCount, setEditingCount] = useState(false)
   const isHost = me?.isHost ?? false
   const playing = state.players.filter((p) => p.playing)
@@ -193,12 +160,7 @@ function WaitingStage({ state, me, answerSeconds, onAnswerSecondsChange, actions
       )}
 
       {isHost && !isTeams && (
-        <StartPanel
-          state={state}
-          answerSeconds={answerSeconds}
-          onAnswerSecondsChange={onAnswerSecondsChange}
-          onStart={actions.startGame}
-        />
+        <StartPanel state={state} onStart={actions.startGame} />
       )}
 
       {!isHost && <p className="hint">Waiting for the host to {isTeams ? 'set up teams' : 'start the game'}...</p>}
@@ -310,7 +272,7 @@ function TeamSelect({
   )
 }
 
-function TeamsStage({ state, me, answerSeconds, onAnswerSecondsChange, actions }: SetupProps) {
+function TeamsStage({ state, me, actions }: SetupProps) {
   const isHost = me?.isHost ?? false
   const hostAssigns = isHost && state.assignment === 'MANUAL'
   const unassigned = state.players.filter((p) => p.playing && p.teamNumber === null)
@@ -364,12 +326,7 @@ function TeamsStage({ state, me, answerSeconds, onAnswerSecondsChange, actions }
 
       {isHost ? (
         <div className="card">
-          <StartPanel
-            state={state}
-            answerSeconds={answerSeconds}
-            onAnswerSecondsChange={onAnswerSecondsChange}
-            onStart={actions.startGame}
-          />
+          <StartPanel state={state} onStart={actions.startGame} />
         </div>
       ) : (
         <p className="hint center">Waiting for the host to start the game...</p>

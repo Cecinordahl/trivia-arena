@@ -136,11 +136,8 @@ export function renameTeam(client: Client, code: string, teamNumber: number, nam
   send(client, code, 'rename-team', { teamNumber, name })
 }
 
-export function startGame(client: Client, code: string, answerDurationSeconds: number): void {
-  client.publish({
-    destination: `/app/rooms/${code}/game/start`,
-    body: JSON.stringify({ answerDurationSeconds }),
-  })
+export function startGame(client: Client, code: string): void {
+  send(client, code, 'game/start')
 }
 
 export function selectQuestion(client: Client, code: string, category: string, points: number): void {

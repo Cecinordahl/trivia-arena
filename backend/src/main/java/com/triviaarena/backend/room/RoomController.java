@@ -1,5 +1,6 @@
 package com.triviaarena.backend.room;
 
+import com.triviaarena.backend.game.QuestionBank;
 import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -16,15 +17,21 @@ import org.springframework.web.bind.annotation.RestController;
 public class RoomController {
 
     private final RoomService roomService;
+    private final QuestionBank questionBank;
 
-    public RoomController(RoomService roomService) {
+    public RoomController(RoomService roomService, QuestionBank questionBank) {
         this.roomService = roomService;
+        this.questionBank = questionBank;
     }
 
     @PostMapping
     public ResponseEntity<Map<String, String>> createRoom(@RequestBody CreateRoomRequest request) {
         try {
-            Room room = roomService.createRoom(request.toSettings());
+            RoomSettings settings = request.toSettings();
+            if (!questionBank.categories().containsAll(settings.categories())) {
+                throw new IllegalArgumentException("Unknown category");
+            }
+            Room room = roomService.createRoom(settings);
             return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("code", room.getCode()));
         } catch (IllegalArgumentException e) {
             return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));

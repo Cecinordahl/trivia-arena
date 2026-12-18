@@ -26,7 +26,8 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
         )}
       </p>
       <div className="board-scroll">
-        <table className="board-table">
+        {/* Keeps the squares a sensible size when only a few categories are in play. */}
+        <table className="board-table" style={{ maxWidth: board.categories.length * 160 }}>
           <thead>
             <tr>
               {board.categories.map((category) => (

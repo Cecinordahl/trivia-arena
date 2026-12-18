@@ -14,6 +14,7 @@ import com.triviaarena.backend.room.Room;
 import com.triviaarena.backend.room.RoomService;
 import com.triviaarena.backend.room.RoomSettings;
 import com.triviaarena.backend.room.TeamAssignment;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -33,7 +34,7 @@ class GameServiceTest {
     @BeforeEach
     void setUp() {
         room = roomService.createRoom(
-                new RoomSettings("Quiz night", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL));
+                new RoomSettings("Quiz night", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, questionBank.categories()));
         host = roomService.joinRoom(room.getCode(), "alice", "session-1").orElseThrow();
         other = roomService.joinRoom(room.getCode(), "bob", "session-2").orElseThrow();
         roomService.confirmPlayers(room.getCode(), host.getId());
@@ -59,7 +60,7 @@ class GameServiceTest {
 
     @Test
     void hostStartingGameBroadcastsInitialBoard() {
-        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), host.getId());
 
         BoardMessage board = lastBoard();
         assertThat(board.categories()).isEqualTo(questionBank.categories());
@@ -71,14 +72,14 @@ class GameServiceTest {
 
     @Test
     void nonHostStartIsNoOp() {
-        gameService.startGame(room.getCode(), other.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), other.getId());
 
         verifyNoInteractions(messagingTemplate);
     }
 
     @Test
     void onlyPickingTeamMaySelectACell() {
-        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), host.getId());
 
         gameService.selectQuestion(room.getCode(), other.getId(), "Geography", 100);
         verify(messagingTemplate, org.mockito.Mockito.never())
@@ -90,7 +91,7 @@ class GameServiceTest {
 
     @Test
     void onlyPrimaryTeamMayAnswerDuringPrimaryWindow() {
-        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
 
@@ -109,7 +110,7 @@ class GameServiceTest {
 
     @Test
     void wrongPrimaryAnswerOpensStealWindowAndOtherTeamCanWin() {
-        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
         int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
@@ -135,7 +136,7 @@ class GameServiceTest {
 
     @Test
     void nobodyAnsweringCorrectlyLeavesControlWithOriginalTeam() {
-        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
         int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
@@ -152,7 +153,7 @@ class GameServiceTest {
 
     @Test
     void timeoutDuringPrimaryWindowOpensStealWindow() {
-        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
 
         gameService.endQuestion(room.getCode());
@@ -165,7 +166,7 @@ class GameServiceTest {
 
     @Test
     void timeoutDuringStealWindowEndsRoundWithNoWinnerAndIsIdempotent() {
-        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
         int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
@@ -181,7 +182,7 @@ class GameServiceTest {
 
     @Test
     void exhaustingBoardFinishesGameWithCumulativeScore() {
-        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), host.getId());
         int totalPoints = 0;
         for (String category : questionBank.categories()) {
             for (int points : questionBank.pointValues()) {
@@ -195,7 +196,7 @@ class GameServiceTest {
         int expectedTotal = totalPoints;
         BoardMessage board = lastBoard();
         assertThat(board.gameOver()).isTrue();
-        assertThat(board.usedCells()).hasSize(questionBank.totalCells());
+        assertThat(board.usedCells()).hasSize(questionBank.categories().size() * questionBank.pointValues().size());
         assertThat(board.scoreboard())
                 .filteredOn(entry -> entry.teamName().equals("Red"))
                 .singleElement()
@@ -204,7 +205,7 @@ class GameServiceTest {
 
     @Test
     void selectingAlreadyUsedCellIsNoOp() {
-        gameService.startGame(room.getCode(), host.getId(), GameService.DEFAULT_ANSWER_SECONDS);
+        gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
         gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
@@ -216,23 +217,45 @@ class GameServiceTest {
     }
 
     @Test
-    void requestedAnswerDurationIsClampedToAllowedRange() {
-        gameService.startGame(room.getCode(), host.getId(), 1);
-        gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
+    void gameUsesTheAnswerTimeAndCategoriesChosenAtCreation() {
+        Room solo = roomService.createRoom(new RoomSettings(
+                "Solo", GameMode.SINGLE, true, 0, 0, null, 75, List.of("Science", "Music")));
+        Player soloHost = roomService.joinRoom(solo.getCode(), "host", "c-1").orElseThrow();
+        String topic = "/topic/rooms/" + solo.getCode();
+        gameService.startGame(solo.getCode(), soloHost.getId());
 
-        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
-        verify(messagingTemplate).convertAndSend(eq("/topic/rooms/" + room.getCode() + "/question"), captor.capture());
-        assertThat(((QuestionMessage) captor.getValue()).durationSeconds()).isEqualTo(GameService.MIN_ANSWER_SECONDS);
+        gameService.selectQuestion(solo.getCode(), soloHost.getId(), "Geography", 100);
+        verify(messagingTemplate, org.mockito.Mockito.never())
+                .convertAndSend(eq(topic + "/question"), any(Object.class));
+
+        for (String category : List.of("Science", "Music")) {
+            for (int points : questionBank.pointValues()) {
+                gameService.selectQuestion(solo.getCode(), soloHost.getId(), category, points);
+                Question question = questionBank.find(category, points).orElseThrow();
+                gameService.submitAnswer(solo.getCode(), soloHost.getId(), question.correctOptionIndex());
+            }
+        }
+
+        ArgumentCaptor<Object> questions = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate, times(10)).convertAndSend(eq(topic + "/question"), questions.capture());
+        assertThat(((QuestionMessage) questions.getValue()).durationSeconds()).isEqualTo(75);
+        ArgumentCaptor<Object> boards = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate, times(11)).convertAndSend(eq(topic + "/board"), boards.capture());
+        BoardMessage last = (BoardMessage) boards.getValue();
+        assertThat(last.categories()).containsExactly("Science", "Music");
+        assertThat(last.gameOver()).isTrue();
+        assertThat(((BoardMessage) boards.getAllValues().get(9)).gameOver()).isFalse();
     }
 
     @Test
     void singleModeUsesPlayerNamesAndSkipsHostWhoOnlyHosts() {
-        Room solo = roomService.createRoom(new RoomSettings("Solo", GameMode.SINGLE, false, 0, 0, null));
+        Room solo = roomService.createRoom(new RoomSettings(
+                "Solo", GameMode.SINGLE, false, 0, 0, null, 30, questionBank.categories()));
         Player soloHost = roomService.joinRoom(solo.getCode(), "host", "s-1").orElseThrow();
         roomService.joinRoom(solo.getCode(), "carol", "s-2").orElseThrow();
         roomService.joinRoom(solo.getCode(), "dave", "s-3").orElseThrow();
 
-        assertThat(gameService.startGame(solo.getCode(), soloHost.getId(), 30)).isTrue();
+        assertThat(gameService.startGame(solo.getCode(), soloHost.getId())).isTrue();
 
         ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
         verify(messagingTemplate).convertAndSend(eq("/topic/rooms/" + solo.getCode() + "/board"), captor.capture());
@@ -245,12 +268,12 @@ class GameServiceTest {
     @Test
     void teamsGameCannotStartBeforeTeamsAreSetUp() {
         Room fresh = roomService.createRoom(
-                new RoomSettings("Fresh", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL));
+                new RoomSettings("Fresh", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, questionBank.categories()));
         Player freshHost = roomService.joinRoom(fresh.getCode(), "host", "f-1").orElseThrow();
         roomService.joinRoom(fresh.getCode(), "zed", "f-2").orElseThrow();
 
-        assertThat(gameService.startGame(fresh.getCode(), freshHost.getId(), 30)).isFalse();
+        assertThat(gameService.startGame(fresh.getCode(), freshHost.getId())).isFalse();
         roomService.confirmPlayers(fresh.getCode(), freshHost.getId());
-        assertThat(gameService.startGame(fresh.getCode(), freshHost.getId(), 30)).isFalse();
+        assertThat(gameService.startGame(fresh.getCode(), freshHost.getId())).isFalse();
     }
 }

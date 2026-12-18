@@ -8,6 +8,8 @@ export type CreateRoomRequest = {
   expectedPlayers?: number
   teamCount?: number
   assignment?: TeamAssignment
+  answerSeconds: number
+  categories: string[]
 }
 
 async function errorMessage(res: Response): Promise<string> {
@@ -18,6 +20,13 @@ async function errorMessage(res: Response): Promise<string> {
     // not JSON
   }
   return `Request failed: ${res.status}`
+}
+
+/** The categories a host can choose from. */
+export async function fetchCategories(): Promise<string[]> {
+  const res = await fetch('/api/categories')
+  if (!res.ok) throw new Error(await errorMessage(res))
+  return res.json() as Promise<string[]>
 }
 
 export async function createRoom(request: CreateRoomRequest): Promise<{ code: string }> {

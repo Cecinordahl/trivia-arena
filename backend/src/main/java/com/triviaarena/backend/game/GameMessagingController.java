@@ -22,11 +22,10 @@ public class GameMessagingController {
     }
 
     @MessageMapping("/rooms/{code}/game/start")
-    public void start(
-            @DestinationVariable String code, StartGameRequest request, SimpMessageHeaderAccessor headerAccessor) {
+    public void start(@DestinationVariable String code, SimpMessageHeaderAccessor headerAccessor) {
         roomService
                 .findBySessionId(headerAccessor.getSessionId())
-                .filter(player -> gameService.startGame(code, player.getId(), request.answerDurationSeconds()))
+                .filter(player -> gameService.startGame(code, player.getId()))
                 .ifPresent(player -> roomMessaging.broadcastState(code));
     }
 

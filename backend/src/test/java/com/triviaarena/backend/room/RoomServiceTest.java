@@ -9,10 +9,13 @@ import org.junit.jupiter.api.Test;
 
 class RoomServiceTest {
 
+    private static final List<String> CATEGORIES = List.of("Science");
+
     private final RoomService roomService = new RoomService();
 
     private Room teamsRoom(int players, int teams, TeamAssignment assignment, boolean hostPlays) {
-        return roomService.createRoom(new RoomSettings("Quiz", GameMode.TEAMS, hostPlays, players, teams, assignment));
+        return roomService.createRoom(
+                new RoomSettings("Quiz", GameMode.TEAMS, hostPlays, players, teams, assignment, 30, CATEGORIES));
     }
 
     private Player join(Room room, String name) {
@@ -30,13 +33,25 @@ class RoomServiceTest {
 
     @Test
     void settingsRejectInvalidValues() {
-        assertThatThrownBy(() -> new RoomSettings(" ", GameMode.SINGLE, true, 0, 0, null))
+        assertThatThrownBy(() -> new RoomSettings(" ", GameMode.SINGLE, true, 0, 0, null, 30, CATEGORIES))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new RoomSettings("Q", GameMode.TEAMS, true, 4, 1, TeamAssignment.RANDOM))
+        assertThatThrownBy(() -> new RoomSettings("Q", GameMode.TEAMS, true, 4, 1, TeamAssignment.RANDOM, 30, CATEGORIES))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new RoomSettings("Q", GameMode.TEAMS, true, 2, 3, TeamAssignment.RANDOM))
+        assertThatThrownBy(() -> new RoomSettings("Q", GameMode.TEAMS, true, 2, 3, TeamAssignment.RANDOM, 30, CATEGORIES))
                 .isInstanceOf(IllegalArgumentException.class);
-        assertThatThrownBy(() -> new RoomSettings("Q", GameMode.TEAMS, true, 4, 2, null))
+        assertThatThrownBy(() -> new RoomSettings("Q", GameMode.TEAMS, true, 4, 2, null, 30, CATEGORIES))
+                .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void settingsRejectBadAnswerTimeOrNoCategories() {
+        for (int seconds : new int[] {9, 301}) {
+            assertThatThrownBy(() -> new RoomSettings("Q", GameMode.SINGLE, true, 0, 0, null, seconds, CATEGORIES))
+                    .isInstanceOf(IllegalArgumentException.class);
+        }
+        assertThatThrownBy(() -> new RoomSettings("Q", GameMode.SINGLE, true, 0, 0, null, 30, List.of()))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> new RoomSettings("Q", GameMode.SINGLE, true, 0, 0, null, 30, null))
                 .isInstanceOf(IllegalArgumentException.class);
     }
 

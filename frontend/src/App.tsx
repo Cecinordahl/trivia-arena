@@ -1,7 +1,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { checkJoin, createRoom, type GameMode, type TeamAssignment } from './api'
+import { checkJoin, createRoom, fetchCategories, type GameMode, type TeamAssignment } from './api'
 import Lobby from './Lobby'
-import { Title } from './ui'
+import { categoryIcon, Title } from './ui'
 
 type Screen = 'choose' | 'create' | 'join'
 
@@ -10,6 +10,15 @@ const MAX_GAME_NAME = 40
 const MIN_TEAMS = 2
 const MAX_TEAMS = 10
 const MAX_PLAYERS = 50
+const MIN_ANSWER_SECONDS = 10
+const MAX_ANSWER_SECONDS = 300
+const DEFAULT_ANSWER_SECONDS = 30
+
+function formatDuration(totalSeconds: number): string {
+  const minutes = Math.floor(totalSeconds / 60)
+  const seconds = totalSeconds % 60
+  return `${minutes}:${seconds.toString().padStart(2, '0')}`
+}
 
 type ChoiceProps<T extends string | boolean> = {
   label: string
@@ -43,7 +52,7 @@ function Choice<T extends string | boolean>({ label, value, options, onChange }:
   )
 }
 
-function Field({ id, label, children }: { id: string; label: string; children: ReactNode }) {
+function Field({ id, label, children }: { id: string; label: ReactNode; children: ReactNode }) {
   return (
     <div className="field">
       <label htmlFor={id}>{label}</label>
@@ -67,6 +76,11 @@ function App() {
   const [teamCount, setTeamCount] = useState(2)
   const [assignment, setAssignment] = useState<TeamAssignment>('RANDOM')
 
+  const [answerSeconds, setAnswerSeconds] = useState(DEFAULT_ANSWER_SECONDS)
+  const [allCategories, setAllCategories] = useState<string[]>([])
+  const [excluded, setExcluded] = useState<string[]>([])
+  const categories = allCategories.filter((category) => !excluded.includes(category))
+
   // Join
   const [joinCode, setJoinCode] = useState('')
   const [joinName, setJoinName] = useState('')
@@ -74,6 +88,20 @@ function App() {
   function go(next: Screen) {
     setError(null)
     setScreen(next)
+  }
+
+  async function openCreate() {
+    go('create')
+    if (allCategories.length > 0) return
+    try {
+      setAllCategories(await fetchCategories())
+    } catch {
+      setError('Could not load the categories. Go back and try again.')
+    }
+  }
+
+  function toggleCategory(category: string) {
+    setExcluded((prev) => (prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category]))
   }
 
   const createProblem = (() => {
@@ -84,6 +112,7 @@ function App() {
       if (!(playerCount >= teamCount && playerCount <= MAX_PLAYERS))
         return `Players must be at least the number of teams (max ${MAX_PLAYERS})`
     }
+    if (categories.length === 0) return 'Choose at least one category'
     return null
   })()
 
@@ -98,6 +127,8 @@ function App() {
         mode,
         hostPlays,
         ...(mode === 'TEAMS' ? { expectedPlayers: playerCount, teamCount, assignment } : {}),
+        answerSeconds,
+        categories,
       })
       setSession({ code: room.code, nickname: hostName.trim() })
     } catch (err) {
@@ -143,7 +174,7 @@ function App() {
 
       {screen === 'choose' && (
         <div className="landing">
-          <button className="landing-option create" onClick={() => go('create')}>
+          <button className="landing-option create" onClick={() => void openCreate()}>
             <span className="landing-icon" aria-hidden>
               🎤
             </span>
@@ -241,6 +272,59 @@ function App() {
                 ]}
               />
             </>
+          )}
+
+          <Field
+            id="answer-time"
+            label={
+              <>
+                Answer time: <span className="slider-value">{formatDuration(answerSeconds)}</span>
+              </>
+            }
+          >
+            <input
+              id="answer-time"
+              type="range"
+              min={MIN_ANSWER_SECONDS}
+              max={MAX_ANSWER_SECONDS}
+              step={5}
+              value={answerSeconds}
+              aria-valuetext={formatDuration(answerSeconds)}
+              onChange={(e) => setAnswerSeconds(Number(e.target.value))}
+            />
+          </Field>
+
+          {allCategories.length > 0 && (
+            <fieldset className="field choice">
+              <legend>
+                Categories ({categories.length} of {allCategories.length})
+              </legend>
+              <div className="category-options">
+                {allCategories.map((category) => {
+                  const selected = !excluded.includes(category)
+                  return (
+                    <button
+                      key={category}
+                      type="button"
+                      className={selected ? 'choice-option selected' : 'choice-option'}
+                      aria-pressed={selected}
+                      onClick={() => toggleCategory(category)}
+                    >
+                      <span aria-hidden>{categoryIcon(category)}</span>
+                      {category}
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="row">
+                <button type="button" className="link" onClick={() => setExcluded([])}>
+                  Select all
+                </button>
+                <button type="button" className="link" onClick={() => setExcluded(allCategories)}>
+                  Clear all
+                </button>
+              </div>
+            </fieldset>
           )}
 
           {error && <p className="error-text">{error}</p>}

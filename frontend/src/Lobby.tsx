@@ -29,7 +29,6 @@ type LobbyProps = {
 type View = 'lobby' | 'board' | 'question' | 'results' | 'finished'
 
 const RESULTS_DISPLAY_MS = 4000
-const DEFAULT_ANSWER_SECONDS = 30
 
 function Lobby({ code, nickname, onLeave }: LobbyProps) {
   const [roomState, setRoomState] = useState<RoomState | null>(null)
@@ -37,7 +36,6 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
   const [board, setBoard] = useState<BoardMessage | null>(null)
   const [question, setQuestion] = useState<QuestionMessage | null>(null)
   const [results, setResults] = useState<ResultsMessage | null>(null)
-  const [answerSeconds, setAnswerSeconds] = useState(DEFAULT_ANSWER_SECONDS)
   const clientRef = useRef<Client | null>(null)
   const pendingBoardRef = useRef<BoardMessage | null>(null)
 
@@ -92,7 +90,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
     shuffleTeams: () => withClient((c) => shuffleTeams(c, code)),
     assignTeam: (playerId, teamNumber) => withClient((c) => assignTeam(c, code, playerId, teamNumber)),
     renameTeam: (teamNumber, name) => withClient((c) => renameTeam(c, code, teamNumber, name)),
-    startGame: () => withClient((c) => startGame(c, code, answerSeconds)),
+    startGame: () => withClient((c) => startGame(c, code)),
   }
 
   function handleSelect(category: string, points: number) {
@@ -114,13 +112,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
 
       {view === 'lobby' &&
         (roomState ? (
-          <Setup
-            state={roomState}
-            me={me}
-            answerSeconds={answerSeconds}
-            onAnswerSecondsChange={setAnswerSeconds}
-            actions={actions}
-          />
+          <Setup state={roomState} me={me} actions={actions} />
         ) : (
           <div className="card">
             <p>Connecting...</p>

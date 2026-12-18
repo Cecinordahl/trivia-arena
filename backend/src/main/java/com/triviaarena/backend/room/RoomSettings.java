@@ -1,5 +1,7 @@
 package com.triviaarena.backend.room;
 
+import java.util.List;
+
 /** What the host chose when creating the game. Always valid: the constructor rejects anything else. */
 public record RoomSettings(
         String gameName,
@@ -7,12 +9,17 @@ public record RoomSettings(
         boolean hostPlays,
         int expectedPlayers,
         int teamCount,
-        TeamAssignment assignment) {
+        TeamAssignment assignment,
+        int answerSeconds,
+        List<String> categories) {
 
     public static final int MAX_GAME_NAME_LENGTH = 40;
     public static final int MIN_TEAMS = 2;
     public static final int MAX_TEAMS = 10;
     public static final int MAX_PLAYERS = 50;
+    public static final int MIN_ANSWER_SECONDS = 10;
+    public static final int MAX_ANSWER_SECONDS = 300;
+    public static final int DEFAULT_ANSWER_SECONDS = 30;
 
     public RoomSettings {
         gameName = gameName == null ? "" : gameName.trim();
@@ -22,6 +29,14 @@ public record RoomSettings(
         if (mode == null) {
             throw new IllegalArgumentException("Choose single players or teams");
         }
+        if (answerSeconds < MIN_ANSWER_SECONDS || answerSeconds > MAX_ANSWER_SECONDS) {
+            throw new IllegalArgumentException(
+                    "Answer time must be " + MIN_ANSWER_SECONDS + "-" + MAX_ANSWER_SECONDS + " seconds");
+        }
+        if (categories == null || categories.isEmpty()) {
+            throw new IllegalArgumentException("Choose at least one category");
+        }
+        categories = categories.stream().distinct().toList();
         if (mode == GameMode.SINGLE) {
             expectedPlayers = 0;
             teamCount = 0;

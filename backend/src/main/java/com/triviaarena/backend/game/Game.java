@@ -11,6 +11,7 @@ public class Game {
 
     private final String roomCode;
     private final int answerDurationSeconds;
+    private final List<String> categories;
     private GamePhase phase = GamePhase.SELECTION;
     private final List<String> teamOrder;
     private final Map<String, Integer> teamScores = new HashMap<>();
@@ -22,10 +23,11 @@ public class Game {
     private final Set<String> attemptedTeams = new HashSet<>();
     private volatile ScheduledFuture<?> timeoutFuture;
 
-    public Game(String roomCode, List<String> teamOrder, int answerDurationSeconds) {
+    public Game(String roomCode, List<String> teamOrder, int answerDurationSeconds, List<String> categories) {
         this.roomCode = roomCode;
         this.teamOrder = teamOrder;
         this.answerDurationSeconds = answerDurationSeconds;
+        this.categories = categories;
         this.pickingTeam = teamOrder.isEmpty() ? null : teamOrder.get(0);
         teamOrder.forEach(team -> teamScores.put(team, 0));
     }
@@ -36,6 +38,11 @@ public class Game {
 
     public int getAnswerDurationSeconds() {
         return answerDurationSeconds;
+    }
+
+    /** The categories on this game's board, in column order. */
+    public List<String> getCategories() {
+        return categories;
     }
 
     public GamePhase getPhase() {

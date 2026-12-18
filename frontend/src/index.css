@@ -465,6 +465,19 @@ fieldset.choice legend {
     0 4px 0 #d39a32;
 }
 
+.category-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.category-options .choice-option {
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+}
+
 .choice-text {
   display: flex;
   flex-direction: column;
@@ -804,6 +817,7 @@ input[type='range'] {
   border-collapse: separate;
   border-spacing: 10px;
   table-layout: fixed;
+  margin: 0 auto;
 }
 
 .board-table th,

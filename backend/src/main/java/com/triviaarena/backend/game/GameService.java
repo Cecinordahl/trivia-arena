@@ -4,6 +4,7 @@ import com.triviaarena.backend.room.LobbyStage;
 import com.triviaarena.backend.room.Player;
 import com.triviaarena.backend.room.Room;
 import com.triviaarena.backend.room.RoomService;
+import com.triviaarena.backend.room.RoomSettings;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -18,10 +19,6 @@ import org.springframework.stereotype.Service;
 @Service
 public class GameService {
 
-    static final int MIN_ANSWER_SECONDS = 10;
-    static final int MAX_ANSWER_SECONDS = 300;
-    static final int DEFAULT_ANSWER_SECONDS = 30;
-
     private final RoomService roomService;
     private final QuestionBank questionBank;
     private final SimpMessagingTemplate messagingTemplate;
@@ -35,7 +32,7 @@ public class GameService {
     }
 
     /** Returns true if the game started. */
-    public boolean startGame(String code, String requestingPlayerId, int requestedAnswerSeconds) {
+    public boolean startGame(String code, String requestingPlayerId) {
         Room room = roomService.getRoom(code).orElse(null);
         if (room == null) {
             return false;
@@ -45,9 +42,9 @@ public class GameService {
             if (!requestingPlayerId.equals(room.getHostPlayerId()) || games.containsKey(code) || !room.isReadyToStart()) {
                 return false;
             }
-            int answerDurationSeconds =
-                    Math.max(MIN_ANSWER_SECONDS, Math.min(MAX_ANSWER_SECONDS, requestedAnswerSeconds));
-            game = new Game(code, new ArrayList<>(room.competitorNames()), answerDurationSeconds);
+            RoomSettings settings = room.getSettings();
+            game = new Game(
+                    code, new ArrayList<>(room.competitorNames()), settings.answerSeconds(), settings.categories());
             games.put(code, game);
             room.setStage(LobbyStage.STARTED);
         }
@@ -71,7 +68,7 @@ public class GameService {
                 return;
             }
             BoardCell cell = new BoardCell(category, points);
-            if (game.getUsedCells().contains(cell)) {
+            if (!game.getCategories().contains(category) || game.getUsedCells().contains(cell)) {
                 return;
             }
             Question question = questionBank.find(category, points).orElse(null);
@@ -170,7 +167,8 @@ public class GameService {
             game.getTeamScores().merge(winningTeam, game.getCurrentQuestion().points(), Integer::sum);
             game.setPickingTeam(winningTeam);
         }
-        boolean finished = game.getUsedCells().size() >= questionBank.totalCells();
+        int totalCells = game.getCategories().size() * questionBank.pointValues().size();
+        boolean finished = game.getUsedCells().size() >= totalCells;
         broadcastResults(code, game, winningTeam, finished);
         game.setPhase(finished ? GamePhase.FINISHED : GamePhase.SELECTION);
         broadcastBoard(code, game);
@@ -208,7 +206,7 @@ public class GameService {
         messagingTemplate.convertAndSend(
                 "/topic/rooms/" + code + "/board",
                 new BoardMessage(
-                        questionBank.categories(),
+                        game.getCategories(),
                         questionBank.pointValues(),
                         List.copyOf(game.getUsedCells()),
                         game.getPickingTeam(),

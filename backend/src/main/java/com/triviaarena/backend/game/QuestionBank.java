@@ -410,8 +410,4 @@ public class QuestionBank {
                 .filter(q -> q.category().equals(category) && q.points() == points)
                 .findFirst();
     }
-
-    public int totalCells() {
-        return questions.size();
-    }
 }
