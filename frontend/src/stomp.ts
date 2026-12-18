@@ -54,11 +54,16 @@ export type BoardMessage = {
   gameOver: boolean
 }
 
+export type QuestionText = {
+  text: string
+  options: string[]
+}
+
 export type QuestionMessage = {
   category: string
   points: number
-  text: string
-  options: string[]
+  en: QuestionText
+  no: QuestionText
   durationSeconds: number
   stealPhase: boolean
   primaryTeam: string

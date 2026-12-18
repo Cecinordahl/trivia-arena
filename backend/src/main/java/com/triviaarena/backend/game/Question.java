@@ -1,6 +1,4 @@
 package com.triviaarena.backend.game;
 
-import java.util.List;
-
-public record Question(
-        String id, String category, int points, String text, List<String> options, int correctOptionIndex) {}
+/** The category is an identifier; clients translate it for display. */
+public record Question(String category, int points, int correctOptionIndex, QuestionText en, QuestionText no) {}

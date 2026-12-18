@@ -112,6 +112,31 @@ p {
   right: 6px;
 }
 
+/* ---------- Language ---------- */
+
+.language-switch {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  /* clears the frame's corner circle */
+  margin: -0.75rem 1rem 1.25rem 0;
+}
+
+.language-switch button {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.85rem;
+  background: var(--tile);
+  border-color: var(--cream-border);
+  color: var(--ink);
+  box-shadow: 0 3px 0 var(--cream-border);
+}
+
+.language-switch button.selected {
+  background: var(--gold-hi);
+  border-color: var(--gold-dark);
+  box-shadow: 0 3px 0 var(--gold-dark);
+}
+
 /* ---------- Title ---------- */
 
 .title {

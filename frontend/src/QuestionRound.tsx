@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { QuestionMessage, ResultsMessage } from './stomp'
+import { useI18n } from './i18n'
 import { categoryIcon } from './ui'
 
 type QuestionRoundProps = {
@@ -12,6 +13,9 @@ type QuestionRoundProps = {
 }
 
 function QuestionRound({ question, results, myTeam, answeredWrong, onAnswer }: QuestionRoundProps) {
+  const { language, t, categoryName, teamLabel } = useI18n()
+  const { text, options } = question[language]
+  const primaryTeam = teamLabel(question.primaryTeam)
   const [selected, setSelected] = useState<number | null>(null)
   const [secondsLeft, setSecondsLeft] = useState(question.durationSeconds)
 
@@ -45,32 +49,30 @@ function QuestionRound({ question, results, myTeam, answeredWrong, onAnswer }: Q
   return (
     <div>
       <h2 className="question-header">
-        <span aria-hidden>{categoryIcon(question.category)}</span> {question.category} —{' '}
+        <span aria-hidden>{categoryIcon(question.category)}</span> {categoryName(question.category)} —{' '}
         <span className="points">{question.points}</span>
       </h2>
       {results ? (
         <div className="results-banner">
           <p>
-            Correct answer: <strong>{question.options[results.correctOptionIndex]}</strong> <span className="check">✓</span>
+            {t.correctAnswer} <strong>{options[results.correctOptionIndex]}</strong> <span className="check">✓</span>
           </p>
           {results.winningTeam ? (
-            <p className="winner">✨ {results.winningTeam} won {results.points} points! 🪙</p>
+            <p className="winner">✨ {t.won(teamLabel(results.winningTeam), results.points)} 🪙</p>
           ) : (
-            <p className="no-winner">Nobody got it.</p>
+            <p className="no-winner">{t.nobodyGotIt}</p>
           )}
         </div>
       ) : (
         <>
           <p className="status-line">
-            {question.stealPhase
-              ? `Steal! Anyone except ${question.primaryTeam} can answer.`
-              : `${question.primaryTeam} is answering...`}
+            {question.stealPhase ? t.steal(primaryTeam) : t.isAnswering(primaryTeam)}
           </p>
           <p className={`countdown ${secondsLeft <= 5 ? 'low' : ''}`}>{String(secondsLeft).padStart(2, '0')}s</p>
-          <p className="question-text">{question.text}</p>
+          <p className="question-text">{text}</p>
           <ul className="options">
-            {question.options.map((option, index) => (
-              <li key={option}>
+            {options.map((option, index) => (
+              <li key={index}>
                 <button
                   onClick={() => handleAnswer(index)}
                   disabled={!canAnswer || selected !== null}
@@ -83,13 +85,12 @@ function QuestionRound({ question, results, myTeam, answeredWrong, onAnswer }: Q
           </ul>
           {missed ? (
             <p className="missed-note" role="status">
-              <strong>{answeredWrong ? '🤔 Hmm, not quite right!' : '⏰ Time’s up!'}</strong> Let’s see if anyone else
-              knows it...
+              <strong>{answeredWrong ? `🤔 ${t.notQuiteRight}` : `⏰ ${t.timesUp}`}</strong> {t.anyoneElse}
             </p>
           ) : (
             !canAnswer && (
               <p className="status-line" style={{ marginTop: '1rem' }}>
-                Waiting for {question.stealPhase ? 'the others' : question.primaryTeam}...
+                {question.stealPhase ? t.waitingForOthers : t.waitingFor(primaryTeam)}
               </p>
             )
           )}

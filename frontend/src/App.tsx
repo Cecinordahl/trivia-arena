@@ -1,7 +1,8 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { checkJoin, createRoom, fetchCategories, type GameMode, type TeamAssignment } from './api'
+import { ApiError, checkJoin, createRoom, fetchCategories, type GameMode, type TeamAssignment } from './api'
+import { useI18n, type ErrorCode } from './i18n'
 import Lobby from './Lobby'
-import { categoryIcon, Title } from './ui'
+import { categoryIcon, LanguageSwitch, Title } from './ui'
 
 type Screen = 'choose' | 'create' | 'join'
 
@@ -18,6 +19,11 @@ function formatDuration(totalSeconds: number): string {
   const minutes = Math.floor(totalSeconds / 60)
   const seconds = totalSeconds % 60
   return `${minutes}:${seconds.toString().padStart(2, '0')}`
+}
+
+function toErrorCode(err: unknown): ErrorCode {
+  const code = err instanceof ApiError ? err.code : undefined
+  return code === 'NOT_FOUND' || code === 'INVALID_NAME' || code === 'NAME_TAKEN' || code === 'LOCKED' ? code : 'UNKNOWN'
 }
 
 type ChoiceProps<T extends string | boolean> = {
@@ -62,9 +68,10 @@ function Field({ id, label, children }: { id: string; label: ReactNode; children
 }
 
 function App() {
+  const { t, categoryName } = useI18n()
   const [screen, setScreen] = useState<Screen>('choose')
   const [session, setSession] = useState<{ code: string; nickname: string } | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<ErrorCode | null>(null)
   const [busy, setBusy] = useState(false)
 
   // Create
@@ -96,7 +103,7 @@ function App() {
     try {
       setAllCategories(await fetchCategories())
     } catch {
-      setError('Could not load the categories. Go back and try again.')
+      setError('CATEGORIES')
     }
   }
 
@@ -105,14 +112,14 @@ function App() {
   }
 
   const createProblem = (() => {
-    if (!gameName.trim()) return 'Give the game a name'
-    if (!hostName.trim()) return 'Enter your name'
+    if (!gameName.trim()) return t.needGameName
+    if (!hostName.trim()) return t.needYourName
     if (mode === 'TEAMS') {
-      if (!(teamCount >= MIN_TEAMS && teamCount <= MAX_TEAMS)) return `Teams must be ${MIN_TEAMS}–${MAX_TEAMS}`
+      if (!(teamCount >= MIN_TEAMS && teamCount <= MAX_TEAMS)) return t.teamRange(MIN_TEAMS, MAX_TEAMS)
       if (!(playerCount >= teamCount && playerCount <= MAX_PLAYERS))
-        return `Players must be at least the number of teams (max ${MAX_PLAYERS})`
+        return t.playerRange(MAX_PLAYERS)
     }
-    if (categories.length === 0) return 'Choose at least one category'
+    if (categories.length === 0) return t.needCategory
     return null
   })()
 
@@ -132,7 +139,7 @@ function App() {
       })
       setSession({ code: room.code, nickname: hostName.trim() })
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      setError(toErrorCode(err))
     } finally {
       setBusy(false)
     }
@@ -149,7 +156,7 @@ function App() {
       await checkJoin(code, nickname)
       setSession({ code, nickname })
     } catch (err) {
-      setError(err instanceof Error ? err.message : String(err))
+      setError(toErrorCode(err))
     } finally {
       setBusy(false)
     }
@@ -170,6 +177,7 @@ function App() {
 
   return (
     <main className="app-shell">
+      <LanguageSwitch />
       <Title>Trivia Arena</Title>
 
       {screen === 'choose' && (
@@ -179,8 +187,8 @@ function App() {
               🎤
             </span>
             <span className="landing-text">
-              <strong>Create a game</strong>
-              <span>Host a new game and invite players</span>
+              <strong>{t.createGame}</strong>
+              <span>{t.createGameHint}</span>
             </span>
           </button>
           <button className="landing-option join" onClick={() => go('join')}>
@@ -188,8 +196,8 @@ function App() {
               🎟️
             </span>
             <span className="landing-text">
-              <strong>Join a game</strong>
-              <span>Enter the code from your host</span>
+              <strong>{t.joinGame}</strong>
+              <span>{t.joinGameHint}</span>
             </span>
           </button>
         </div>
@@ -198,50 +206,50 @@ function App() {
       {screen === 'create' && (
         <form className="card" onSubmit={handleCreate}>
           <h2 className="card-header">
-            <span aria-hidden>📋</span> Create a game
+            <span aria-hidden>📋</span> {t.createGame}
           </h2>
-          <Field id="game-name" label="Game name">
+          <Field id="game-name" label={t.gameName}>
             <input
               id="game-name"
               value={gameName}
               onChange={(e) => setGameName(e.target.value)}
-              placeholder="e.g. Friday quiz night"
+              placeholder={t.gameNamePlaceholder}
               maxLength={MAX_GAME_NAME}
               autoFocus
             />
           </Field>
-          <Field id="host-name" label="Your name">
+          <Field id="host-name" label={t.yourName}>
             <input
               id="host-name"
               value={hostName}
               onChange={(e) => setHostName(e.target.value)}
-              placeholder="Your name"
+              placeholder={t.yourName}
               maxLength={MAX_NAME}
             />
           </Field>
           <Choice
-            label="Your role"
+            label={t.yourRole}
             value={hostPlays}
             onChange={setHostPlays}
             options={[
-              { value: true, label: 'Host and play', hint: 'You run the game and answer questions too' },
-              { value: false, label: 'Just host', hint: 'You run the game but don’t play' },
+              { value: true, label: t.hostAndPlay, hint: t.hostAndPlayHint },
+              { value: false, label: t.justHost, hint: t.justHostHint },
             ]}
           />
           <Choice
-            label="Play as"
+            label={t.playAs}
             value={mode}
             onChange={setMode}
             options={[
-              { value: 'SINGLE', label: 'Single players', hint: 'Everyone plays for themselves' },
-              { value: 'TEAMS', label: 'Teams', hint: 'Players are split into teams' },
+              { value: 'SINGLE', label: t.singlePlayers, hint: t.singlePlayersHint },
+              { value: 'TEAMS', label: t.teams, hint: t.teamsHint },
             ]}
           />
 
           {mode === 'TEAMS' && (
             <>
               <div className="row field-row">
-                <Field id="player-count" label={hostPlays ? 'Players (including you)' : 'Players'}>
+                <Field id="player-count" label={hostPlays ? t.playersIncludingYou : t.players}>
                   <input
                     id="player-count"
                     type="number"
@@ -251,7 +259,7 @@ function App() {
                     onChange={(e) => setPlayerCount(e.target.valueAsNumber)}
                   />
                 </Field>
-                <Field id="team-count" label="Teams">
+                <Field id="team-count" label={t.teams}>
                   <input
                     id="team-count"
                     type="number"
@@ -263,12 +271,12 @@ function App() {
                 </Field>
               </div>
               <Choice
-                label="Team assignment"
+                label={t.teamAssignment}
                 value={assignment}
                 onChange={setAssignment}
                 options={[
-                  { value: 'RANDOM', label: 'Random', hint: 'Shuffled once everyone has joined' },
-                  { value: 'MANUAL', label: 'I’ll assign', hint: 'You put each player on a team' },
+                  { value: 'RANDOM', label: t.random, hint: t.randomHint },
+                  { value: 'MANUAL', label: t.manual, hint: t.manualHint },
                 ]}
               />
             </>
@@ -278,7 +286,7 @@ function App() {
             id="answer-time"
             label={
               <>
-                Answer time: <span className="slider-value">{formatDuration(answerSeconds)}</span>
+                {t.answerTime} <span className="slider-value">{formatDuration(answerSeconds)}</span>
               </>
             }
           >
@@ -297,7 +305,7 @@ function App() {
           {allCategories.length > 0 && (
             <fieldset className="field choice">
               <legend>
-                Categories ({categories.length} of {allCategories.length})
+                {t.categoryCount(categories.length, allCategories.length)}
               </legend>
               <div className="category-options">
                 {allCategories.map((category) => {
@@ -311,29 +319,29 @@ function App() {
                       onClick={() => toggleCategory(category)}
                     >
                       <span aria-hidden>{categoryIcon(category)}</span>
-                      {category}
+                      {categoryName(category)}
                     </button>
                   )
                 })}
               </div>
               <div className="row">
                 <button type="button" className="link" onClick={() => setExcluded([])}>
-                  Select all
+                  {t.selectAll}
                 </button>
                 <button type="button" className="link" onClick={() => setExcluded(allCategories)}>
-                  Clear all
+                  {t.clearAll}
                 </button>
               </div>
             </fieldset>
           )}
 
-          {error && <p className="error-text">{error}</p>}
+          {error && <p className="error-text">{t.errors[error]}</p>}
           <div className="row form-actions">
             <button type="button" className="secondary" onClick={() => go('choose')}>
-              Back
+              {t.back}
             </button>
             <button type="submit" disabled={busy || createProblem !== null} title={createProblem ?? undefined}>
-              Create game
+              {t.createSubmit}
             </button>
           </div>
           {createProblem && (gameName || hostName) && <p className="hint">{createProblem}</p>}
@@ -343,9 +351,9 @@ function App() {
       {screen === 'join' && (
         <form className="card" onSubmit={handleJoin}>
           <h2 className="card-header">
-            <span aria-hidden>🎟️</span> Join a game
+            <span aria-hidden>🎟️</span> {t.joinGame}
           </h2>
-          <Field id="join-code" label="Game code">
+          <Field id="join-code" label={t.gameCode}>
             <input
               id="join-code"
               className="code-input"
@@ -357,22 +365,22 @@ function App() {
               autoFocus
             />
           </Field>
-          <Field id="join-name" label="Your name">
+          <Field id="join-name" label={t.yourName}>
             <input
               id="join-name"
               value={joinName}
               onChange={(e) => setJoinName(e.target.value)}
-              placeholder="Your name"
+              placeholder={t.yourName}
               maxLength={MAX_NAME}
             />
           </Field>
-          {error && <p className="error-text">{error}</p>}
+          {error && <p className="error-text">{t.errors[error]}</p>}
           <div className="row form-actions">
             <button type="button" className="secondary" onClick={() => go('choose')}>
-              Back
+              {t.back}
             </button>
             <button type="submit" disabled={busy || !joinCode.trim() || !joinName.trim()}>
-              Join game
+              {t.joinSubmit}
             </button>
           </div>
         </form>

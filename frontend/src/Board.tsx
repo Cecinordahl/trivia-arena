@@ -1,4 +1,5 @@
 import type { BoardMessage } from './stomp'
+import { useI18n } from './i18n'
 import { Avatar, categoryIcon } from './ui'
 
 type BoardProps = {
@@ -8,6 +9,7 @@ type BoardProps = {
 }
 
 function Board({ board, myTeam, onSelect }: BoardProps) {
+  const { t, categoryName, teamLabel } = useI18n()
   const canPick = myTeam !== null && myTeam === board.pickingTeam
 
   function isUsed(category: string, points: number): boolean {
@@ -19,10 +21,12 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
       <p className="board-turn">
         {board.pickingTeam ? (
           <>
-            <strong>{board.pickingTeam}</strong>'s turn to pick{canPick ? ' — choose a square!' : ''}
+            <strong>{teamLabel(board.pickingTeam)}</strong>
+            {t.turnToPick}
+            {canPick ? t.chooseSquare : ''}
           </>
         ) : (
-          'Waiting for players...'
+          t.waitingForPlayers
         )}
       </p>
       <div className="board-scroll">
@@ -35,7 +39,7 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
                   <span className="category-icon" aria-hidden>
                     {categoryIcon(category)}
                   </span>
-                  {category}
+                  {categoryName(category)}
                 </th>
               ))}
             </tr>
@@ -62,13 +66,13 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
           </tbody>
         </table>
       </div>
-      <h3>Scores</h3>
+      <h3>{t.scores}</h3>
       <ol className="scoreboard">
         {board.scoreboard.map((entry) => (
           <li key={entry.teamName}>
             <span className="score-name">
-              <Avatar name={entry.teamName} size="sm" />
-              {entry.teamName}
+              <Avatar name={teamLabel(entry.teamName)} size="sm" />
+              {teamLabel(entry.teamName)}
             </span>
             <span className="score">{entry.score}</span>
           </li>

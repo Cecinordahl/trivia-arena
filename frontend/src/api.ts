@@ -12,20 +12,30 @@ export type CreateRoomRequest = {
   categories: string[]
 }
 
-async function errorMessage(res: Response): Promise<string> {
+/** Why a request failed. The code is set when the server gives a reason the player can act on. */
+export class ApiError extends Error {
+  readonly code: string | undefined
+
+  constructor(message: string, code?: string) {
+    super(message)
+    this.code = code
+  }
+}
+
+async function toError(res: Response): Promise<ApiError> {
   try {
-    const body = (await res.json()) as { error?: string }
-    if (body.error) return body.error
+    const body = (await res.json()) as { error?: string; code?: string }
+    if (body.error) return new ApiError(body.error, body.code)
   } catch {
     // not JSON
   }
-  return `Request failed: ${res.status}`
+  return new ApiError(`Request failed: ${res.status}`)
 }
 
 /** The categories a host can choose from. */
 export async function fetchCategories(): Promise<string[]> {
   const res = await fetch('/api/categories')
-  if (!res.ok) throw new Error(await errorMessage(res))
+  if (!res.ok) throw await toError(res)
   return res.json() as Promise<string[]>
 }
 
@@ -35,13 +45,13 @@ export async function createRoom(request: CreateRoomRequest): Promise<{ code: st
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(request),
   })
-  if (!res.ok) throw new Error(await errorMessage(res))
+  if (!res.ok) throw await toError(res)
   return res.json() as Promise<{ code: string }>
 }
 
-/** Checks the code and name before connecting. Throws with a readable reason if joining isn't possible. */
+/** Checks the code and name before connecting. Throws an ApiError with a code if joining isn't possible. */
 export async function checkJoin(code: string, nickname: string): Promise<{ gameName: string }> {
   const res = await fetch(`/api/rooms/${encodeURIComponent(code)}?nickname=${encodeURIComponent(nickname)}`)
-  if (!res.ok) throw new Error(await errorMessage(res))
+  if (!res.ok) throw await toError(res)
   return res.json() as Promise<{ gameName: string }>
 }

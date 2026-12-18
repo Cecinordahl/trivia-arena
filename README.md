@@ -8,6 +8,7 @@ A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a
 - **Board** shows the chosen categories (up to 12) x 5 point values (100–500). Whoever's turn it is picks a question.
 - **Question round** reveals a multiple-choice question with a countdown timer.
 - **Scoring** — a correct answer awards the team points; a wrong or missed answer opens a steal opportunity for the other team.
+- **Language** — each player picks Norwegian or English on their own device, so one game can mix both. Questions live in `backend/src/main/resources/questions.json`; interface text is in `frontend/src/i18n.ts`.
 - State (rooms, teams, board, scores) is pushed to all connected clients in real time over WebSocket/STOMP.
 
 ## Stack

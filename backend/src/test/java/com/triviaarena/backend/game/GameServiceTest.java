@@ -113,7 +113,7 @@ class GameServiceTest {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
-        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
 
         gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
         ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
@@ -139,7 +139,7 @@ class GameServiceTest {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
-        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
 
         gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
         gameService.submitAnswer(room.getCode(), other.getId(), wrongIndex);
@@ -157,7 +157,7 @@ class GameServiceTest {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
-        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
 
         gameService.endQuestion(room.getCode());
         verify(messagingTemplate, org.mockito.Mockito.never()).convertAndSend(eq(topic), any(Object.class));
@@ -184,7 +184,7 @@ class GameServiceTest {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
         Question question = questionBank.find("Geography", 100).orElseThrow();
-        int wrongIndex = (question.correctOptionIndex() + 1) % question.options().size();
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
         gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
 
         gameService.endQuestion(room.getCode());

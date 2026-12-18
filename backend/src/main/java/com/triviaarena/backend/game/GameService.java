@@ -182,8 +182,8 @@ public class GameService {
                 new QuestionMessage(
                         question.category(),
                         question.points(),
-                        question.text(),
-                        question.options(),
+                        question.en(),
+                        question.no(),
                         game.getAnswerDurationSeconds(),
                         stealPhase,
                         game.getPrimaryTeam()));

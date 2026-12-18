@@ -18,7 +18,8 @@ import type { Client } from '@stomp/stompjs'
 import Board from './Board'
 import QuestionRound from './QuestionRound'
 import Setup, { type SetupActions } from './Setup'
-import { Avatar, Title } from './ui'
+import { useI18n } from './i18n'
+import { Avatar, LanguageSwitch, Title } from './ui'
 
 type LobbyProps = {
   code: string
@@ -31,6 +32,7 @@ type View = 'lobby' | 'board' | 'question' | 'results' | 'finished'
 const RESULTS_DISPLAY_MS = 4000
 
 function Lobby({ code, nickname, onLeave }: LobbyProps) {
+  const { t, teamLabel } = useI18n()
   const [roomState, setRoomState] = useState<RoomState | null>(null)
   const [view, setView] = useState<View>('lobby')
   const [board, setBoard] = useState<BoardMessage | null>(null)
@@ -107,10 +109,11 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
 
   return (
     <main className="app-shell">
+      <LanguageSwitch />
       <Title>{roomState?.gameName ?? 'Trivia Arena'}</Title>
       {myTeam && view !== 'lobby' && (
         <p className="playing-as">
-          <Avatar name={myTeam} size="sm" /> Playing as <strong>{myTeam}</strong>
+          <Avatar name={teamLabel(myTeam)} size="sm" /> {t.playingAs} <strong>{teamLabel(myTeam)}</strong>
         </p>
       )}
 
@@ -119,7 +122,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
           <Setup state={roomState} me={me} actions={actions} />
         ) : (
           <div className="card">
-            <p>Connecting...</p>
+            <p>{t.connecting}</p>
           </div>
         ))}
 
@@ -141,10 +144,10 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
         </div>
       )}
 
-      {view === 'finished' && <h2 className="game-over">Game over!</h2>}
+      {view === 'finished' && <h2 className="game-over">{t.gameOver}</h2>}
 
       <button className="danger" onClick={onLeave}>
-        Leave
+        {t.leave}
       </button>
     </main>
   )

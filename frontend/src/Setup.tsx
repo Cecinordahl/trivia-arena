@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { PlayerView, RoomState, TeamView } from './stomp'
+import { useI18n } from './i18n'
 import { Avatar, CopyButton } from './ui'
 
 const MAX_PLAYERS = 50
@@ -21,8 +22,9 @@ type SetupProps = {
 }
 
 function PlayerName({ player }: { player: PlayerView }) {
+  const { t } = useI18n()
   return (
-    <span className={player.connected ? undefined : 'disconnected'} title={player.connected ? undefined : 'Disconnected'}>
+    <span className={player.connected ? undefined : 'disconnected'} title={player.connected ? undefined : t.disconnected}>
       {player.nickname}
     </span>
   )
@@ -41,6 +43,7 @@ function ExpectedPlayersEditor({
   onSave: (count: number) => void
   onCancel?: () => void
 }) {
+  const { t } = useI18n()
   const [value, setValue] = useState(initial)
   const valid = value >= min && value <= MAX_PLAYERS
   return (
@@ -58,11 +61,11 @@ function ExpectedPlayersEditor({
         onChange={(e) => setValue(e.target.valueAsNumber)}
       />
       <button className="secondary" disabled={!valid} onClick={() => onSave(value)}>
-        Save
+        {t.save}
       </button>
       {onCancel && (
         <button className="link" onClick={onCancel}>
-          Cancel
+          {t.cancel}
         </button>
       )}
     </div>
@@ -70,17 +73,18 @@ function ExpectedPlayersEditor({
 }
 
 function StartPanel({ state, onStart }: { state: RoomState; onStart: () => void }) {
+  const { t } = useI18n()
   const playing = state.players.filter((p) => p.playing)
   let blocker: string | null = null
   if (!state.readyToStart) {
-    if (state.mode === 'SINGLE') blocker = 'Waiting for at least one player'
-    else if (playing.some((p) => p.teamNumber === null)) blocker = 'Put every player on a team first'
-    else blocker = 'Every team needs at least one player'
+    if (state.mode === 'SINGLE') blocker = t.needOnePlayer
+    else if (playing.some((p) => p.teamNumber === null)) blocker = t.needEveryoneOnTeam
+    else blocker = t.needPlayersOnEveryTeam
   }
   return (
     <div className="host-panel">
       <button onClick={onStart} disabled={!state.readyToStart}>
-        Start game
+        {t.startGame}
       </button>
       {blocker && <p className="hint">{blocker}</p>}
     </div>
@@ -88,6 +92,7 @@ function StartPanel({ state, onStart }: { state: RoomState; onStart: () => void 
 }
 
 function WaitingStage({ state, me, actions }: SetupProps) {
+  const { t } = useI18n()
   const [editingCount, setEditingCount] = useState(false)
   const isHost = me?.isHost ?? false
   const playing = state.players.filter((p) => p.playing)
@@ -97,12 +102,13 @@ function WaitingStage({ state, me, actions }: SetupProps) {
   return (
     <div className="card">
       <p className="share">
-        Share this code: <span className="room-code">{state.roomCode}</span>
+        {t.shareCode} <span className="room-code">{state.roomCode}</span>
         <CopyButton text={state.roomCode} />
       </p>
       {isTeams && (
         <p className="progress">
-          <span aria-hidden>👥</span> <strong>{playing.length}</strong> of <strong>{state.expectedPlayers}</strong> players have joined
+          <span aria-hidden>👥</span> <strong>{playing.length}</strong> {t.of}{' '}
+          <strong>{state.expectedPlayers}</strong> {t.playersHaveJoined}
         </p>
       )}
 
@@ -111,25 +117,25 @@ function WaitingStage({ state, me, actions }: SetupProps) {
           <li key={player.id}>
             <Avatar name={player.nickname} />
             <PlayerName player={player} />
-            {player.isHost && <span className="chip host">Host</span>}
-            {!player.playing && <span className="chip">Not playing</span>}
-            {player.id === me?.id && <span className="chip team">You</span>}
+            {player.isHost && <span className="chip host">{t.host}</span>}
+            {!player.playing && <span className="chip">{t.notPlaying}</span>}
+            {player.id === me?.id && <span className="chip team">{t.you}</span>}
           </li>
         ))}
-        {state.players.length === 0 && <li>Connecting...</li>}
+        {state.players.length === 0 && <li>{t.connecting}</li>}
       </ul>
 
       {isHost && isTeams && allHere && !editingCount && (
         <div className="callout">
           <p>
-            <strong>All {playing.length} players have joined.</strong> Ready to {' '}
-            {state.assignment === 'RANDOM' ? 'shuffle them into teams' : 'put them on teams'}?
+            <strong>{t.allJoined(playing.length)}</strong>{' '}
+            {state.assignment === 'RANDOM' ? t.readyToShuffle : t.readyToAssign}
           </p>
-          <p className="hint">Nobody else can join after this.</p>
+          <p className="hint">{t.joiningCloses}</p>
           <div className="row">
-            <button onClick={actions.confirmPlayers}>Yes, set up teams</button>
+            <button onClick={actions.confirmPlayers}>{t.setUpTeams}</button>
             <button className="secondary" onClick={() => setEditingCount(true)}>
-              Wait for more players
+              {t.waitForMore}
             </button>
           </div>
         </div>
@@ -141,7 +147,7 @@ function WaitingStage({ state, me, actions }: SetupProps) {
             <ExpectedPlayersEditor
               initial={Math.max(state.expectedPlayers, playing.length) + 1}
               min={Math.max(state.teamCount, playing.length + 1)}
-              label="Total players to wait for:"
+              label={t.totalPlayers}
               onSave={(count) => {
                 actions.setExpectedPlayers(count)
                 setEditingCount(false)
@@ -150,9 +156,9 @@ function WaitingStage({ state, me, actions }: SetupProps) {
             />
           ) : (
             <p className="hint">
-              Waiting for players to join... <span aria-hidden>⏳</span>{' '}
+              {t.waitingForPlayers} <span aria-hidden>⏳</span>{' '}
               <button className="link" onClick={() => setEditingCount(true)}>
-                Change number of players
+                {t.changePlayerCount}
               </button>
             </p>
           )}
@@ -163,7 +169,7 @@ function WaitingStage({ state, me, actions }: SetupProps) {
         <StartPanel state={state} onStart={actions.startGame} />
       )}
 
-      {!isHost && <p className="hint">Waiting for the host to {isTeams ? 'set up teams' : 'start the game'}...</p>}
+      {!isHost && <p className="hint">{isTeams ? t.waitingForTeams : t.waitingForStart}</p>}
     </div>
   )
 }
@@ -187,20 +193,21 @@ function TeamCard({
   onAssign: (playerId: string, teamNumber: number | null) => void
   onRename: (name: string) => void
 }) {
+  const { t, teamLabel } = useI18n()
   const [draft, setDraft] = useState<string | null>(null)
   const isCaptain = me !== undefined && me.id === team.captainId
   const trimmed = draft?.trim() ?? ''
-  const taken = takenNames.some((n) => n.toLowerCase() === trimmed.toLowerCase())
+  const taken = takenNames.some((n) => [n, teamLabel(n)].some((name) => name.toLowerCase() === trimmed.toLowerCase()))
   const captain = members.find((m) => m.id === team.captainId)
 
   return (
     <div className={me?.teamNumber === team.number ? 'team-card mine' : 'team-card'}>
       {draft === null ? (
         <div className="team-card-header">
-          <h3>{team.name}</h3>
+          <h3>{teamLabel(team.name)}</h3>
           {isCaptain && (
-            <button className="link" onClick={() => setDraft(team.name)}>
-              Rename
+            <button className="link" onClick={() => setDraft(teamLabel(team.name))}>
+              {t.rename}
             </button>
           )}
         </div>
@@ -210,20 +217,20 @@ function TeamCard({
           onSubmit={(e) => {
             e.preventDefault()
             if (!trimmed || taken) return
-            onRename(trimmed)
+            if (trimmed !== teamLabel(team.name)) onRename(trimmed)
             setDraft(null)
           }}
         >
           <input value={draft} onChange={(e) => setDraft(e.target.value)} maxLength={MAX_TEAM_NAME} autoFocus />
           <div className="row">
             <button type="submit" disabled={!trimmed || taken}>
-              Save
+              {t.save}
             </button>
             <button type="button" className="link" onClick={() => setDraft(null)}>
-              Cancel
+              {t.cancel}
             </button>
           </div>
-          {taken && <p className="error-text">Another team already has that name</p>}
+          {taken && <p className="error-text">{t.teamNameTaken}</p>}
         </form>
       )}
 
@@ -232,15 +239,15 @@ function TeamCard({
           <li key={member.id}>
             <Avatar name={member.nickname} size="sm" />
             <PlayerName player={member} />
-            {member.id === team.captainId && <span className="chip host">Captain</span>}
-            {member.id === me?.id && <span className="chip team">You</span>}
+            {member.id === team.captainId && <span className="chip host">{t.captain}</span>}
+            {member.id === me?.id && <span className="chip team">{t.you}</span>}
             {hostAssigns && <TeamSelect player={member} teams={teams} onAssign={onAssign} />}
           </li>
         ))}
-        {members.length === 0 && <li className="hint">No players yet</li>}
+        {members.length === 0 && <li className="hint">{t.noPlayersYet}</li>}
       </ul>
       {me?.teamNumber === team.number && !isCaptain && captain && (
-        <p className="hint">{captain.nickname} is captain and can rename the team.</p>
+        <p className="hint">{t.captainCanRename(captain.nickname)}</p>
       )}
     </div>
   )
@@ -255,17 +262,18 @@ function TeamSelect({
   teams: TeamView[]
   onAssign: (playerId: string, teamNumber: number | null) => void
 }) {
+  const { t, teamLabel } = useI18n()
   return (
     <select
       className="team-select"
-      aria-label={`Team for ${player.nickname}`}
+      aria-label={t.teamFor(player.nickname)}
       value={player.teamNumber ?? ''}
       onChange={(e) => onAssign(player.id, e.target.value === '' ? null : Number(e.target.value))}
     >
-      <option value="">No team</option>
+      <option value="">{t.noTeam}</option>
       {teams.map((team) => (
         <option key={team.number} value={team.number}>
-          {team.name}
+          {teamLabel(team.name)}
         </option>
       ))}
     </select>
@@ -273,6 +281,7 @@ function TeamSelect({
 }
 
 function TeamsStage({ state, me, actions }: SetupProps) {
+  const { t } = useI18n()
   const isHost = me?.isHost ?? false
   const hostAssigns = isHost && state.assignment === 'MANUAL'
   const unassigned = state.players.filter((p) => p.playing && p.teamNumber === null)
@@ -280,20 +289,20 @@ function TeamsStage({ state, me, actions }: SetupProps) {
   return (
     <>
       <div className="card">
-        <h2>Teams</h2>
+        <h2>{t.teams}</h2>
         {isHost && state.assignment === 'RANDOM' && (
           <div className="row">
-            <p className="hint">Players were shuffled at random.</p>
+            <p className="hint">{t.shuffled}</p>
             <button className="secondary" onClick={actions.shuffleTeams}>
-              Shuffle again
+              {t.shuffleAgain}
             </button>
           </div>
         )}
-        {hostAssigns && <p className="hint">Choose a team for each player.</p>}
+        {hostAssigns && <p className="hint">{t.chooseTeams}</p>}
 
         {hostAssigns && unassigned.length > 0 && (
           <div className="team-card unassigned">
-            <h3>Not on a team yet</h3>
+            <h3>{t.notOnTeam}</h3>
             <ul className="member-list">
               {unassigned.map((player) => (
                 <li key={player.id}>
@@ -329,7 +338,7 @@ function TeamsStage({ state, me, actions }: SetupProps) {
           <StartPanel state={state} onStart={actions.startGame} />
         </div>
       ) : (
-        <p className="hint center">Waiting for the host to start the game...</p>
+        <p className="hint center">{t.waitingForStart}</p>
       )}
     </>
   )

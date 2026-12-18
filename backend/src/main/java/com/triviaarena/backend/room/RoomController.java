@@ -46,9 +46,14 @@ public class RoomController {
         return switch (check) {
             case OK -> ResponseEntity.ok(Map.of(
                     "gameName", roomService.getRoom(code).orElseThrow().getSettings().gameName()));
-            case NOT_FOUND -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(Map.of("error", check.message()));
-            case INVALID_NAME -> ResponseEntity.badRequest().body(Map.of("error", check.message()));
-            case NAME_TAKEN, LOCKED -> ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", check.message()));
+            case NOT_FOUND -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(joinError(check));
+            case INVALID_NAME -> ResponseEntity.badRequest().body(joinError(check));
+            case NAME_TAKEN, LOCKED -> ResponseEntity.status(HttpStatus.CONFLICT).body(joinError(check));
         };
+    }
+
+    /** The code lets clients show the reason in the player's language. */
+    private static Map<String, String> joinError(JoinCheck check) {
+        return Map.of("error", check.message(), "code", check.name());
     }
 }

@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { useI18n, type Language } from './i18n'
 
 const CATEGORY_ICONS: Record<string, string> = {
   Geography: '🌍',
@@ -45,14 +46,40 @@ export function Title({ children }: { children: ReactNode }) {
   )
 }
 
+const LANGUAGES: { value: Language; label: string }[] = [
+  { value: 'no', label: 'Norsk' },
+  { value: 'en', label: 'English' },
+]
+
+export function LanguageSwitch() {
+  const { language, setLanguage } = useI18n()
+  return (
+    <div className="language-switch" role="group" aria-label="Språk / Language">
+      {LANGUAGES.map(({ value, label }) => (
+        <button
+          key={value}
+          type="button"
+          lang={value}
+          className={value === language ? 'selected' : undefined}
+          aria-pressed={value === language}
+          onClick={() => setLanguage(value)}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export function CopyButton({ text }: { text: string }) {
+  const { t } = useI18n()
   const [copied, setCopied] = useState(false)
   return (
     <button
       type="button"
       className="icon-button"
-      aria-label="Copy code"
-      title={copied ? 'Copied!' : 'Copy code'}
+      aria-label={t.copyCode}
+      title={copied ? t.copied : t.copyCode}
       onClick={() => {
         void navigator.clipboard?.writeText(text).then(() => {
           setCopied(true)

@@ -1,12 +1,11 @@
 package com.triviaarena.backend.game;
 
-import java.util.List;
-
+/** Carries every language, so each client can show its own. */
 public record QuestionMessage(
         String category,
         int points,
-        String text,
-        List<String> options,
+        QuestionText en,
+        QuestionText no,
         int durationSeconds,
         boolean stealPhase,
         String primaryTeam) {}
