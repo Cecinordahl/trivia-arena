@@ -28,8 +28,8 @@ public class RoomController {
     public ResponseEntity<Map<String, String>> createRoom(@RequestBody CreateRoomRequest request) {
         try {
             RoomSettings settings = request.toSettings();
-            if (!questionBank.categories().containsAll(settings.categories())) {
-                throw new IllegalArgumentException("Unknown category");
+            if (!questionBank.areOnOneBoard(settings.categories())) {
+                throw new IllegalArgumentException("Choose categories from one board");
             }
             Room room = roomService.createRoom(settings);
             return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("code", room.getCode()));

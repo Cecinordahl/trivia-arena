@@ -1,4 +1,5 @@
 export type GameMode = 'SINGLE' | 'TEAMS'
+export type BoardType = 'CLASSIC' | 'CHRISTMAS'
 export type TeamAssignment = 'RANDOM' | 'MANUAL'
 
 export type CreateRoomRequest = {
@@ -32,11 +33,11 @@ async function toError(res: Response): Promise<ApiError> {
   return new ApiError(`Request failed: ${res.status}`)
 }
 
-/** The categories a host can choose from. */
-export async function fetchCategories(): Promise<string[]> {
+/** The categories a host can choose from, for each board. */
+export async function fetchCategories(): Promise<Record<BoardType, string[]>> {
   const res = await fetch('/api/categories')
   if (!res.ok) throw await toError(res)
-  return res.json() as Promise<string[]>
+  return res.json() as Promise<Record<BoardType, string[]>>
 }
 
 export async function createRoom(request: CreateRoomRequest): Promise<{ code: string }> {

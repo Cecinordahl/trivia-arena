@@ -34,7 +34,7 @@ class GameServiceTest {
     @BeforeEach
     void setUp() {
         room = roomService.createRoom(
-                new RoomSettings("Quiz night", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, questionBank.categories()));
+                new RoomSettings("Quiz night", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, questionBank.categories(Board.CLASSIC)));
         host = roomService.joinRoom(room.getCode(), "alice", "session-1").orElseThrow();
         other = roomService.joinRoom(room.getCode(), "bob", "session-2").orElseThrow();
         roomService.confirmPlayers(room.getCode(), host.getId());
@@ -63,7 +63,7 @@ class GameServiceTest {
         gameService.startGame(room.getCode(), host.getId());
 
         BoardMessage board = lastBoard();
-        assertThat(board.categories()).isEqualTo(questionBank.categories());
+        assertThat(board.categories()).isEqualTo(questionBank.categories(Board.CLASSIC));
         assertThat(board.pointValues()).isEqualTo(questionBank.pointValues());
         assertThat(board.usedCells()).isEmpty();
         assertThat(board.pickingTeam()).isEqualTo("Red");
@@ -199,7 +199,7 @@ class GameServiceTest {
     void exhaustingBoardFinishesGameWithCumulativeScore() {
         gameService.startGame(room.getCode(), host.getId());
         int totalPoints = 0;
-        for (String category : questionBank.categories()) {
+        for (String category : questionBank.categories(Board.CLASSIC)) {
             for (int points : questionBank.pointValues()) {
                 gameService.selectQuestion(room.getCode(), host.getId(), category, points);
                 Question question = questionBank.find(category, points).orElseThrow();
@@ -211,7 +211,7 @@ class GameServiceTest {
         int expectedTotal = totalPoints;
         BoardMessage board = lastBoard();
         assertThat(board.gameOver()).isTrue();
-        assertThat(board.usedCells()).hasSize(questionBank.categories().size() * questionBank.pointValues().size());
+        assertThat(board.usedCells()).hasSize(questionBank.categories(Board.CLASSIC).size() * questionBank.pointValues().size());
         assertThat(board.scoreboard())
                 .filteredOn(entry -> entry.teamName().equals("Red"))
                 .singleElement()
@@ -265,7 +265,7 @@ class GameServiceTest {
     @Test
     void singleModeUsesPlayerNamesAndSkipsHostWhoOnlyHosts() {
         Room solo = roomService.createRoom(new RoomSettings(
-                "Solo", GameMode.SINGLE, false, 0, 0, null, 30, questionBank.categories()));
+                "Solo", GameMode.SINGLE, false, 0, 0, null, 30, questionBank.categories(Board.CLASSIC)));
         Player soloHost = roomService.joinRoom(solo.getCode(), "host", "s-1").orElseThrow();
         roomService.joinRoom(solo.getCode(), "carol", "s-2").orElseThrow();
         roomService.joinRoom(solo.getCode(), "dave", "s-3").orElseThrow();
@@ -283,7 +283,7 @@ class GameServiceTest {
     @Test
     void teamsGameCannotStartBeforeTeamsAreSetUp() {
         Room fresh = roomService.createRoom(
-                new RoomSettings("Fresh", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, questionBank.categories()));
+                new RoomSettings("Fresh", GameMode.TEAMS, true, 2, 2, TeamAssignment.MANUAL, 30, questionBank.categories(Board.CLASSIC)));
         Player freshHost = roomService.joinRoom(fresh.getCode(), "host", "f-1").orElseThrow();
         roomService.joinRoom(fresh.getCode(), "zed", "f-2").orElseThrow();
 

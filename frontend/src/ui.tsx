@@ -14,6 +14,17 @@ const CATEGORY_ICONS: Record<string, string> = {
   'Art & Architecture': '🎨',
   Mythology: '🐉',
   Animals: '🦊',
+  'Christmas Movies': '🎬',
+  'Christmas Songs': '🎶',
+  'Christmas Food & Drink': '🍪',
+  'Christmas Around the World': '🌍',
+  'Santa & Reindeer': '🎅',
+  'Christmas History': '📜',
+  'Christmas Stories': '📚',
+  'Winter & Snow': '❄️',
+  'The Nativity': '⭐',
+  'True or Weird?': '🤪',
+  'Nordic Christmas': '🕯️',
 }
 
 export function categoryIcon(category: string): string {

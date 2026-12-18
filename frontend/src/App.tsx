@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
-import { ApiError, checkJoin, createRoom, fetchCategories, type GameMode, type TeamAssignment } from './api'
+import { ApiError, checkJoin, createRoom, fetchCategories, type BoardType, type GameMode, type TeamAssignment } from './api'
 import { useI18n, type ErrorCode } from './i18n'
 import Lobby from './Lobby'
 import { categoryIcon, LanguageSwitch, Title } from './ui'
@@ -84,8 +84,10 @@ function App() {
   const [assignment, setAssignment] = useState<TeamAssignment>('RANDOM')
 
   const [answerSeconds, setAnswerSeconds] = useState(DEFAULT_ANSWER_SECONDS)
-  const [allCategories, setAllCategories] = useState<string[]>([])
+  const [boards, setBoards] = useState<Record<BoardType, string[]> | null>(null)
+  const [boardType, setBoardType] = useState<BoardType>('CLASSIC')
   const [excluded, setExcluded] = useState<string[]>([])
+  const allCategories = boards?.[boardType] ?? []
   const categories = allCategories.filter((category) => !excluded.includes(category))
 
   // Join
@@ -99,9 +101,9 @@ function App() {
 
   async function openCreate() {
     go('create')
-    if (allCategories.length > 0) return
+    if (boards) return
     try {
-      setAllCategories(await fetchCategories())
+      setBoards(await fetchCategories())
     } catch {
       setError('CATEGORIES')
     }
@@ -301,6 +303,16 @@ function App() {
               onChange={(e) => setAnswerSeconds(Number(e.target.value))}
             />
           </Field>
+
+          <Choice
+            label={t.board}
+            value={boardType}
+            onChange={setBoardType}
+            options={[
+              { value: 'CLASSIC', label: `🎯 ${t.classicBoard}`, hint: t.classicBoardHint },
+              { value: 'CHRISTMAS', label: `🎄 ${t.christmasBoard}`, hint: t.christmasBoardHint },
+            ]}
+          />
 
           {allCategories.length > 0 && (
             <fieldset className="field choice">

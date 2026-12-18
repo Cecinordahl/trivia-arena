@@ -5,38 +5,46 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import org.springframework.stereotype.Component;
 
-/** The questions in {@code questions.json}. Categories appear in the order they have in the file. */
+/** The questions for every {@link Board}. Categories appear in the order they have in the board's file. */
 @Component
 public class QuestionBank {
 
-    private static final String FILE = "/questions.json";
     private static final List<Integer> POINT_VALUES = List.of(100, 200, 300, 400, 500);
     private static final int OPTION_COUNT = 4;
 
-    private final List<Question> questions = load();
-    private final List<String> categories =
-            questions.stream().map(Question::category).distinct().toList();
+    private final List<Question> questions = new ArrayList<>();
+    private final Map<Board, List<String>> categories = new EnumMap<>(Board.class);
 
     public QuestionBank() {
-        questions.forEach(QuestionBank::validate);
-        for (String category : categories) {
-            List<Integer> points = questions.stream()
-                    .filter(q -> q.category().equals(category))
-                    .map(Question::points)
-                    .sorted()
-                    .toList();
-            if (!points.equals(POINT_VALUES)) {
-                throw new IllegalStateException(category + " needs one question for each of " + POINT_VALUES);
-            }
+        for (Board board : Board.values()) {
+            List<Question> loaded = load(board.file());
+            loaded.forEach(QuestionBank::validate);
+            questions.addAll(loaded);
+            categories.put(board, loaded.stream().map(Question::category).distinct().toList());
         }
+        // Checked across all boards, so that a category name can't be used on two of them.
+        categories.values().stream().flatMap(List::stream).forEach(this::validateCategory);
     }
 
-    public List<String> categories() {
-        return categories;
+    public Map<Board, List<String>> categoriesByBoard() {
+        return Collections.unmodifiableMap(categories);
+    }
+
+    public List<String> categories(Board board) {
+        return categories.get(board);
+    }
+
+    /** Whether all of these categories exist and belong to the same board. */
+    public boolean areOnOneBoard(List<String> chosen) {
+        return categories.values().stream().anyMatch(available -> available.containsAll(chosen));
     }
 
     public List<Integer> pointValues() {
@@ -49,11 +57,22 @@ public class QuestionBank {
                 .findFirst();
     }
 
-    private static List<Question> load() {
-        try (InputStream in = QuestionBank.class.getResourceAsStream(FILE)) {
-            return List.copyOf(new ObjectMapper().readValue(in, new TypeReference<List<Question>>() {}));
+    private static List<Question> load(String file) {
+        try (InputStream in = QuestionBank.class.getResourceAsStream(file)) {
+            return new ObjectMapper().readValue(in, new TypeReference<List<Question>>() {});
         } catch (IOException e) {
-            throw new UncheckedIOException("Could not read " + FILE, e);
+            throw new UncheckedIOException("Could not read " + file, e);
+        }
+    }
+
+    private void validateCategory(String category) {
+        List<Integer> points = questions.stream()
+                .filter(q -> q.category().equals(category))
+                .map(Question::points)
+                .sorted()
+                .toList();
+        if (!points.equals(POINT_VALUES)) {
+            throw new IllegalStateException(category + " needs one question for each of " + POINT_VALUES);
         }
     }
 
