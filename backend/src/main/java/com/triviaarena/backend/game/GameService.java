@@ -155,25 +155,23 @@ public class GameService {
         }
     }
 
-    /** Must be called while holding the {@code game} monitor. */
+    /**
+     * Opens the steal window, or ends the round at once if nobody is left to answer. Must be called while holding the
+     * {@code game} monitor.
+     */
     private void handleWrongAttempt(String code, Room room, Game game) {
-        if (!game.isStealOpen()) {
+        // Teams with nobody connected don't count, so the others don't sit through the timer for someone who left.
+        boolean someoneCanStillAnswer = game.getTeamOrder().stream()
+                .anyMatch(team -> !team.equals(game.getPrimaryTeam())
+                        && !game.getAttemptedTeams().contains(team)
+                        && room.isConnected(team));
+        if (!someoneCanStillAnswer) {
             cancelTimeout(game);
-            boolean otherTeamsExist =
-                    game.getTeamOrder().stream().anyMatch(team -> !team.equals(game.getPrimaryTeam()));
-            if (otherTeamsExist) {
-                game.setStealOpen(true);
-                openAnswerWindow(code, game);
-            } else {
-                resolveRound(code, room, game, null);
-            }
-        } else {
-            boolean anyRemaining = game.getTeamOrder().stream()
-                    .anyMatch(team -> !team.equals(game.getPrimaryTeam()) && !game.getAttemptedTeams().contains(team));
-            if (!anyRemaining) {
-                cancelTimeout(game);
-                resolveRound(code, room, game, null);
-            }
+            resolveRound(code, room, game, null);
+        } else if (!game.isStealOpen()) {
+            cancelTimeout(game);
+            game.setStealOpen(true);
+            openAnswerWindow(code, game);
         }
     }
 

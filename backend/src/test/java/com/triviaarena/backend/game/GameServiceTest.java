@@ -311,6 +311,44 @@ class GameServiceTest {
         assertThat(lastPicker(code)).isEqualTo("cat");
     }
 
+    @Test
+    void roundEndsWhenEveryoneStillConnectedHasAnsweredWrong() {
+        Room solo = roomService.createRoom(new RoomSettings(
+                "Solo", GameMode.SINGLE, true, 0, 0, null, 30, Board.CLASSIC, questionBank.categories(Board.CLASSIC)));
+        String code = solo.getCode();
+        Player ann = roomService.joinRoom(code, "ann", "w-1", "a-key").orElseThrow();
+        Player ben = roomService.joinRoom(code, "ben", "w-2", "a-key").orElseThrow();
+        Player cat = roomService.joinRoom(code, "cat", "w-3", "a-key").orElseThrow();
+        gameService.startGame(code, ann.getId());
+
+        answerWrong(code, ann, ann, 100);
+        answerWrong(code, null, ben, 100);
+        assertThat(gameService.snapshot(code).orElseThrow().question()).isNotNull();
+        answerWrong(code, null, cat, 100);
+        assertThat(gameService.snapshot(code).orElseThrow().question()).isNull();
+
+        // Cat has left, so nobody is left to answer after ben and ann.
+        roomService.handleDisconnect("w-3");
+        answerWrong(code, ben, ben, 200);
+        assertThat(gameService.snapshot(code).orElseThrow().question()).isNotNull();
+        answerWrong(code, null, ann, 200);
+        assertThat(gameService.snapshot(code).orElseThrow().question()).isNull();
+
+        // Only ann is here: there is nobody to steal.
+        roomService.handleDisconnect("w-2");
+        answerWrong(code, ann, ann, 300);
+        assertThat(gameService.snapshot(code).orElseThrow().question()).isNull();
+    }
+
+    private void answerWrong(String code, Player picker, Player answering, int points) {
+        if (picker != null) {
+            gameService.selectQuestion(code, picker.getId(), "Geography", points);
+        }
+        Question question = questionBank.find("Geography", points).orElseThrow();
+        int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
+        gameService.submitAnswer(code, answering.getId(), wrongIndex);
+    }
+
     /** The picker chooses a Geography question; if someone else is to win it, the picker answers wrong first. */
     private void playRound(String code, Player picker, Player winner, int points) {
         gameService.selectQuestion(code, picker.getId(), "Geography", points);
