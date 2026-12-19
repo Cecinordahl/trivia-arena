@@ -472,4 +472,101 @@ class GameServiceTest {
         roomService.confirmPlayers(fresh.getCode(), freshHost.getId());
         assertThat(gameService.startGame(fresh.getCode(), freshHost.getId())).isFalse();
     }
+
+    private QuestionMessage lastQuestion(String code) {
+        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate, org.mockito.Mockito.atLeastOnce())
+                .convertAndSend(eq("/topic/rooms/" + code + "/question"), captor.capture());
+        return (QuestionMessage) captor.getAllValues().getLast();
+    }
+
+    @Test
+    void hostSkipsATurnOnlyOncePerTeam() {
+        String code = room.getCode();
+        gameService.startGame(code, host.getId());
+
+        gameService.skipTurn(code, other.getId(), "Red");
+        assertThat(lastBoard().pickingTeam()).isEqualTo("Red");
+
+        gameService.skipTurn(code, host.getId(), "Red");
+        gameService.skipTurn(code, host.getId(), "Red");
+        assertThat(lastBoard().pickingTeam()).isEqualTo("Blue");
+    }
+
+    @Test
+    void hostSkipsAQuestionWithoutPoints() {
+        String code = room.getCode();
+        gameService.startGame(code, host.getId());
+        gameService.selectQuestion(code, host.getId(), "Geography", 100);
+
+        gameService.skipQuestion(code, other.getId());
+        assertThat(gameService.snapshot(code).orElseThrow().question()).isNotNull();
+
+        gameService.skipQuestion(code, host.getId());
+        assertThat(lastResults().skipped()).isTrue();
+        assertThat(lastResults().winningTeam()).isNull();
+        assertThat(lastBoard().pickingTeam()).isEqualTo("Blue");
+        assertThat(lastBoard().usedCells()).hasSize(1);
+        assertThat(lastBoard().scoreboard()).allMatch(entry -> entry.score() == 0);
+    }
+
+    @Test
+    void nothingHappensWhileTheGameIsPaused() throws InterruptedException {
+        String code = room.getCode();
+        gameService.startGame(code, host.getId());
+
+        gameService.setPaused(code, other.getId(), true);
+        assertThat(gameService.snapshot(code).orElseThrow().board().paused()).isFalse();
+        gameService.setPaused(code, host.getId(), true);
+        assertThat(lastBoard().paused()).isTrue();
+        gameService.selectQuestion(code, host.getId(), "Geography", 100);
+        assertThat(gameService.snapshot(code).orElseThrow().question()).isNull();
+
+        gameService.setPaused(code, host.getId(), false);
+        gameService.selectQuestion(code, host.getId(), "Geography", 100);
+        gameService.setPaused(code, host.getId(), true);
+        assertThat(lastQuestion(code).paused()).isTrue();
+        Thread.sleep(1200);
+        gameService.submitAnswer(code, host.getId(), askedIn(code).correctOptionIndex());
+        gameService.endQuestion(code);
+        assertThat(gameService.snapshot(code).orElseThrow().question().stealPhase()).isFalse();
+
+        gameService.setPaused(code, host.getId(), false);
+        assertThat(lastQuestion(code).paused()).isFalse();
+        assertThat(lastQuestion(code).durationSeconds()).isEqualTo(30);
+        gameService.submitAnswer(code, host.getId(), askedIn(code).correctOptionIndex());
+        assertThat(lastResults().winningTeam()).isEqualTo("Red");
+    }
+
+    @Test
+    void theGameMovesOnWithoutAPlayerTheHostRemoves() {
+        Room single = roomService.createRoom(new RoomSettings(
+                "Solo", GameMode.SINGLE, false, 0, 0, null, 30, Board.CLASSIC, List.of("Geography")));
+        String code = single.getCode();
+        Player quizmaster = roomService.joinRoom(code, "host", "s-0", "k-0").orElseThrow();
+        Player ann = roomService.joinRoom(code, "ann", "s-1", "k-1").orElseThrow();
+        Player ben = roomService.joinRoom(code, "ben", "s-2", "k-2").orElseThrow();
+        Player cat = roomService.joinRoom(code, "cat", "s-3", "k-3").orElseThrow();
+        gameService.startGame(code, quizmaster.getId());
+
+        // On their turn to pick
+        gameService.removePlayer(code, quizmaster.getId(), ann.getId());
+        BoardMessage board = gameService.snapshot(code).orElseThrow().board();
+        assertThat(board.pickingTeam()).isEqualTo("ben");
+        assertThat(board.scoreboard()).extracting(TeamScore::teamName).containsExactly("ben", "cat");
+
+        // While answering, with the game paused: the steal opens, but its clock waits
+        gameService.selectQuestion(code, ben.getId(), "Geography", 100);
+        gameService.setPaused(code, quizmaster.getId(), true);
+        gameService.removePlayer(code, quizmaster.getId(), ben.getId());
+        assertThat(lastQuestion(code).stealPhase()).isTrue();
+        assertThat(lastQuestion(code).paused()).isTrue();
+        gameService.setPaused(code, quizmaster.getId(), false);
+        gameService.submitAnswer(code, cat.getId(), askedIn(code).correctOptionIndex());
+        assertThat(gameService.snapshot(code).orElseThrow().board().scoreboard())
+                .containsExactly(new TeamScore("cat", 100));
+
+        // The last player has to stay
+        assertThat(gameService.removePlayer(code, quizmaster.getId(), cat.getId())).isEmpty();
+    }
 }

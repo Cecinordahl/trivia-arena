@@ -1,5 +1,6 @@
 package com.triviaarena.backend.game;
 
+import java.time.Duration;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -25,6 +26,9 @@ public class Game {
     private final Set<String> attemptedTeams = new HashSet<>();
     private Instant answerDeadline;
     private volatile ScheduledFuture<?> timeoutFuture;
+    private boolean paused;
+    private Duration timeLeftWhenPaused = Duration.ZERO;
+    private final Set<String> withdrawnTeams = new HashSet<>();
 
     public Game(
             String roomCode,
@@ -123,6 +127,28 @@ public class Game {
 
     public void setAnswerDeadline(Instant answerDeadline) {
         this.answerDeadline = answerDeadline;
+    }
+
+    public boolean isPaused() {
+        return paused;
+    }
+
+    public void setPaused(boolean paused) {
+        this.paused = paused;
+    }
+
+    /** What was left of the answering window when the game was paused. */
+    public Duration getTimeLeftWhenPaused() {
+        return timeLeftWhenPaused;
+    }
+
+    public void setTimeLeftWhenPaused(Duration timeLeftWhenPaused) {
+        this.timeLeftWhenPaused = timeLeftWhenPaused;
+    }
+
+    /** Single players the host has removed. They keep their place in the order, but not on the scoreboard. */
+    public Set<String> getWithdrawnTeams() {
+        return withdrawnTeams;
     }
 
     public ScheduledFuture<?> getTimeoutFuture() {

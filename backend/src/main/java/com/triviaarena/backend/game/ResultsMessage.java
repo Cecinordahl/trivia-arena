@@ -7,5 +7,6 @@ public record ResultsMessage(
         int points,
         int correctOptionIndex,
         String winningTeam,
+        boolean skipped,
         List<TeamScore> scoreboard,
         boolean gameOver) {}

@@ -8,4 +8,5 @@ public record QuestionMessage(
         QuestionText no,
         int durationSeconds,
         boolean stealPhase,
-        String primaryTeam) {}
+        String primaryTeam,
+        boolean paused) {}

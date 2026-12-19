@@ -1,5 +1,6 @@
 package com.triviaarena.backend.game;
 
+import com.triviaarena.backend.room.RemovePlayerRequest;
 import com.triviaarena.backend.room.RoomMessagingController;
 import com.triviaarena.backend.room.RoomService;
 import org.springframework.messaging.handler.annotation.DestinationVariable;
@@ -36,6 +37,39 @@ public class GameMessagingController {
                 .findBySessionId(headerAccessor.getSessionId())
                 .filter(player -> gameService.playAgain(code, player.getId()))
                 .ifPresent(player -> roomMessaging.broadcastState(code));
+    }
+
+    @MessageMapping("/rooms/{code}/game/pause")
+    public void pause(
+            @DestinationVariable String code, PauseRequest request, SimpMessageHeaderAccessor headerAccessor) {
+        roomService
+                .findBySessionId(headerAccessor.getSessionId())
+                .ifPresent(player -> gameService.setPaused(code, player.getId(), request.paused()));
+    }
+
+    @MessageMapping("/rooms/{code}/game/skip-question")
+    public void skipQuestion(@DestinationVariable String code, SimpMessageHeaderAccessor headerAccessor) {
+        roomService
+                .findBySessionId(headerAccessor.getSessionId())
+                .ifPresent(player -> gameService.skipQuestion(code, player.getId()));
+    }
+
+    @MessageMapping("/rooms/{code}/game/skip-turn")
+    public void skipTurn(
+            @DestinationVariable String code, SkipTurnRequest request, SimpMessageHeaderAccessor headerAccessor) {
+        roomService
+                .findBySessionId(headerAccessor.getSessionId())
+                .ifPresent(player -> gameService.skipTurn(code, player.getId(), request.team()));
+    }
+
+    /** Here rather than with the other lobby messages because a running game may have to move on. */
+    @MessageMapping("/rooms/{code}/remove-player")
+    public void removePlayer(
+            @DestinationVariable String code, RemovePlayerRequest request, SimpMessageHeaderAccessor headerAccessor) {
+        roomService
+                .findBySessionId(headerAccessor.getSessionId())
+                .flatMap(player -> gameService.removePlayer(code, player.getId(), request.playerId()))
+                .ifPresent(removed -> roomMessaging.announceRemoved(code, removed));
     }
 
     /** Sent only to the client that subscribes, so a player who comes back sees the game as it is now. */

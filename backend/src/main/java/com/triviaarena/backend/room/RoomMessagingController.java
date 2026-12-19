@@ -78,6 +78,12 @@ public class RoomMessagingController {
                 .ifPresent(player -> broadcastState(code));
     }
 
+    public void announceRemoved(String code, Player player) {
+        messagingTemplate.convertAndSend(
+                "/topic/rooms/" + code + "/removed", new PlayerRemovedMessage(player.getNickname()));
+        broadcastState(code);
+    }
+
     public void broadcastState(String code) {
         roomService
                 .getRoom(code)

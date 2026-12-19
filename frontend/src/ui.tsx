@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import type { PlayerView } from './stomp'
 import { useI18n, type Language } from './i18n'
 
 const CATEGORY_ICONS: Record<string, string> = {
@@ -40,6 +41,28 @@ export function Avatar({ name, size = 'md' }: { name: string; size?: 'sm' | 'md'
     <span className={`avatar avatar-${size}`} style={{ background: AVATAR_COLORS[hash % AVATAR_COLORS.length] }} aria-hidden>
       {name.trim().charAt(0).toUpperCase() || '?'}
     </span>
+  )
+}
+
+export function PlayerName({ player }: { player: PlayerView }) {
+  const { t } = useI18n()
+  return (
+    <span className={player.connected ? undefined : 'disconnected'} title={player.connected ? undefined : t.disconnected}>
+      {player.nickname}
+    </span>
+  )
+}
+
+/** Instead of the board or question while the host has paused the game, so nobody gets extra time to think. */
+export function Paused() {
+  const { t } = useI18n()
+  return (
+    <div className="card paused" role="status">
+      <p className="paused-title">
+        <span aria-hidden>⏸</span> {t.paused}
+      </p>
+      <p className="hint">{t.pausedHint}</p>
+    </div>
   )
 }
 

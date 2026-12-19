@@ -3,7 +3,8 @@ import { useState } from 'react'
 import type { PlayerView, RoomState, TeamView } from './stomp'
 import { useI18n } from './i18n'
 import { joinLink, tvLink } from './joinLink'
-import { Avatar, CopyButton } from './ui'
+import { RemoveButton } from './HostControls'
+import { Avatar, CopyButton, PlayerName } from './ui'
 
 const MAX_PLAYERS = 50
 const MAX_TEAM_NAME = 24
@@ -15,21 +16,13 @@ export type SetupActions = {
   assignTeam: (playerId: string, teamNumber: number | null) => void
   renameTeam: (teamNumber: number, name: string) => void
   startGame: () => void
+  removePlayer: (playerId: string) => void
 }
 
 type SetupProps = {
   state: RoomState
   me: PlayerView | undefined
   actions: SetupActions
-}
-
-function PlayerName({ player }: { player: PlayerView }) {
-  const { t } = useI18n()
-  return (
-    <span className={player.connected ? undefined : 'disconnected'} title={player.connected ? undefined : t.disconnected}>
-      {player.nickname}
-    </span>
-  )
 }
 
 function ExpectedPlayersEditor({
@@ -159,6 +152,7 @@ function WaitingStage({ state, me, actions }: SetupProps) {
             {player.isHost && <span className="chip host">{t.host}</span>}
             {!player.playing && <span className="chip">{t.notPlaying}</span>}
             {player.id === me?.id && <span className="chip team">{t.you}</span>}
+            {isHost && !player.isHost && <RemoveButton player={player} onRemove={actions.removePlayer} />}
           </li>
         ))}
         {state.players.length === 0 && <li>{t.connecting}</li>}
@@ -222,6 +216,7 @@ function TeamCard({
   teams,
   onAssign,
   onRename,
+  onRemove,
 }: {
   team: TeamView
   members: PlayerView[]
@@ -231,6 +226,8 @@ function TeamCard({
   teams: TeamView[]
   onAssign: (playerId: string, teamNumber: number | null) => void
   onRename: (name: string) => void
+  /** Null when players can't be removed. */
+  onRemove: ((playerId: string) => void) | null
 }) {
   const { t, teamLabel } = useI18n()
   const [draft, setDraft] = useState<string | null>(null)
@@ -281,6 +278,7 @@ function TeamCard({
             {member.id === team.captainId && <span className="chip host">{t.captain}</span>}
             {member.id === me?.id && <span className="chip team">{t.you}</span>}
             {hostAssigns && <TeamSelect player={member} teams={teams} onAssign={onAssign} />}
+            {onRemove && !member.isHost && <RemoveButton player={member} onRemove={onRemove} />}
           </li>
         ))}
         {members.length === 0 && <li className="hint">{t.noPlayersYet}</li>}
@@ -323,6 +321,8 @@ function TeamsStage({ state, me, actions }: SetupProps) {
   const { t } = useI18n()
   const isHost = me?.isHost ?? false
   const hostAssigns = isHost && state.assignment === 'MANUAL'
+  // Every team needs a player, so the server refuses to go below that.
+  const canRemove = isHost && state.players.filter((p) => p.playing).length > state.teamCount
   const unassigned = state.players.filter((p) => p.playing && p.teamNumber === null)
 
   return (
@@ -347,6 +347,7 @@ function TeamsStage({ state, me, actions }: SetupProps) {
                 <li key={player.id}>
                   <PlayerName player={player} />
                   <TeamSelect player={player} teams={state.teams} onAssign={actions.assignTeam} />
+                  {canRemove && !player.isHost && <RemoveButton player={player} onRemove={actions.removePlayer} />}
                 </li>
               ))}
             </ul>
@@ -367,6 +368,7 @@ function TeamsStage({ state, me, actions }: SetupProps) {
               teams={state.teams}
               onAssign={actions.assignTeam}
               onRename={(name) => actions.renameTeam(team.number, name)}
+              onRemove={canRemove ? actions.removePlayer : null}
             />
           ))}
         </div>

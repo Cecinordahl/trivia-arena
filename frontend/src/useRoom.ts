@@ -14,6 +14,7 @@ export function useRoom(code: string, nickname: string | null) {
   const [question, setQuestion] = useState<QuestionMessage | null>(null)
   const [results, setResults] = useState<ResultsMessage | null>(null)
   const [wrongTeams, setWrongTeams] = useState<string[]>([])
+  const [removed, setRemoved] = useState(false)
   const clientRef = useRef<Client | null>(null)
   const pendingBoardRef = useRef<BoardMessage | null>(null)
 
@@ -56,6 +57,9 @@ export function useRoom(code: string, nickname: string | null) {
         } else showBoard(snapshot.board)
       },
       onWrongAnswer: ({ teamName }) => setWrongTeams((prev) => [...prev, teamName]),
+      onPlayerRemoved: (name) => {
+        if (name.toLowerCase() === nickname?.toLowerCase()) setRemoved(true)
+      },
       onResults: (r) => {
         setResults(r)
         setView('results')
@@ -76,5 +80,7 @@ export function useRoom(code: string, nickname: string | null) {
     }
   }, [code, nickname])
 
-  return { roomState, view, board, question, results, wrongTeams, clientRef }
+  const paused = (view === 'question' && question?.paused) || (view === 'board' && board?.paused) || false
+
+  return { roomState, view, board, question, results, wrongTeams, paused, removed, clientRef }
 }

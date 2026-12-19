@@ -239,4 +239,29 @@ class RoomServiceTest {
         assertThat(room.hasScreen()).isFalse();
         assertThat(room.getPlayers()).hasSize(1);
     }
+
+    @Test
+    void hostRemovesPlayersWhoCanComeBackOnlyWhileJoiningIsOpen() {
+        Room room = teamsRoom(3, 2, TeamAssignment.MANUAL, true);
+        String code = room.getCode();
+        Player host = join(room, "alice");
+        Player bob = join(room, "bob");
+
+        assertThat(roomService.removePlayer(code, bob.getId(), host.getId())).isEmpty();
+        assertThat(roomService.removePlayer(code, host.getId(), host.getId())).isEmpty();
+        assertThat(roomService.removePlayer(code, host.getId(), bob.getId())).contains(bob);
+        assertThat(roomService.findBySessionId("session-bob")).isEmpty();
+
+        bob = join(room, "bob");
+        Player cleo = join(room, "cleo");
+        roomService.confirmPlayers(code, host.getId());
+        roomService.assignPlayer(code, host.getId(), bob.getId(), 1);
+        roomService.assignPlayer(code, host.getId(), cleo.getId(), 1);
+
+        assertThat(roomService.removePlayer(code, host.getId(), bob.getId())).contains(bob);
+        assertThat(room.team(1).orElseThrow().getCaptainPlayerId()).isEqualTo(cleo.getId());
+        assertThat(roomService.checkJoin(code, "bob", "key-bob")).isEqualTo(JoinCheck.LOCKED);
+        // Two teams need two players.
+        assertThat(roomService.removePlayer(code, host.getId(), cleo.getId())).isEmpty();
+    }
 }

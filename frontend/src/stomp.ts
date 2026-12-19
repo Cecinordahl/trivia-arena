@@ -53,6 +53,7 @@ export type BoardMessage = {
   pickingTeam: string | null
   scoreboard: TeamScore[]
   gameOver: boolean
+  paused: boolean
 }
 
 export type QuestionText = {
@@ -68,6 +69,7 @@ export type QuestionMessage = {
   durationSeconds: number
   stealPhase: boolean
   primaryTeam: string
+  paused: boolean
 }
 
 export type ResultsMessage = {
@@ -75,6 +77,8 @@ export type ResultsMessage = {
   points: number
   correctOptionIndex: number
   winningTeam: string | null
+  /** The host ended the question. */
+  skipped: boolean
   scoreboard: TeamScore[]
   gameOver: boolean
 }
@@ -96,6 +100,7 @@ type RoomCallbacks = {
   onQuestion: (question: QuestionMessage) => void
   onWrongAnswer: (wrong: WrongAnswerMessage) => void
   onResults: (results: ResultsMessage) => void
+  onPlayerRemoved: (nickname: string) => void
   /** Sent on every (re)connect once the game has started, to catch up on anything missed. */
   onSnapshot: (snapshot: GameSnapshot) => void
 }
@@ -125,6 +130,9 @@ export function connectToRoom(code: string, nickname: string | null, callbacks: 
       })
       client.subscribe(`/topic/rooms/${code}/results`, (message) => {
         callbacks.onResults(JSON.parse(message.body) as ResultsMessage)
+      })
+      client.subscribe(`/topic/rooms/${code}/removed`, (message) => {
+        callbacks.onPlayerRemoved((JSON.parse(message.body) as { nickname: string }).nickname)
       })
       if (nickname === null) send(client, code, 'watch')
       else send(client, code, 'join', { nickname, playerKey: playerKey() })
@@ -167,6 +175,22 @@ export function startGame(client: Client, code: string): void {
 
 export function playAgain(client: Client, code: string): void {
   send(client, code, 'game/again')
+}
+
+export function setPaused(client: Client, code: string, paused: boolean): void {
+  send(client, code, 'game/pause', { paused })
+}
+
+export function skipQuestion(client: Client, code: string): void {
+  send(client, code, 'game/skip-question')
+}
+
+export function skipTurn(client: Client, code: string, team: string): void {
+  send(client, code, 'game/skip-turn', { team })
+}
+
+export function removePlayer(client: Client, code: string, playerId: string): void {
+  send(client, code, 'remove-player', { playerId })
 }
 
 export function selectQuestion(client: Client, code: string, category: string, points: number): void {

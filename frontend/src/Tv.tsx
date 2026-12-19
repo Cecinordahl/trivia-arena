@@ -6,7 +6,7 @@ import Setup, { type SetupActions } from './Setup'
 import type { QuestionMessage, ResultsMessage } from './stomp'
 import SoundButton from './SoundButton'
 import { useI18n } from './i18n'
-import { categoryIcon, LanguageSwitch, Title } from './ui'
+import { categoryIcon, LanguageSwitch, Paused, Title } from './ui'
 import { useRoom } from './useRoom'
 import { useSecondsLeft } from './useSecondsLeft'
 import { useGameSounds, useTicks } from './useSounds'
@@ -21,6 +21,7 @@ const NO_ACTIONS: SetupActions = {
   assignTeam: nothing,
   renameTeam: nothing,
   startGame: nothing,
+  removePlayer: nothing,
 }
 
 function TvQuestion({ question, results }: { question: QuestionMessage; results: ResultsMessage | null }) {
@@ -37,7 +38,11 @@ function TvQuestion({ question, results }: { question: QuestionMessage; results:
       </h2>
       {results ? (
         <p className={results.winningTeam ? 'tv-result winner' : 'tv-result'}>
-          {results.winningTeam ? `✨ ${t.won(teamLabel(results.winningTeam), results.points)} 🪙` : t.nobodyGotIt}
+          {results.winningTeam
+            ? `✨ ${t.won(teamLabel(results.winningTeam), results.points)} 🪙`
+            : results.skipped
+              ? t.questionSkipped
+              : t.nobodyGotIt}
         </p>
       ) : (
         <>
@@ -66,7 +71,7 @@ function TvQuestion({ question, results }: { question: QuestionMessage; results:
 function Tv({ code, onLeave }: { code: string; onLeave: () => void }) {
   const { t } = useI18n()
   const room = useRoom(code, null)
-  const { roomState, view, board, question, results } = room
+  const { roomState, view, board, question, results, paused } = room
   useGameSounds(room, true)
 
   // Scales the whole page to the screen.
@@ -97,13 +102,15 @@ function Tv({ code, onLeave }: { code: string; onLeave: () => void }) {
           </div>
         ))}
 
-      {view === 'board' && board && (
+      {paused && <Paused />}
+
+      {view === 'board' && board && !paused && (
         <div className="card">
           <Board board={board} myTeam={null} onSelect={nothing} />
         </div>
       )}
 
-      {(view === 'question' || view === 'results') && question && (
+      {(view === 'question' || view === 'results') && question && !paused && (
         <TvQuestion question={question} results={view === 'results' ? results : null} />
       )}
 

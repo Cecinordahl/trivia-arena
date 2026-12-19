@@ -170,6 +170,33 @@ public class RoomService {
         }
     }
 
+    /**
+     * Host only, at any stage, but never the host. While joining is open the player can come back; after that they
+     * can't. Refused if it would leave too few players to fill the teams, or nobody to play.
+     */
+    public Optional<Player> removePlayer(String code, String hostId, String playerId) {
+        Room room = rooms.get(code);
+        if (room == null || !hostId.equals(room.getHostPlayerId()) || hostId.equals(playerId)) {
+            return Optional.empty();
+        }
+        synchronized (room) {
+            int needed =
+                    switch (room.getStage()) {
+                        case WAITING -> 0;
+                        case TEAMS -> room.getTeams().size();
+                        case STARTED, FINISHED -> 1;
+                    };
+            if (room.playingPlayers().size() <= needed) {
+                return Optional.empty();
+            }
+            Player player = room.getPlayers().remove(playerId);
+            if (player != null && player.getTeamNumber() != null) {
+                passOnCaptaincy(room, player, player.getTeamNumber());
+            }
+            return Optional.ofNullable(player);
+        }
+    }
+
     public Optional<Player> findBySessionId(String sessionId) {
         return rooms.values().stream()
                 .flatMap(room -> room.getPlayers().values().stream())
@@ -260,12 +287,7 @@ public class RoomService {
         Integer previous = player.getTeamNumber();
         player.assignTeam(teamNumber, room.nextSequence());
         if (previous != null && !previous.equals(teamNumber)) {
-            room.team(previous).ifPresent(team -> {
-                if (player.getId().equals(team.getCaptainPlayerId())) {
-                    List<Player> members = room.membersOf(previous);
-                    team.setCaptainPlayerId(members.isEmpty() ? null : members.getFirst().getId());
-                }
-            });
+            passOnCaptaincy(room, player, previous);
         }
         if (teamNumber != null) {
             room.team(teamNumber).ifPresent(team -> {
@@ -274,6 +296,16 @@ public class RoomService {
                 }
             });
         }
+    }
+
+    /** Must hold the room's monitor. Gives the team a new captain if it was the player who left it. */
+    private void passOnCaptaincy(Room room, Player left, int teamNumber) {
+        room.team(teamNumber).ifPresent(team -> {
+            if (left.getId().equals(team.getCaptainPlayerId())) {
+                List<Player> members = room.membersOf(teamNumber);
+                team.setCaptainPlayerId(members.isEmpty() ? null : members.getFirst().getId());
+            }
+        });
     }
 
     private static String normalize(String value) {

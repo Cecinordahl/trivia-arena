@@ -12,6 +12,7 @@ A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a
 - **Joining** — the lobby shows a code, a QR code and a link. The link opens the join page with the code filled in.
 - **TV view** — the host's lobby has a "Show on TV" link, or choose "Show on TV" on the front page and enter the code. The TV shows the QR code, board, questions and scores without being a player, and phones become controllers while it is connected.
 - **Sounds** — made in code in `frontend/src/sounds.ts`. They play on the TV when one is connected, otherwise on each player's device, and can be muted. With the frontend dev server running, `/sounds.html` plays each one.
+- **Host controls** — during the game the host can pause, skip a question (the answer is shown, nobody gets points), skip a turn and remove players. Removed players can come back only while joining is open.
 - **Ending** — a podium shows the winners, and the host can play again with the same players and settings.
 - **Coming back** — the browser remembers its games: a refresh returns to the game, and unfinished games are listed on the front page. Games are kept in memory, so they disappear when the server restarts.
 - **Language** — each player picks Norwegian or English on their own device, so one game can mix both. Questions live in `backend/src/main/resources/questions/`; interface text is in `frontend/src/i18n.ts`.

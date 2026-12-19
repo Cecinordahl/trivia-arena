@@ -8,4 +8,5 @@ public record BoardMessage(
         List<BoardCell> usedCells,
         String pickingTeam,
         List<TeamScore> scoreboard,
-        boolean gameOver) {}
+        boolean gameOver,
+        boolean paused) {}

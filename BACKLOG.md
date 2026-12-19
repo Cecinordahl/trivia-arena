@@ -14,6 +14,5 @@ Ideas for later, most useful first within each section.
 
 ## Smoother hosting
 
-- [ ] **Host controls**: skip a question or a turn, pause, remove a player. Skipping a turn also helps when someone leaves during their own turn, since the game waits for them.
 - [ ] **Your own questions**: hosts write their own board.
 - [ ] **Games that survive a restart**: games are only kept in memory, so a restart or deploy deletes them. Needs a database.

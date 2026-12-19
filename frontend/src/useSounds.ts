@@ -32,6 +32,7 @@ export function useGameSounds(room: ReturnType<typeof useRoom>, enabled: boolean
 
   useEffect(() => {
     if (!results) return
+    if (results.skipped) return
     if (results.winningTeam) sound('right')
     // Nobody got it. If that was because of a wrong answer, it has already been heard.
     else if (performance.now() - lastWrongAt.current > SAME_MOMENT_MS) sound('wrong')

@@ -256,6 +256,13 @@ function App() {
           setSession(null)
           go('choose')
         }}
+        onRemoved={() => {
+          leaveGame()
+          forgetGame(session)
+          setSession(null)
+          go('choose')
+          setError('REMOVED')
+        }}
       />
     )
   }

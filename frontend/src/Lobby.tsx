@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import {
   setExpectedPlayers,
   confirmPlayers,
@@ -9,16 +9,21 @@ import {
   playAgain,
   selectQuestion,
   submitAnswer,
+  setPaused,
+  skipQuestion,
+  skipTurn,
+  removePlayer,
 } from './stomp'
 import type { Client } from '@stomp/stompjs'
 import Board from './Board'
 import { ControllerBoard, MyScore } from './Controller'
 import Ending from './Ending'
+import HostControls from './HostControls'
 import QuestionRound from './QuestionRound'
 import Setup, { type SetupActions } from './Setup'
 import SoundButton from './SoundButton'
 import { useI18n } from './i18n'
-import { Avatar, LanguageSwitch, Title } from './ui'
+import { Avatar, LanguageSwitch, Paused, Title } from './ui'
 import { useRoom } from './useRoom'
 import { useGameSounds } from './useSounds'
 
@@ -26,14 +31,21 @@ type LobbyProps = {
   code: string
   nickname: string
   onLeave: () => void
+  /** The host has removed this player. */
+  onRemoved: () => void
 }
 
-function Lobby({ code, nickname, onLeave }: LobbyProps) {
+function Lobby({ code, nickname, onLeave, onRemoved }: LobbyProps) {
   const { t, teamLabel } = useI18n()
   const room = useRoom(code, nickname)
-  const { roomState, view, board, question, results, wrongTeams, clientRef } = room
+  const { roomState, view, board, question, results, wrongTeams, paused, removed, clientRef } = room
   // A way out if the TV is hard to see, or went to sleep without telling the server.
   const [showAll, setShowAll] = useState(false)
+
+  const leaveRemoved = useEffectEvent(onRemoved)
+  useEffect(() => {
+    if (removed) leaveRemoved()
+  }, [removed])
 
   const me = roomState?.players.find((player) => player.nickname.toLowerCase() === nickname.toLowerCase())
   const myTeam = me?.teamName ?? null
@@ -54,6 +66,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
     assignTeam: (playerId, teamNumber) => withClient((c) => assignTeam(c, code, playerId, teamNumber)),
     renameTeam: (teamNumber, name) => withClient((c) => renameTeam(c, code, teamNumber, name)),
     startGame: () => withClient((c) => startGame(c, code)),
+    removePlayer: (playerId) => withClient((c) => removePlayer(c, code, playerId)),
   }
 
   function handleSelect(category: string, points: number) {
@@ -86,7 +99,9 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
           </div>
         ))}
 
-      {view === 'board' && board && (
+      {paused && <Paused />}
+
+      {view === 'board' && board && !paused && (
         <div className="card">
           {controller ? (
             <ControllerBoard board={board} myTeam={myTeam} onSelect={handleSelect} />
@@ -96,7 +111,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
         </div>
       )}
 
-      {(view === 'question' || view === 'results') && question && (
+      {(view === 'question' || view === 'results') && question && !paused && (
         <div className="card">
           <QuestionRound
             question={question}
@@ -117,6 +132,19 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
           scoreboard={board.scoreboard}
           isHost={me?.isHost ?? false}
           onPlayAgain={() => withClient((c) => playAgain(c, code))}
+        />
+      )}
+
+      {me?.isHost && roomState && view !== 'lobby' && (
+        <HostControls
+          players={roomState.players}
+          pickingTeam={view === 'board' ? (board?.pickingTeam ?? null) : null}
+          questionOpen={view === 'question'}
+          paused={paused}
+          onPause={(next) => withClient((c) => setPaused(c, code, next))}
+          onSkipTurn={(team) => withClient((c) => skipTurn(c, code, team))}
+          onSkipQuestion={() => withClient((c) => skipQuestion(c, code))}
+          onRemove={actions.removePlayer}
         />
       )}
 

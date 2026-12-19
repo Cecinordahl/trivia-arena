@@ -1,5 +1,6 @@
 package com.triviaarena.backend.game;
 
+import com.triviaarena.backend.room.GameMode;
 import com.triviaarena.backend.room.LobbyStage;
 import com.triviaarena.backend.room.Player;
 import com.triviaarena.backend.room.Room;
@@ -102,11 +103,111 @@ public class GameService {
             if (game.getPhase() != GamePhase.QUESTION) {
                 return Optional.of(new GameSnapshot(boardMessage(game), null, List.of()));
             }
-            long millisLeft = Duration.between(Instant.now(), game.getAnswerDeadline()).toMillis();
-            int secondsLeft = (int) Math.max(0, Math.ceilDiv(millisLeft, 1000));
             return Optional.of(new GameSnapshot(
-                    boardMessage(game), questionMessage(game, secondsLeft), List.copyOf(game.getAttemptedTeams())));
+                    boardMessage(game), questionMessage(game), List.copyOf(game.getAttemptedTeams())));
         }
+    }
+
+    /** Host only: stops the game, including the countdown, until the host continues it. */
+    public void setPaused(String code, String requestingPlayerId, boolean paused) {
+        Game game = gameHostedBy(code, requestingPlayerId);
+        if (game == null) {
+            return;
+        }
+        synchronized (game) {
+            if (game.isPaused() == paused || game.getPhase() == GamePhase.FINISHED) {
+                return;
+            }
+            boolean questionOpen = game.getPhase() == GamePhase.QUESTION;
+            if (paused) {
+                if (questionOpen) {
+                    cancelTimeout(game);
+                    game.setTimeLeftWhenPaused(timeLeft(game));
+                }
+                game.setPaused(true);
+            } else {
+                game.setPaused(false);
+                if (questionOpen) {
+                    startTimer(code, game, game.getTimeLeftWhenPaused());
+                }
+            }
+            if (questionOpen) {
+                broadcastQuestion(code, game);
+            } else {
+                broadcastBoard(code, game);
+            }
+        }
+    }
+
+    /** Host only: ends the question without points and shows the answer. */
+    public void skipQuestion(String code, String requestingPlayerId) {
+        Game game = gameHostedBy(code, requestingPlayerId);
+        if (game == null) {
+            return;
+        }
+        synchronized (game) {
+            if (game.getPhase() != GamePhase.QUESTION || game.isPaused()) {
+                return;
+            }
+            cancelTimeout(game);
+            endRound(code, roomService.getRoom(code).orElseThrow(), game, null, true);
+        }
+    }
+
+    /** Host only: lets the next team pick instead. Does nothing if it is no longer the given team's turn. */
+    public void skipTurn(String code, String requestingPlayerId, String team) {
+        Game game = gameHostedBy(code, requestingPlayerId);
+        if (game == null) {
+            return;
+        }
+        synchronized (game) {
+            if (game.getPhase() != GamePhase.SELECTION || game.isPaused() || !game.getPickingTeam().equals(team)) {
+                return;
+            }
+            game.setPickingTeam(nextTeam(roomService.getRoom(code).orElseThrow(), game));
+            broadcastBoard(code, game);
+        }
+    }
+
+    /** Host only, at any stage. A running game moves on if it was waiting for the removed player. */
+    public Optional<Player> removePlayer(String code, String requestingPlayerId, String playerId) {
+        Optional<Player> removed = roomService.removePlayer(code, requestingPlayerId, playerId);
+        Game game = games.get(code);
+        if (removed.isPresent() && game != null) {
+            Room room = roomService.getRoom(code).orElseThrow();
+            synchronized (game) {
+                moveOnWithout(code, room, game, room.teamNameOf(removed.get()));
+            }
+        }
+        return removed;
+    }
+
+    /** Must be called while holding the {@code game} monitor. */
+    private void moveOnWithout(String code, Room room, Game game, String team) {
+        if (game.getPhase() == GamePhase.FINISHED) {
+            return;
+        }
+        if (room.getSettings().mode() == GameMode.SINGLE) {
+            game.getWithdrawnTeams().add(team);
+        }
+        boolean teamIsGone = !room.isConnected(team);
+        if (game.getPhase() == GamePhase.SELECTION) {
+            if (teamIsGone && team.equals(game.getPickingTeam())) {
+                game.setPickingTeam(nextTeam(room, game));
+            }
+            broadcastBoard(code, game);
+        } else if (teamIsGone && (game.isStealOpen() || team.equals(game.getPrimaryTeam()))) {
+            handleWrongAttempt(code, room, game);
+        }
+    }
+
+    /** Null if there is no such game, or the player isn't its host. */
+    private Game gameHostedBy(String code, String playerId) {
+        return roomService
+                .getRoom(code)
+                .filter(room -> playerId.equals(room.getHostPlayerId()))
+                .map(room -> games.get(code))
+                .orElse(null);
     }
 
     public void selectQuestion(String code, String playerId, String category, int points) {
@@ -121,7 +222,7 @@ public class GameService {
             return;
         }
         synchronized (game) {
-            if (game.getPhase() != GamePhase.SELECTION || !team.equals(game.getPickingTeam())) {
+            if (game.getPhase() != GamePhase.SELECTION || game.isPaused() || !team.equals(game.getPickingTeam())) {
                 return;
             }
             BoardCell cell = new BoardCell(category, points);
@@ -154,7 +255,9 @@ public class GameService {
             return;
         }
         synchronized (game) {
-            if (game.getPhase() != GamePhase.QUESTION || game.getAttemptedTeams().contains(team)) {
+            if (game.getPhase() != GamePhase.QUESTION
+                    || game.isPaused()
+                    || game.getAttemptedTeams().contains(team)) {
                 return;
             }
             boolean isPrimaryTeam = team.equals(game.getPrimaryTeam());
@@ -181,7 +284,7 @@ public class GameService {
             return;
         }
         synchronized (game) {
-            if (game.getPhase() != GamePhase.QUESTION) {
+            if (game.getPhase() != GamePhase.QUESTION || game.isPaused()) {
                 return;
             }
             if (!game.isStealOpen()) {
@@ -214,13 +317,18 @@ public class GameService {
 
     /** Must be called while holding the {@code game} monitor. */
     private void resolveRound(String code, Room room, Game game, String winningTeam) {
+        endRound(code, room, game, winningTeam, false);
+    }
+
+    /** Must be called while holding the {@code game} monitor. */
+    private void endRound(String code, Room room, Game game, String winningTeam, boolean skipped) {
         if (winningTeam != null) {
             game.getTeamScores().merge(winningTeam, game.getCurrentQuestion().points(), Integer::sum);
         }
         game.setPickingTeam(nextTeam(room, game));
         int totalCells = game.getCategories().size() * questionBank.pointValues().size();
         boolean finished = game.getUsedCells().size() >= totalCells;
-        broadcastResults(code, game, winningTeam, finished);
+        broadcastResults(code, game, winningTeam, skipped, finished);
         game.setPhase(finished ? GamePhase.FINISHED : GamePhase.SELECTION);
         if (finished) {
             room.setStage(LobbyStage.FINISHED);
@@ -246,25 +354,50 @@ public class GameService {
 
     /** Must be called while holding the {@code game} monitor. */
     private void openAnswerWindow(String code, Game game) {
-        int seconds = game.getAnswerDurationSeconds();
-        game.setAnswerDeadline(Instant.now().plusSeconds(seconds));
-        messagingTemplate.convertAndSend("/topic/rooms/" + code + "/question", questionMessage(game, seconds));
-        game.setTimeoutFuture(scheduler.schedule(() -> endQuestion(code), seconds, TimeUnit.SECONDS));
+        Duration window = Duration.ofSeconds(game.getAnswerDurationSeconds());
+        if (game.isPaused()) {
+            // Removing a player can open the steal window while paused. The clock starts when the host continues.
+            game.setTimeLeftWhenPaused(window);
+        } else {
+            startTimer(code, game, window);
+        }
+        broadcastQuestion(code, game);
     }
 
-    private QuestionMessage questionMessage(Game game, int secondsLeft) {
+    /** Must be called while holding the {@code game} monitor. */
+    private void startTimer(String code, Game game, Duration window) {
+        game.setAnswerDeadline(Instant.now().plus(window));
+        game.setTimeoutFuture(
+                scheduler.schedule(() -> endQuestion(code), window.toMillis(), TimeUnit.MILLISECONDS));
+    }
+
+    private static Duration timeLeft(Game game) {
+        if (game.isPaused()) {
+            return game.getTimeLeftWhenPaused();
+        }
+        Duration left = Duration.between(Instant.now(), game.getAnswerDeadline());
+        return left.isNegative() ? Duration.ZERO : left;
+    }
+
+    private void broadcastQuestion(String code, Game game) {
+        messagingTemplate.convertAndSend("/topic/rooms/" + code + "/question", questionMessage(game));
+    }
+
+    private QuestionMessage questionMessage(Game game) {
         Question question = game.getCurrentQuestion();
         return new QuestionMessage(
                 question.category(),
                 question.points(),
                 question.en(),
                 question.no(),
-                secondsLeft,
+                (int) Math.ceilDiv(timeLeft(game).toMillis(), 1000),
                 game.isStealOpen(),
-                game.getPrimaryTeam());
+                game.getPrimaryTeam(),
+                game.isPaused());
     }
 
-    private void broadcastResults(String code, Game game, String winningTeam, boolean finished) {
+    private void broadcastResults(
+            String code, Game game, String winningTeam, boolean skipped, boolean finished) {
         Question question = game.getCurrentQuestion();
         messagingTemplate.convertAndSend(
                 "/topic/rooms/" + code + "/results",
@@ -273,6 +406,7 @@ public class GameService {
                         question.points(),
                         question.correctOptionIndex(),
                         winningTeam,
+                        skipped,
                         scoreboard(game),
                         finished));
     }
@@ -288,11 +422,13 @@ public class GameService {
                 List.copyOf(game.getUsedCells()),
                 game.getPickingTeam(),
                 scoreboard(game),
-                game.getPhase() == GamePhase.FINISHED);
+                game.getPhase() == GamePhase.FINISHED,
+                game.isPaused());
     }
 
     private List<TeamScore> scoreboard(Game game) {
         return game.getTeamOrder().stream()
+                .filter(team -> !game.getWithdrawnTeams().contains(team))
                 .map(team -> new TeamScore(team, game.getTeamScores().getOrDefault(team, 0)))
                 .sorted(Comparator.comparingInt(TeamScore::score).reversed())
                 .toList();

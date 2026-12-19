@@ -1394,6 +1394,37 @@ input[type='range'] {
   }
 }
 
+/* ---------- Host controls ---------- */
+
+.host-controls button:not(.link) {
+  padding: 0.45rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.host-controls .player-list {
+  margin: 1.25rem 0 0;
+}
+
+.remove {
+  margin-left: auto;
+  font-size: 0.95rem;
+}
+
+button.small {
+  padding: 0.25rem 0.7rem;
+  font-size: 0.9rem;
+}
+
+.paused {
+  text-align: center;
+}
+
+.paused-title {
+  margin: 1rem 0;
+  font-family: var(--display);
+  font-size: 2.2rem;
+}
+
 /* ---------- Phone as controller ---------- */
 
 .look-at-tv {

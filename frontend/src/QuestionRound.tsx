@@ -63,7 +63,7 @@ function QuestionRound({ question, results, myTeam, answeredWrong, controller, s
           {results.winningTeam ? (
             <p className="winner">✨ {t.won(teamLabel(results.winningTeam), results.points)} 🪙</p>
           ) : (
-            <p className="no-winner">{t.nobodyGotIt}</p>
+            <p className="no-winner">{results.skipped ? t.questionSkipped : t.nobodyGotIt}</p>
           )}
         </div>
       ) : (
