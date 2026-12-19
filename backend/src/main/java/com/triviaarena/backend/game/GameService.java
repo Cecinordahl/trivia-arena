@@ -45,14 +45,40 @@ public class GameService {
             if (!requestingPlayerId.equals(room.getHostPlayerId()) || games.containsKey(code) || !room.isReadyToStart()) {
                 return false;
             }
-            RoomSettings settings = room.getSettings();
-            game = new Game(
-                    code, new ArrayList<>(room.competitorNames()), settings.answerSeconds(), settings.categories());
-            games.put(code, game);
-            room.setStage(LobbyStage.STARTED);
+            game = newGame(code, room);
         }
         broadcastBoard(code, game);
         return true;
+    }
+
+    /** Host only, once the game is over: start over with the same players, teams and settings. */
+    public boolean playAgain(String code, String requestingPlayerId) {
+        Room room = roomService.getRoom(code).orElse(null);
+        if (room == null) {
+            return false;
+        }
+        Game game;
+        synchronized (room) {
+            if (!requestingPlayerId.equals(room.getHostPlayerId()) || room.getStage() != LobbyStage.FINISHED) {
+                return false;
+            }
+            game = newGame(code, room);
+        }
+        broadcastBoard(code, game);
+        return true;
+    }
+
+    /** Must be called while holding the room's monitor. */
+    private Game newGame(String code, Room room) {
+        RoomSettings settings = room.getSettings();
+        Game game = new Game(
+                code, new ArrayList<>(room.competitorNames()), settings.answerSeconds(), settings.categories());
+        if (!room.isConnected(game.getPickingTeam())) {
+            game.setPickingTeam(nextTeam(room, game));
+        }
+        games.put(code, game);
+        room.setStage(LobbyStage.STARTED);
+        return game;
     }
 
     /** Empty if the game hasn't started. */

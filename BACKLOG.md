@@ -5,7 +5,6 @@ Ideas for later, most useful first within each section.
 ## Next up
 
 - [ ] **More questions per square**: 3–4 for each and pick one at random. Today each square has one question, so every game on a board is the same. Each question needs fact-checking and must work in both Norwegian and English.
-- [ ] **A proper ending**: winner podium, confetti and a "Play again" button that keeps the same players.
 
 ## More fun
 

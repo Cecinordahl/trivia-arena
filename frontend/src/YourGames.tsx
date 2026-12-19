@@ -5,17 +5,16 @@ import { forgetGame, savedGames, type SavedGame } from './savedGames'
 
 type OpenGame = SavedGame & JoinInfo
 
-/** Null if the game is over or can't be entered any more. */
+/** Null if the game is over or can't be entered any more. A finished game stays saved, as the host can play again. */
 async function lookUp(game: SavedGame): Promise<OpenGame | null> {
   try {
     const info = await checkJoin(game.code, game.nickname)
-    if (info.stage !== 'FINISHED') return { ...game, ...info }
-    forgetGame(game)
+    return info.stage === 'FINISHED' ? null : { ...game, ...info }
   } catch (err) {
     // Without a reason from the server it may just be unreachable, so keep the game for next time.
     if (err instanceof ApiError && err.code) forgetGame(game)
+    return null
   }
-  return null
 }
 
 /** The unfinished games this browser has created or joined. */

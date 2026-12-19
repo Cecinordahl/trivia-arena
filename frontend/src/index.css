@@ -1216,14 +1216,127 @@ input[type='range'] {
   margin-top: 0.5rem;
 }
 
-.game-over {
+/* ---------- Ending ---------- */
+
+.ending {
   text-align: center;
+}
+
+.winner-headline {
   font-family: var(--display);
   font-weight: 400;
-  font-size: 2.4rem;
-  color: var(--gold);
-  -webkit-text-stroke: 1.5px var(--gold-dark);
+  font-size: clamp(1.8rem, 8vw, 2.6rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  color: var(--title);
+  -webkit-text-stroke: 1.5px var(--title-outline);
   paint-order: stroke fill;
+}
+
+.podium {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+/* Winner in the middle, while screen readers still hear first, second, third. */
+.podium li {
+  order: var(--position);
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 11rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.podium-name {
+  font-weight: 800;
+  line-height: 1.2;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.podium-step {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 0.5rem;
+  font-size: 2rem;
+  line-height: 1.2;
+  background: linear-gradient(180deg, var(--tile), var(--tile-lo));
+  border: 3px solid var(--outline);
+  border-radius: var(--radius) var(--radius) 0 0;
+  animation: podium-rise 0.7s ease-out backwards;
+}
+
+.podium-step.place-1 {
+  height: 10rem;
+  background: linear-gradient(180deg, var(--gold-hi), var(--gold));
+  border-color: var(--gold-dark);
+}
+
+.podium-step.place-2 {
+  height: 7.75rem;
+}
+
+.podium-step.place-3 {
+  height: 6rem;
+}
+
+.podium-score {
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--gold-text);
+}
+
+.play-again {
+  margin-top: 1.5rem;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.confetti span {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 14px;
+  animation: confetti-fall 3s linear backwards;
+}
+
+@keyframes podium-rise {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(calc(100vh + 40px)) rotate(720deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+
+  .podium-step {
+    animation: none;
+  }
 }
 
 @media (max-width: 520px) {
@@ -1238,6 +1351,10 @@ input[type='range'] {
   .card-header {
     margin: -1.15rem -1.15rem 1.1rem;
     padding: 0.85rem 1.15rem;
+  }
+
+  .podium-name {
+    font-size: 0.85rem;
   }
 
   .board-scroll {

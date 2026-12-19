@@ -164,6 +164,10 @@ export function startGame(client: Client, code: string): void {
   send(client, code, 'game/start')
 }
 
+export function playAgain(client: Client, code: string): void {
+  send(client, code, 'game/again')
+}
+
 export function selectQuestion(client: Client, code: string, category: string, points: number): void {
   client.publish({
     destination: `/app/rooms/${code}/game/select`,

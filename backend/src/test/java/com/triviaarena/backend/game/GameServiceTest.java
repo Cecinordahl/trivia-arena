@@ -349,6 +349,35 @@ class GameServiceTest {
         gameService.submitAnswer(code, answering.getId(), wrongIndex);
     }
 
+    @Test
+    void onlyTheHostCanPlayAgainAndOnlyWhenTheGameIsOver() {
+        Room solo = roomService.createRoom(new RoomSettings(
+                "Solo", GameMode.SINGLE, true, 0, 0, null, 30, Board.CLASSIC, List.of("Geography")));
+        String code = solo.getCode();
+        Player ann = roomService.joinRoom(code, "ann", "p-1", "a-key").orElseThrow();
+        Player ben = roomService.joinRoom(code, "ben", "p-2", "a-key").orElseThrow();
+        gameService.startGame(code, ann.getId());
+        assertThat(gameService.playAgain(code, ann.getId())).isFalse();
+
+        Player picker = ann;
+        for (int points : questionBank.pointValues()) {
+            playRound(code, picker, ben, points);
+            picker = picker == ann ? ben : ann;
+        }
+        assertThat(solo.getStage()).isEqualTo(LobbyStage.FINISHED);
+        assertThat(gameService.playAgain(code, ben.getId())).isFalse();
+
+        // Ann would normally start, but a player who isn't there can't be given the turn.
+        roomService.handleDisconnect("p-1");
+        assertThat(gameService.playAgain(code, ann.getId())).isTrue();
+        BoardMessage board = gameService.snapshot(code).orElseThrow().board();
+        assertThat(board.gameOver()).isFalse();
+        assertThat(board.usedCells()).isEmpty();
+        assertThat(board.pickingTeam()).isEqualTo("ben");
+        assertThat(board.scoreboard()).containsExactlyInAnyOrder(new TeamScore("ann", 0), new TeamScore("ben", 0));
+        assertThat(solo.getStage()).isEqualTo(LobbyStage.STARTED);
+    }
+
     /** The picker chooses a Geography question; if someone else is to win it, the picker answers wrong first. */
     private void playRound(String code, Player picker, Player winner, int points) {
         gameService.selectQuestion(code, picker.getId(), "Geography", points);

@@ -10,6 +10,7 @@ A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a
 - **Scoring** — a correct answer awards the team points; a wrong or missed answer opens a steal opportunity for the other team.
 - **Boards** — the host picks the classic board or the Christmas board (11 categories of its own).
 - **Joining** — the lobby shows a code, a QR code and a link. The link opens the join page with the code filled in.
+- **Ending** — a podium shows the winners, and the host can play again with the same players and settings.
 - **Coming back** — the browser remembers its games: a refresh returns to the game, and unfinished games are listed on the front page. Games are kept in memory, so they disappear when the server restarts.
 - **Language** — each player picks Norwegian or English on their own device, so one game can mix both. Questions live in `backend/src/main/resources/questions/`; interface text is in `frontend/src/i18n.ts`.
 - State (rooms, teams, board, scores) is pushed to all connected clients in real time over WebSocket/STOMP.

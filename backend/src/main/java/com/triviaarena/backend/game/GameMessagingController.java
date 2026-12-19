@@ -30,6 +30,14 @@ public class GameMessagingController {
                 .ifPresent(player -> roomMessaging.broadcastState(code));
     }
 
+    @MessageMapping("/rooms/{code}/game/again")
+    public void playAgain(@DestinationVariable String code, SimpMessageHeaderAccessor headerAccessor) {
+        roomService
+                .findBySessionId(headerAccessor.getSessionId())
+                .filter(player -> gameService.playAgain(code, player.getId()))
+                .ifPresent(player -> roomMessaging.broadcastState(code));
+    }
+
     /** Sent only to the client that subscribes, so a player who comes back sees the game as it is now. */
     @SubscribeMapping("/rooms/{code}/game")
     public GameSnapshot current(@DestinationVariable String code) {

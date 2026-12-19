@@ -7,6 +7,7 @@ import {
   assignTeam,
   renameTeam,
   startGame,
+  playAgain,
   selectQuestion,
   submitAnswer,
   type RoomState,
@@ -16,6 +17,7 @@ import {
 } from './stomp'
 import type { Client } from '@stomp/stompjs'
 import Board from './Board'
+import Ending from './Ending'
 import QuestionRound from './QuestionRound'
 import Setup, { type SetupActions } from './Setup'
 import { useI18n } from './i18n'
@@ -137,7 +139,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
           </div>
         ))}
 
-      {(view === 'board' || view === 'finished') && board && (
+      {view === 'board' && board && (
         <div className="card">
           <Board board={board} myTeam={myTeam} onSelect={handleSelect} />
         </div>
@@ -155,7 +157,13 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
         </div>
       )}
 
-      {view === 'finished' && <h2 className="game-over">{t.gameOver}</h2>}
+      {view === 'finished' && board && (
+        <Ending
+          scoreboard={board.scoreboard}
+          isHost={me?.isHost ?? false}
+          onPlayAgain={() => withClient((c) => playAgain(c, code))}
+        />
+      )}
 
       <button className="danger" onClick={onLeave}>
         {t.leave}
