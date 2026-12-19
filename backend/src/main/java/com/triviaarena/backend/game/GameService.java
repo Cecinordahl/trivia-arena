@@ -24,8 +24,8 @@ import org.springframework.stereotype.Service;
 @Service
 public class GameService {
 
-    /** Starts with the result of the last square, which clients show for 4 seconds. */
-    private static final Duration BONUS_INTRO = Duration.ofSeconds(9);
+    /** Starts with the result of the last square, which clients show for 8 seconds. */
+    private static final Duration BONUS_INTRO = Duration.ofSeconds(13);
 
     private final RoomService roomService;
     private final QuestionBank questionBank;
@@ -501,6 +501,7 @@ public class GameService {
                         question.category(),
                         question.points(),
                         question.correctOptionIndex(),
+                        question.fact(),
                         winningTeam,
                         skipped,
                         scoreboard(game),

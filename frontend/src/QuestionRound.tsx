@@ -69,6 +69,7 @@ function QuestionRound({ question, results, myTeam, answeredWrong, answeredBonus
             {t.correctAnswer} <strong>{options[results.correctOptionIndex]}</strong> <span className="check">✓</span>
           </p>
           <p className={result.won ? 'winner' : 'no-winner'}>{result.text}</p>
+          {!controller && <p className="fun-fact">💡 {results.fact[language]}</p>}
         </div>
       ) : (
         <>

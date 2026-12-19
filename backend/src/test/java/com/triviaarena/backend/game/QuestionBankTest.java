@@ -36,6 +36,21 @@ class QuestionBankTest {
     }
 
     @Test
+    void everyQuestionHasItsOwnFact() {
+        List<Question> all = new ArrayList<>();
+        for (Board board : Board.values()) {
+            all.addAll(questionBank.bonusQuestions(board));
+            for (String category : questionBank.categories(board)) {
+                for (int points : questionBank.pointValues()) {
+                    all.addAll(questionBank.questions(category, points));
+                }
+            }
+        }
+        assertThat(all).extracting(question -> question.fact().en()).doesNotHaveDuplicates();
+        assertThat(all).extracting(question -> question.fact().no()).doesNotHaveDuplicates();
+    }
+
+    @Test
     void dealingAvoidsQuestionsOnlyWhereThereIsAnAlternative() {
         List<String> categories = List.of("The Nativity", "Geography");
         Map<BoardCell, Question> first = questionBank.deal(categories, List.of());

@@ -4,769 +4,879 @@
     "points": 100,
     "correctOptionIndex": 1,
     "en": {"text": "What is the name of the boy who is left behind in 'Home Alone'?", "options": ["Buzz", "Kevin", "Harry", "Marv"]},
-    "no": {"text": "Hva heter gutten som blir glemt igjen i «Alene hjemme»?", "options": ["Buzz", "Kevin", "Harry", "Marv"]}
+    "no": {"text": "Hva heter gutten som blir glemt igjen i «Alene hjemme»?", "options": ["Buzz", "Kevin", "Harry", "Marv"]},
+    "fact": {"en": "The old gangster film Kevin watches isn't real. It was made just for 'Home Alone'.", "no": "Den gamle gangsterfilmen Kevin ser på, er ikke ekte. Den ble laget bare til «Alene hjemme»."}
   },
   {
     "category": "Christmas Movies",
     "points": 100,
     "correctOptionIndex": 2,
     "en": {"text": "Which city does Kevin end up in alone in 'Home Alone 2'?", "options": ["Los Angeles", "Chicago", "New York", "Miami"]},
-    "no": {"text": "Hvilken by havner Kevin alene i i «Alene hjemme 2»?", "options": ["Los Angeles", "Chicago", "New York", "Miami"]}
+    "no": {"text": "Hvilken by havner Kevin alene i i «Alene hjemme 2»?", "options": ["Los Angeles", "Chicago", "New York", "Miami"]},
+    "fact": {"en": "Donald Trump has a tiny role in the film. He gives directions to the hotel lobby.", "no": "Donald Trump har en bitte liten rolle i filmen. Han viser vei til hotellobbyen."}
   },
   {
     "category": "Christmas Movies",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "In which film does Will Ferrell play a human raised at the North Pole?", "options": ["Elf", "Bad Santa", "The Santa Clause", "The Polar Express"]},
-    "no": {"text": "I hvilken film spiller Will Ferrell et menneske som har vokst opp på Nordpolen?", "options": ["Elf", "Bad Santa", "The Santa Clause", "The Polar Express"]}
+    "no": {"text": "I hvilken film spiller Will Ferrell et menneske som har vokst opp på Nordpolen?", "options": ["Elf", "Bad Santa", "The Santa Clause", "The Polar Express"]},
+    "fact": {"en": "Will Ferrell ate so much sugar during filming that he had trouble sleeping.", "no": "Will Ferrell spiste så mye sukker under innspillingen at han fikk problemer med å sove."}
   },
   {
     "category": "Christmas Movies",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "Which grumpy green character does Jim Carrey play in a Christmas film from 2000?", "options": ["Shrek", "The Grinch", "The Mask", "Oscar the Grouch"]},
-    "no": {"text": "Hvilken grinete, grønn figur spiller Jim Carrey i en julefilm fra 2000?", "options": ["Shrek", "Grinchen", "The Mask", "Oscar the Grouch"]}
+    "no": {"text": "Hvilken grinete, grønn figur spiller Jim Carrey i en julefilm fra 2000?", "options": ["Shrek", "Grinchen", "The Mask", "Oscar the Grouch"]},
+    "fact": {"en": "The make-up was so uncomfortable that Jim Carrey was trained by a man who taught agents to endure torture.", "no": "Sminken var så ubehagelig at Jim Carrey fikk trening av en mann som lærte agenter å holde ut tortur."}
   },
   {
     "category": "Christmas Movies",
     "points": 300,
     "correctOptionIndex": 2,
     "en": {"text": "Who plays the British Prime Minister in 'Love Actually'?", "options": ["Colin Firth", "Liam Neeson", "Hugh Grant", "Alan Rickman"]},
-    "no": {"text": "Hvem spiller den britiske statsministeren i «Love Actually»?", "options": ["Colin Firth", "Liam Neeson", "Hugh Grant", "Alan Rickman"]}
+    "no": {"text": "Hvem spiller den britiske statsministeren i «Love Actually»?", "options": ["Colin Firth", "Liam Neeson", "Hugh Grant", "Alan Rickman"]},
+    "fact": {"en": "Hugh Grant dreaded the scene where the Prime Minister dances, and kept putting off rehearsing it.", "no": "Hugh Grant gruet seg til scenen der statsministeren danser, og utsatte stadig å øve på den."}
   },
   {
     "category": "Christmas Movies",
     "points": 300,
     "correctOptionIndex": 0,
     "en": {"text": "Who voices the train conductor in 'The Polar Express'?", "options": ["Tom Hanks", "Robin Williams", "Jim Carrey", "Tim Allen"]},
-    "no": {"text": "Hvem har den engelske stemmen til konduktøren i «The Polar Express»?", "options": ["Tom Hanks", "Robin Williams", "Jim Carrey", "Tim Allen"]}
+    "no": {"text": "Hvem har den engelske stemmen til konduktøren i «The Polar Express»?", "options": ["Tom Hanks", "Robin Williams", "Jim Carrey", "Tim Allen"]},
+    "fact": {"en": "Tom Hanks plays several characters in the film, including Santa.", "no": "Tom Hanks spiller flere roller i filmen, blant annet julenissen."}
   },
   {
     "category": "Christmas Movies",
     "points": 400,
     "correctOptionIndex": 3,
     "en": {"text": "What is the name of the skyscraper in 'Die Hard'?", "options": ["Wayne Tower", "Stark Tower", "Duke Plaza", "Nakatomi Plaza"]},
-    "no": {"text": "Hva heter skyskraperen i «Die Hard»?", "options": ["Wayne Tower", "Stark Tower", "Duke Plaza", "Nakatomi Plaza"]}
+    "no": {"text": "Hva heter skyskraperen i «Die Hard»?", "options": ["Wayne Tower", "Stark Tower", "Duke Plaza", "Nakatomi Plaza"]},
+    "fact": {"en": "The building is really Fox Plaza in Los Angeles, which was brand new when the film was made.", "no": "Bygningen er egentlig Fox Plaza i Los Angeles, som var helt ny da filmen ble laget."}
   },
   {
     "category": "Christmas Movies",
     "points": 400,
     "correctOptionIndex": 3,
     "en": {"text": "What is the name of the 'Pumpkin King' in 'The Nightmare Before Christmas'?", "options": ["Oogie Boogie", "Beetlejuice", "Edward Scissorhands", "Jack Skellington"]},
-    "no": {"text": "Hva heter «gresskarkongen» i «The Nightmare Before Christmas»?", "options": ["Oogie Boogie", "Beetlejuice", "Edward Scissorhands", "Jack Skellington"]}
+    "no": {"text": "Hva heter «gresskarkongen» i «The Nightmare Before Christmas»?", "options": ["Oogie Boogie", "Beetlejuice", "Edward Scissorhands", "Jack Skellington"]},
+    "fact": {"en": "The film took around three years to make, because the puppets were moved by hand for every single frame.", "no": "Filmen tok rundt tre år å lage, fordi dukkene ble flyttet for hånd for hvert eneste bilde."}
   },
   {
     "category": "Christmas Movies",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "What is the name of the angel in 'It's a Wonderful Life' (1946)?", "options": ["George", "Clarence", "Gabriel", "Henry"]},
-    "no": {"text": "Hva heter engelen i «Livet er vidunderlig» (1946)?", "options": ["George", "Clarence", "Gabriel", "Henry"]}
+    "no": {"text": "Hva heter engelen i «Livet er vidunderlig» (1946)?", "options": ["George", "Clarence", "Gabriel", "Henry"]},
+    "fact": {"en": "The film wasn't a big hit at first. It became a classic when it was shown on TV again and again.", "no": "Filmen var ingen stor suksess i starten. Den ble en klassiker da den ble vist på TV om og om igjen."}
   },
   {
     "category": "Christmas Movies",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "In which film from 1942 did Bing Crosby first sing 'White Christmas' on screen?", "options": ["Miracle on 34th Street", "Holiday Inn", "Meet Me in St. Louis", "The Bishop's Wife"]},
-    "no": {"text": "I hvilken film fra 1942 sang Bing Crosby «White Christmas» for første gang på lerretet?", "options": ["Miracle on 34th Street", "Holiday Inn", "Meet Me in St. Louis", "The Bishop's Wife"]}
+    "no": {"text": "I hvilken film fra 1942 sang Bing Crosby «White Christmas» for første gang på lerretet?", "options": ["Miracle on 34th Street", "Holiday Inn", "Meet Me in St. Louis", "The Bishop's Wife"]},
+    "fact": {"en": "The hotel chain Holiday Inn is named after the film.", "no": "Hotellkjeden Holiday Inn er oppkalt etter filmen."}
   },
   {
     "category": "Christmas Songs",
     "points": 100,
     "correctOptionIndex": 2,
     "en": {"text": "Who sings 'All I Want for Christmas Is You' (1994)?", "options": ["Whitney Houston", "Celine Dion", "Mariah Carey", "Madonna"]},
-    "no": {"text": "Hvem synger «All I Want for Christmas Is You» (1994)?", "options": ["Whitney Houston", "Celine Dion", "Mariah Carey", "Madonna"]}
+    "no": {"text": "Hvem synger «All I Want for Christmas Is You» (1994)?", "options": ["Whitney Houston", "Celine Dion", "Mariah Carey", "Madonna"]},
+    "fact": {"en": "The song didn't top the American charts until 2019, 25 years after it came out.", "no": "Sangen toppet ikke hitlistene i USA før i 2019, 25 år etter at den kom ut."}
   },
   {
     "category": "Christmas Songs",
     "points": 100,
     "correctOptionIndex": 3,
     "en": {"text": "What are they riding in, in the song 'Jingle Bells'?", "options": ["A car", "A train", "A boat", "A sleigh"]},
-    "no": {"text": "Hva kjører de i, i sangen «Jingle Bells»?", "options": ["En bil", "Et tog", "En båt", "En slede"]}
+    "no": {"text": "Hva kjører de i, i sangen «Jingle Bells»?", "options": ["En bil", "Et tog", "En båt", "En slede"]},
+    "fact": {"en": "The song doesn't mention Christmas at all.", "no": "Sangen nevner ikke jul i det hele tatt."}
   },
   {
     "category": "Christmas Songs",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "Which duo released 'Last Christmas' in 1984?", "options": ["Wham!", "Roxette", "Eurythmics", "Pet Shop Boys"]},
-    "no": {"text": "Hvilken duo ga ut «Last Christmas» i 1984?", "options": ["Wham!", "Roxette", "Eurythmics", "Pet Shop Boys"]}
+    "no": {"text": "Hvilken duo ga ut «Last Christmas» i 1984?", "options": ["Wham!", "Roxette", "Eurythmics", "Pet Shop Boys"]},
+    "fact": {"en": "The song first became the UK's Christmas number one in 2023, 39 years after it came out.", "no": "Sangen ble først britisk julehit nummer én i 2023, 39 år etter at den kom ut."}
   },
   {
     "category": "Christmas Songs",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "Which charity group released 'Do They Know It's Christmas?' in 1984?", "options": ["Band Aid", "USA for Africa", "Farm Aid", "The Traveling Wilburys"]},
-    "no": {"text": "Hvilken veldedighetsgruppe ga ut «Do They Know It's Christmas?» i 1984?", "options": ["Band Aid", "USA for Africa", "Farm Aid", "The Traveling Wilburys"]}
+    "no": {"text": "Hvilken veldedighetsgruppe ga ut «Do They Know It's Christmas?» i 1984?", "options": ["Band Aid", "USA for Africa", "Farm Aid", "The Traveling Wilburys"]},
+    "fact": {"en": "The stars recorded the song in about 24 hours, to raise money for people starving in Ethiopia.", "no": "Stjernene spilte inn sangen på omtrent et døgn, for å samle inn penger til sultofre i Etiopia."}
   },
   {
     "category": "Christmas Songs",
     "points": 300,
     "correctOptionIndex": 3,
     "en": {"text": "In which language was 'Silent Night' originally written?", "options": ["English", "Latin", "French", "German"]},
-    "no": {"text": "Hvilket språk ble «Glade jul» opprinnelig skrevet på?", "options": ["Engelsk", "Latin", "Fransk", "Tysk"]}
+    "no": {"text": "Hvilket språk ble «Glade jul» opprinnelig skrevet på?", "options": ["Engelsk", "Latin", "Fransk", "Tysk"]},
+    "fact": {"en": "The song was first performed on Christmas Eve in 1818, in the small Austrian village of Oberndorf.", "no": "Sangen ble framført for første gang på julaften i 1818, i den lille østerrikske landsbyen Oberndorf."}
   },
   {
     "category": "Christmas Songs",
     "points": 300,
     "correctOptionIndex": 2,
     "en": {"text": "What is the gift on the first day in 'The Twelve Days of Christmas'?", "options": ["A goose in a basket", "A dove in an oak tree", "A partridge in a pear tree", "A swan on a lake"]},
-    "no": {"text": "Hva er gaven på den første dagen i sangen «The Twelve Days of Christmas»?", "options": ["En gås i en kurv", "En due i et eiketre", "En rapphøne i et pæretre", "En svane på en innsjø"]}
+    "no": {"text": "Hva er gaven på den første dagen i sangen «The Twelve Days of Christmas»?", "options": ["En gås i en kurv", "En due i et eiketre", "En rapphøne i et pæretre", "En svane på en innsjø"]},
+    "fact": {"en": "The gift on the last day is twelve drummers drumming.", "no": "Gaven på den siste dagen er tolv trommeslagere."}
   },
   {
     "category": "Christmas Songs",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "Which group recorded 'Fairytale of New York' with Kirsty MacColl?", "options": ["U2", "The Pogues", "The Dubliners", "The Cranberries"]},
-    "no": {"text": "Hvilken gruppe spilte inn «Fairytale of New York» med Kirsty MacColl?", "options": ["U2", "The Pogues", "The Dubliners", "The Cranberries"]}
+    "no": {"text": "Hvilken gruppe spilte inn «Fairytale of New York» med Kirsty MacColl?", "options": ["U2", "The Pogues", "The Dubliners", "The Cranberries"]},
+    "fact": {"en": "The song stopped at number two in the UK in 1987, but it topped the charts in Ireland.", "no": "Sangen stoppet på andreplass i Storbritannia i 1987, men den ble nummer én i Irland."}
   },
   {
     "category": "Christmas Songs",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "Who wrote and sang 'Driving Home for Christmas'?", "options": ["Rod Stewart", "Chris Rea", "Phil Collins", "Cliff Richard"]},
-    "no": {"text": "Hvem skrev og sang «Driving Home for Christmas»?", "options": ["Rod Stewart", "Chris Rea", "Phil Collins", "Cliff Richard"]}
+    "no": {"text": "Hvem skrev og sang «Driving Home for Christmas»?", "options": ["Rod Stewart", "Chris Rea", "Phil Collins", "Cliff Richard"]},
+    "fact": {"en": "He got the idea in the car, on the way home to Middlesbrough in heavy traffic.", "no": "Han fikk ideen i bilen, på vei hjem til Middlesbrough i tett trafikk."}
   },
   {
     "category": "Christmas Songs",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "Who wrote the song 'White Christmas'?", "options": ["Bing Crosby", "Cole Porter", "Irving Berlin", "George Gershwin"]},
-    "no": {"text": "Hvem skrev sangen «White Christmas»?", "options": ["Bing Crosby", "Cole Porter", "Irving Berlin", "George Gershwin"]}
+    "no": {"text": "Hvem skrev sangen «White Christmas»?", "options": ["Bing Crosby", "Cole Porter", "Irving Berlin", "George Gershwin"]},
+    "fact": {"en": "Irving Berlin was born in the Russian Empire and came to the USA when he was five.", "no": "Irving Berlin ble født i det russiske keiserriket og kom til USA da han var fem år."}
   },
   {
     "category": "Christmas Songs",
     "points": 500,
     "correctOptionIndex": 0,
     "en": {"text": "Which band had the British Christmas number one in 1973 with 'Merry Xmas Everybody'?", "options": ["Slade", "Wizzard", "T. Rex", "Mud"]},
-    "no": {"text": "Hvilket band toppet den britiske hitlisten julen 1973 med «Merry Xmas Everybody»?", "options": ["Slade", "Wizzard", "T. Rex", "Mud"]}
+    "no": {"text": "Hvilket band toppet den britiske hitlisten julen 1973 med «Merry Xmas Everybody»?", "options": ["Slade", "Wizzard", "T. Rex", "Mud"]},
+    "fact": {"en": "The song was recorded in New York in the middle of summer.", "no": "Sangen ble spilt inn i New York midt på sommeren."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 100,
     "correctOptionIndex": 3,
     "en": {"text": "Which country does the Christmas cake panettone come from?", "options": ["Spain", "Greece", "Portugal", "Italy"]},
-    "no": {"text": "Hvilket land kommer julekaken panettone fra?", "options": ["Spania", "Hellas", "Portugal", "Italia"]}
+    "no": {"text": "Hvilket land kommer julekaken panettone fra?", "options": ["Spania", "Hellas", "Portugal", "Italia"]},
+    "fact": {"en": "A freshly baked panettone is hung upside down to cool, so that it doesn't collapse.", "no": "En nystekt panettone henges opp ned til avkjøling, så den ikke faller sammen."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 100,
     "correctOptionIndex": 1,
     "en": {"text": "How is mulled wine usually served?", "options": ["With ice cubes", "Warm", "Frozen", "With whipped cream"]},
-    "no": {"text": "Hvordan serveres gløgg vanligvis?", "options": ["Med isbiter", "Varm", "Frossen", "Med pisket krem"]}
+    "no": {"text": "Hvordan serveres gløgg vanligvis?", "options": ["Med isbiter", "Varm", "Frossen", "Med pisket krem"]},
+    "fact": {"en": "The Romans were already drinking warm wine with spices 2,000 years ago.", "no": "Romerne drakk varm vin med krydder allerede for 2000 år siden."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "Which nut is marzipan made from?", "options": ["Almond", "Hazelnut", "Walnut", "Pistachio"]},
-    "no": {"text": "Hvilken nøtt lages marsipan av?", "options": ["Mandel", "Hasselnøtt", "Valnøtt", "Pistasj"]}
+    "no": {"text": "Hvilken nøtt lages marsipan av?", "options": ["Mandel", "Hasselnøtt", "Valnøtt", "Pistasj"]},
+    "fact": {"en": "The German city of Lübeck is especially famous for its marzipan.", "no": "Den tyske byen Lübeck er spesielt kjent for marsipanen sin."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 200,
     "correctOptionIndex": 2,
     "en": {"text": "Which bird is the most traditional Christmas dinner in Britain today?", "options": ["Duck", "Pheasant", "Turkey", "Ostrich"]},
-    "no": {"text": "Hvilken fugl er den mest tradisjonelle julemiddagen i Storbritannia i dag?", "options": ["And", "Fasan", "Kalkun", "Struts"]}
+    "no": {"text": "Hvilken fugl er den mest tradisjonelle julemiddagen i Storbritannia i dag?", "options": ["And", "Fasan", "Kalkun", "Struts"]},
+    "fact": {"en": "Before turkey took over, goose was a common Christmas dinner in Britain.", "no": "Før kalkunen tok over, var gås en vanlig julemiddag i Storbritannia."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 300,
     "correctOptionIndex": 1,
     "en": {"text": "Which country does the log-shaped cake bûche de Noël come from?", "options": ["Switzerland", "France", "Italy", "Austria"]},
-    "no": {"text": "Hvilket land kommer den kubbeformede kaken bûche de Noël fra?", "options": ["Sveits", "Frankrike", "Italia", "Østerrike"]}
+    "no": {"text": "Hvilket land kommer den kubbeformede kaken bûche de Noël fra?", "options": ["Sveits", "Frankrike", "Italia", "Østerrike"]},
+    "fact": {"en": "The cake is a reminder of the big log that people used to burn in the fireplace at Christmas.", "no": "Kaken minner om den store kubben folk pleide å brenne i peisen i jula."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 300,
     "correctOptionIndex": 0,
     "en": {"text": "Which country does the fruit bread stollen come from?", "options": ["Germany", "Denmark", "Belgium", "Hungary"]},
-    "no": {"text": "Hvilket land kommer fruktbrødet stollen fra?", "options": ["Tyskland", "Danmark", "Belgia", "Ungarn"]}
+    "no": {"text": "Hvilket land kommer fruktbrødet stollen fra?", "options": ["Tyskland", "Danmark", "Belgia", "Ungarn"]},
+    "fact": {"en": "Every year, Dresden celebrates with a giant stollen that weighs several tonnes.", "no": "Hvert år feirer Dresden med en kjempestor stollen som veier flere tonn."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "Which fish is a traditional Christmas Eve dinner in the Czech Republic?", "options": ["Salmon", "Cod", "Carp", "Herring"]},
-    "no": {"text": "Hvilken fisk er tradisjonell julaftensmiddag i Tsjekkia?", "options": ["Laks", "Torsk", "Karpe", "Sild"]}
+    "no": {"text": "Hvilken fisk er tradisjonell julaftensmiddag i Tsjekkia?", "options": ["Laks", "Torsk", "Karpe", "Sild"]},
+    "fact": {"en": "Some Czech families keep the carp alive in the bathtub for a few days before Christmas.", "no": "Noen tsjekkiske familier har karpen levende i badekaret noen dager før jul."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 400,
     "correctOptionIndex": 3,
     "en": {"text": "Which drink is traditionally poured over a British Christmas pudding and set alight?", "options": ["Port", "Champagne", "Beer", "Brandy"]},
-    "no": {"text": "Hvilken drikk helles tradisjonelt over en britisk «Christmas pudding» før den tennes på?", "options": ["Portvin", "Champagne", "Øl", "Konjakk"]}
+    "no": {"text": "Hvilken drikk helles tradisjonelt over en britisk «Christmas pudding» før den tennes på?", "options": ["Portvin", "Champagne", "Øl", "Konjakk"]},
+    "fact": {"en": "People used to hide a silver coin in the pudding, to bring luck to whoever found it.", "no": "Før gjemte folk en sølvmynt i puddingen, som skulle gi lykke til den som fant den."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "How many dishes are traditionally served at a Polish Christmas Eve supper?", "options": ["3", "7", "12", "24"]},
-    "no": {"text": "Hvor mange retter serveres tradisjonelt til julaftensmåltidet i Polen?", "options": ["3", "7", "12", "24"]}
+    "no": {"text": "Hvor mange retter serveres tradisjonelt til julaftensmåltidet i Polen?", "options": ["3", "7", "12", "24"]},
+    "fact": {"en": "Many Poles also set an extra place at the table for an unexpected guest.", "no": "Mange polakker dekker også på til en ekstra, i tilfelle det kommer en uventet gjest."}
   },
   {
     "category": "Christmas Food & Drink",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "The Feast of the Seven Fishes is a Christmas Eve tradition in the USA. Immigrants from which country brought it?", "options": ["Norway", "Italy", "Ireland", "Greece"]},
-    "no": {"text": "«Feast of the Seven Fishes» er en julaftenstradisjon i USA. Innvandrere fra hvilket land tok den med seg?", "options": ["Norge", "Italia", "Irland", "Hellas"]}
+    "no": {"text": "«Feast of the Seven Fishes» er en julaftenstradisjon i USA. Innvandrere fra hvilket land tok den med seg?", "options": ["Norge", "Italia", "Irland", "Hellas"]},
+    "fact": {"en": "The tradition comes from southern Italy, where people ate fish instead of meat on Christmas Eve.", "no": "Tradisjonen kommer fra Sør-Italia, der folk spiste fisk i stedet for kjøtt på julaften."}
   },
   {
     "category": "Christmas Around the World",
     "points": 100,
     "correctOptionIndex": 2,
     "en": {"text": "When do most Americans traditionally open their presents?", "options": ["The evening of December 23", "The evening of December 24", "The morning of December 25", "New Year's Day"]},
-    "no": {"text": "Når åpner de fleste amerikanere tradisjonelt gavene sine?", "options": ["Kvelden 23. desember", "Kvelden 24. desember", "Morgenen 25. desember", "Første nyttårsdag"]}
+    "no": {"text": "Når åpner de fleste amerikanere tradisjonelt gavene sine?", "options": ["Kvelden 23. desember", "Kvelden 24. desember", "Morgenen 25. desember", "Første nyttårsdag"]},
+    "fact": {"en": "In Norway, most people open their presents the evening before.", "no": "I Norge åpner de fleste gavene kvelden før."}
   },
   {
     "category": "Christmas Around the World",
     "points": 100,
     "correctOptionIndex": 3,
     "en": {"text": "Which season is it in Australia at Christmas?", "options": ["Winter", "Spring", "Autumn", "Summer"]},
-    "no": {"text": "Hvilken årstid er det i Australia når det er jul?", "options": ["Vinter", "Vår", "Høst", "Sommer"]}
+    "no": {"text": "Hvilken årstid er det i Australia når det er jul?", "options": ["Vinter", "Vår", "Høst", "Sommer"]},
+    "fact": {"en": "Many Australians spend Christmas Day on the beach.", "no": "Mange australiere tilbringer første juledag på stranda."}
   },
   {
     "category": "Christmas Around the World",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "What has become a popular Christmas meal in Japan?", "options": ["Fried chicken", "Pizza", "Hot dogs", "Tacos"]},
-    "no": {"text": "Hva er blitt et populært julemåltid i Japan?", "options": ["Stekt kylling", "Pizza", "Pølser", "Taco"]}
+    "no": {"text": "Hva er blitt et populært julemåltid i Japan?", "options": ["Stekt kylling", "Pizza", "Pølser", "Taco"]},
+    "fact": {"en": "The tradition took off with a KFC campaign in the 1970s. Many people order weeks ahead.", "no": "Tradisjonen tok av med en kampanje fra KFC på 1970-tallet. Mange bestiller flere uker i forveien."}
   },
   {
     "category": "Christmas Around the World",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "In which country does Sinterklaas bring children presents in early December?", "options": ["The Netherlands", "Portugal", "Ireland", "Greece"]},
-    "no": {"text": "I hvilket land kommer Sinterklaas med gaver til barna tidlig i desember?", "options": ["Nederland", "Portugal", "Irland", "Hellas"]}
+    "no": {"text": "I hvilket land kommer Sinterklaas med gaver til barna tidlig i desember?", "options": ["Nederland", "Portugal", "Irland", "Hellas"]},
+    "fact": {"en": "Sinterklaas arrives by steamboat, and is said to come from Spain.", "no": "Sinterklaas kommer med dampbåt, og sies å komme fra Spania."}
   },
   {
     "category": "Christmas Around the World",
     "points": 300,
     "correctOptionIndex": 3,
     "en": {"text": "Where does Rio de Janeiro put its famous giant Christmas tree?", "options": ["On top of Sugarloaf Mountain", "Inside the Maracanã stadium", "On Copacabana beach", "Floating on a lagoon"]},
-    "no": {"text": "Hvor plasserer Rio de Janeiro sitt berømte, gigantiske juletre?", "options": ["På toppen av Sukkertoppen", "Inne på Maracanã stadion", "På Copacabana-stranden", "Flytende på en lagune"]}
+    "no": {"text": "Hvor plasserer Rio de Janeiro sitt berømte, gigantiske juletre?", "options": ["På toppen av Sukkertoppen", "Inne på Maracanã stadion", "På Copacabana-stranden", "Flytende på en lagune"]},
+    "fact": {"en": "The tree has been as tall as 85 metres.", "no": "Treet har vært så høyt som 85 meter."}
   },
   {
     "category": "Christmas Around the World",
     "points": 300,
     "correctOptionIndex": 2,
     "en": {"text": "Who is La Befana, who brings Italian children sweets in January?", "options": ["A talking donkey", "A friendly wolf", "An old woman on a broomstick", "A snow queen"]},
-    "no": {"text": "Hvem er La Befana, som kommer med godteri til italienske barn i januar?", "options": ["Et snakkende esel", "En snill ulv", "En gammel kone på sopelime", "En snødronning"]}
+    "no": {"text": "Hvem er La Befana, som kommer med godteri til italienske barn i januar?", "options": ["Et snakkende esel", "En snill ulv", "En gammel kone på sopelime", "En snødronning"]},
+    "fact": {"en": "The story says the wise men asked her to come along, but she was too busy cleaning.", "no": "Sagnet sier at de vise mennene ba henne bli med, men at hun var for opptatt med å vaske huset."}
   },
   {
     "category": "Christmas Around the World",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "How are people in Caracas, Venezuela, known for travelling to early Christmas mass?", "options": ["On horseback", "On roller skates", "By boat", "On stilts"]},
-    "no": {"text": "Hvordan er folk i Caracas i Venezuela kjent for å dra til tidlig julemesse?", "options": ["Til hest", "På rulleskøyter", "Med båt", "På stylter"]}
+    "no": {"text": "Hvordan er folk i Caracas i Venezuela kjent for å dra til tidlig julemesse?", "options": ["Til hest", "På rulleskøyter", "Med båt", "På stylter"]},
+    "fact": {"en": "Streets are closed to cars so that people can skate to mass safely.", "no": "Gater blir stengt for biler, så folk trygt kan gå på rulleskøyter til messen."}
   },
   {
     "category": "Christmas Around the World",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "On which date do Orthodox Christians in Serbia celebrate Christmas Day?", "options": ["January 1", "January 7", "January 13", "January 20"]},
-    "no": {"text": "Hvilken dato feirer ortodokse kristne i Serbia første juledag?", "options": ["1. januar", "7. januar", "13. januar", "20. januar"]}
+    "no": {"text": "Hvilken dato feirer ortodokse kristne i Serbia første juledag?", "options": ["1. januar", "7. januar", "13. januar", "20. januar"]},
+    "fact": {"en": "The Serbian church uses the old Julian calendar, which is 13 days behind.", "no": "Den serbiske kirken bruker den gamle julianske kalenderen, som ligger 13 dager etter."}
   },
   {
     "category": "Christmas Around the World",
     "points": 500,
     "correctOptionIndex": 0,
     "en": {"text": "What do children in Catalonia hit with sticks at Christmas to get presents?", "options": ["A wooden log", "A drum", "A pumpkin", "A church bell"]},
-    "no": {"text": "Hva slår barn i Catalonia på med pinner i julen for å få gaver?", "options": ["En trekubbe", "En tromme", "Et gresskar", "En kirkeklokke"]}
+    "no": {"text": "Hva slår barn i Catalonia på med pinner i julen for å få gaver?", "options": ["En trekubbe", "En tromme", "Et gresskar", "En kirkeklokke"]},
+    "fact": {"en": "The log is called Tió de Nadal. It has a face, and children 'feed' it in the days before Christmas.", "no": "Kubben heter Tió de Nadal. Den har et ansikt, og barna «mater» den i dagene før jul."}
   },
   {
     "category": "Christmas Around the World",
     "points": 500,
     "correctOptionIndex": 3,
     "en": {"text": "What is Christmas called in Ethiopia?", "options": ["Timkat", "Meskel", "Enkutatash", "Genna"]},
-    "no": {"text": "Hva kalles julen i Etiopia?", "options": ["Timkat", "Meskel", "Enkutatash", "Genna"]}
+    "no": {"text": "Hva kalles julen i Etiopia?", "options": ["Timkat", "Meskel", "Enkutatash", "Genna"]},
+    "fact": {"en": "Genna is also the name of a game, a bit like hockey, that is played at Christmas.", "no": "Genna er også navnet på et spill som ligner litt på hockey, og som spilles i jula."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 100,
     "correctOptionIndex": 1,
     "en": {"text": "What colour is Rudolph's nose?", "options": ["Blue", "Red", "Green", "Yellow"]},
-    "no": {"text": "Hvilken farge har nesen til Rudolf?", "options": ["Blå", "Rød", "Grønn", "Gul"]}
+    "no": {"text": "Hvilken farge har nesen til Rudolf?", "options": ["Blå", "Rød", "Grønn", "Gul"]},
+    "fact": {"en": "Real reindeer noses are full of tiny blood vessels that keep them warm, and can look a little red.", "no": "Ekte reinsdyrneser er fulle av små blodårer som holder dem varme, og kan se litt røde ut."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 100,
     "correctOptionIndex": 2,
     "en": {"text": "How does Santa get into American homes, according to the stories?", "options": ["Through the cellar", "Through the cat flap", "Down the chimney", "With a spare key"]},
-    "no": {"text": "Hvordan kommer julenissen seg inn i amerikanske hjem, ifølge fortellingene?", "options": ["Gjennom kjelleren", "Gjennom katteluken", "Ned gjennom pipen", "Med ekstranøkkel"]}
+    "no": {"text": "Hvordan kommer julenissen seg inn i amerikanske hjem, ifølge fortellingene?", "options": ["Gjennom kjelleren", "Gjennom katteluken", "Ned gjennom pipen", "Med ekstranøkkel"]},
+    "fact": {"en": "In Norway, Santa usually knocks on the front door instead.", "no": "I Norge banker julenissen som regel på døra i stedet."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "What do American children traditionally leave out for Santa?", "options": ["Milk and cookies", "Rice porridge", "Tea and toast", "Hot soup"]},
-    "no": {"text": "Hva setter amerikanske barn tradisjonelt fram til julenissen?", "options": ["Melk og kjeks", "Risgrøt", "Te og toast", "Varm suppe"]}
+    "no": {"text": "Hva setter amerikanske barn tradisjonelt fram til julenissen?", "options": ["Melk og kjeks", "Risgrøt", "Te og toast", "Varm suppe"]},
+    "fact": {"en": "In Britain, Santa often gets a mince pie and a glass of sherry instead.", "no": "I Storbritannia får julenissen ofte en liten pai og et glass sherry i stedet."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "How many reindeer pull Santa's sleigh when Rudolph is included?", "options": ["7", "9", "11", "12"]},
-    "no": {"text": "Hvor mange reinsdyr trekker julenissens slede når Rudolf er med?", "options": ["7", "9", "11", "12"]}
+    "no": {"text": "Hvor mange reinsdyr trekker julenissens slede når Rudolf er med?", "options": ["7", "9", "11", "12"]},
+    "fact": {"en": "To visit every child in one night, the sleigh would have to fly much faster than the speed of sound.", "no": "For å besøke alle barn på én natt måtte sleden ha fløyet mye raskere enn lyden."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 300,
     "correctOptionIndex": 3,
     "en": {"text": "Which Finnish city calls itself the official hometown of Santa Claus?", "options": ["Helsinki", "Tampere", "Turku", "Rovaniemi"]},
-    "no": {"text": "Hvilken finsk by kaller seg julenissens offisielle hjemby?", "options": ["Helsinki", "Tampere", "Turku", "Rovaniemi"]}
+    "no": {"text": "Hvilken finsk by kaller seg julenissens offisielle hjemby?", "options": ["Helsinki", "Tampere", "Turku", "Rovaniemi"]},
+    "fact": {"en": "You can meet Santa there all year round, right on the Arctic Circle.", "no": "Der kan du møte julenissen hele året, rett ved polarsirkelen."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 300,
     "correctOptionIndex": 3,
     "en": {"text": "Which reindeer has a name that comes from the German word for lightning?", "options": ["Prancer", "Cupid", "Dancer", "Blitzen"]},
-    "no": {"text": "Hvilket reinsdyr har et navn som kommer fra det tyske ordet for lyn?", "options": ["Prancer", "Cupid", "Dancer", "Blitzen"]}
+    "no": {"text": "Hvilket reinsdyr har et navn som kommer fra det tyske ordet for lyn?", "options": ["Prancer", "Cupid", "Dancer", "Blitzen"]},
+    "fact": {"en": "Donner, another of the reindeer, is named after thunder.", "no": "Donner, et annet av reinsdyrene, er oppkalt etter torden."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "Which of these reindeer was not in the original 1823 poem, but was added in 1939?", "options": ["Dasher", "Comet", "Rudolph", "Vixen"]},
-    "no": {"text": "Hvilket av disse reinsdyrene var ikke med i det opprinnelige diktet fra 1823, men kom til i 1939?", "options": ["Dasher", "Comet", "Rudolph", "Vixen"]}
+    "no": {"text": "Hvilket av disse reinsdyrene var ikke med i det opprinnelige diktet fra 1823, men kom til i 1939?", "options": ["Dasher", "Comet", "Rudolph", "Vixen"]},
+    "fact": {"en": "Rudolph was invented for a children's book that an American department store gave away.", "no": "Rudolf ble funnet på til en barnebok som et amerikansk varemagasin delte ut gratis."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 400,
     "correctOptionIndex": 0,
     "en": {"text": "Which wild reindeer usually still have their antlers at Christmas?", "options": ["Adult females", "Adult males", "Only the white ones", "None of them"]},
-    "no": {"text": "Hvilke villrein har vanligvis fortsatt gevir i julen?", "options": ["Voksne simler (hunner)", "Voksne bukker (hanner)", "Bare de hvite", "Ingen av dem"]}
+    "no": {"text": "Hvilke villrein har vanligvis fortsatt gevir i julen?", "options": ["Voksne simler (hunner)", "Voksne bukker (hanner)", "Bare de hvite", "Ingen av dem"]},
+    "fact": {"en": "Adult males usually lose their antlers before Christmas. So Santa's reindeer may well be female.", "no": "Voksne hanner mister som regel geviret før jul. Så reinsdyrene til julenissen kan godt være simler."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "Saint Nicholas was bishop of Myra. Which country is Myra in today?", "options": ["Italy", "Turkey", "Greece", "Egypt"]},
-    "no": {"text": "St. Nikolas var biskop i Myra. I hvilket land ligger Myra i dag?", "options": ["Italia", "Tyrkia", "Hellas", "Egypt"]}
+    "no": {"text": "St. Nikolas var biskop i Myra. I hvilket land ligger Myra i dag?", "options": ["Italia", "Tyrkia", "Hellas", "Egypt"]},
+    "fact": {"en": "Saint Nicholas was known for giving gifts in secret.", "no": "Sankt Nikolas var kjent for å gi gaver i hemmelighet."}
   },
   {
     "category": "Santa & Reindeer",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "Which organisation 'tracks' Santa's journey on Christmas Eve every year?", "options": ["NASA", "The FBI", "NORAD", "Interpol"]},
-    "no": {"text": "Hvilken organisasjon «sporer» julenissens reise hver julaften?", "options": ["NASA", "FBI", "NORAD", "Interpol"]}
+    "no": {"text": "Hvilken organisasjon «sporer» julenissens reise hver julaften?", "options": ["NASA", "FBI", "NORAD", "Interpol"]},
+    "fact": {"en": "It is said to have started in 1955, when a child looking for Santa called the air defence by mistake.", "no": "Det skal ha startet i 1955, da et barn som ville snakke med julenissen, ringte luftforsvaret ved en feil."}
   },
   {
     "category": "Christmas History",
     "points": 100,
     "correctOptionIndex": 0,
     "en": {"text": "Which country gives London a Christmas tree for Trafalgar Square every year?", "options": ["Norway", "Sweden", "Canada", "Germany"]},
-    "no": {"text": "Hvilket land gir London et juletre til Trafalgar Square hvert år?", "options": ["Norge", "Sverige", "Canada", "Tyskland"]}
+    "no": {"text": "Hvilket land gir London et juletre til Trafalgar Square hvert år?", "options": ["Norge", "Sverige", "Canada", "Tyskland"]},
+    "fact": {"en": "The tree is a thank-you for Britain's help during World War II.", "no": "Treet er en takk for hjelpen fra Storbritannia under andre verdenskrig."}
   },
   {
     "category": "Christmas History",
     "points": 100,
     "correctOptionIndex": 1,
     "en": {"text": "What lit up Christmas trees before electric lights?", "options": ["Oil lamps", "Candles", "Torches", "Glow-worms"]},
-    "no": {"text": "Hva lyste opp juletrærne før de elektriske lysene kom?", "options": ["Oljelamper", "Stearinlys", "Fakler", "Sankthansormer"]}
+    "no": {"text": "Hva lyste opp juletrærne før de elektriske lysene kom?", "options": ["Oljelamper", "Stearinlys", "Fakler", "Sankthansormer"]},
+    "fact": {"en": "The first electric Christmas tree lights were lit in 1882, by a colleague of Thomas Edison.", "no": "De første elektriske julelysene ble tent i 1882, av en kollega av Thomas Edison."}
   },
   {
     "category": "Christmas History",
     "points": 200,
     "correctOptionIndex": 2,
     "en": {"text": "Which country is the modern Christmas tree tradition usually traced back to?", "options": ["England", "Russia", "Germany", "Italy"]},
-    "no": {"text": "Hvilket land regnes vanligvis som opphavet til juletretradisjonen?", "options": ["England", "Russland", "Tyskland", "Italia"]}
+    "no": {"text": "Hvilket land regnes vanligvis som opphavet til juletretradisjonen?", "options": ["England", "Russland", "Tyskland", "Italia"]},
+    "fact": {"en": "Early Christmas trees were often decorated with things you could eat, such as apples and nuts.", "no": "De tidlige juletrærne var ofte pyntet med ting man kunne spise, som epler og nøtter."}
   },
   {
     "category": "Christmas History",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "In which city has the Rockefeller Center Christmas tree been lit since the 1930s?", "options": ["New York", "Boston", "Chicago", "Washington, D.C."]},
-    "no": {"text": "I hvilken by har juletreet ved Rockefeller Center blitt tent siden 1930-årene?", "options": ["New York", "Boston", "Chicago", "Washington, D.C."]}
+    "no": {"text": "I hvilken by har juletreet ved Rockefeller Center blitt tent siden 1930-årene?", "options": ["New York", "Boston", "Chicago", "Washington, D.C."]},
+    "fact": {"en": "The very first tree there was put up in 1931 by construction workers, who decorated it themselves.", "no": "Det aller første treet der ble satt opp i 1931 av bygningsarbeidere, som pyntet det selv."}
   },
   {
     "category": "Christmas History",
     "points": 300,
     "correctOptionIndex": 0,
     "en": {"text": "In which year was the famous Christmas truce on the Western Front?", "options": ["1914", "1915", "1916", "1917"]},
-    "no": {"text": "Hvilket år fant den berømte julefreden på vestfronten sted?", "options": ["1914", "1915", "1916", "1917"]}
+    "no": {"text": "Hvilket år fant den berømte julefreden på vestfronten sted?", "options": ["1914", "1915", "1916", "1917"]},
+    "fact": {"en": "In some places, soldiers from both sides sang carols, swapped gifts and kicked a football around.", "no": "Noen steder sang soldater fra begge sider julesanger, byttet gaver og sparket fotball."}
   },
   {
     "category": "Christmas History",
     "points": 300,
     "correctOptionIndex": 3,
     "en": {"text": "Which British queen helped make Christmas trees popular together with her German husband?", "options": ["Elizabeth I", "Anne", "Mary I", "Victoria"]},
-    "no": {"text": "Hvilken britisk dronning gjorde juletreet populært sammen med sin tyske ektemann?", "options": ["Elizabeth I", "Anne", "Maria I", "Victoria"]}
+    "no": {"text": "Hvilken britisk dronning gjorde juletreet populært sammen med sin tyske ektemann?", "options": ["Elizabeth I", "Anne", "Maria I", "Victoria"]},
+    "fact": {"en": "A drawing of the royal family around their tree in 1848 made the tradition fashionable.", "no": "En tegning av kongefamilien rundt treet i 1848 gjorde tradisjonen populær."}
   },
   {
     "category": "Christmas History",
     "points": 400,
     "correctOptionIndex": 3,
     "en": {"text": "Who banned Christmas celebrations in England in the 1640s?", "options": ["The Vikings", "The Normans", "The Jesuits", "The Puritans"]},
-    "no": {"text": "Hvem forbød julefeiring i England på 1640-tallet?", "options": ["Vikingene", "Normannerne", "Jesuittene", "Puritanerne"]}
+    "no": {"text": "Hvem forbød julefeiring i England på 1640-tallet?", "options": ["Vikingene", "Normannerne", "Jesuittene", "Puritanerne"]},
+    "fact": {"en": "Puritans in Massachusetts also banned Christmas. Anyone caught celebrating had to pay a fine.", "no": "Puritanerne i Massachusetts forbød også jula. De som ble tatt for å feire, måtte betale bot."}
   },
   {
     "category": "Christmas History",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "Which festival did the ancient Romans celebrate in December?", "options": ["Lupercalia", "Floralia", "Saturnalia", "Vinalia"]},
-    "no": {"text": "Hvilken fest feiret romerne i desember i antikken?", "options": ["Lupercalia", "Floralia", "Saturnalia", "Vinalia"]}
+    "no": {"text": "Hvilken fest feiret romerne i desember i antikken?", "options": ["Lupercalia", "Floralia", "Saturnalia", "Vinalia"]},
+    "fact": {"en": "During Saturnalia, roles were often turned around, and masters could serve their slaves.", "no": "Under saturnaliene ble rollene ofte snudd, og herrer kunne servere slavene sine."}
   },
   {
     "category": "Christmas History",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "In which decade was the first commercial Christmas card made in London?", "options": ["The 1790s", "The 1840s", "The 1890s", "The 1920s"]},
-    "no": {"text": "I hvilket tiår ble det første kommersielle julekortet laget i London?", "options": ["1790-årene", "1840-årene", "1890-årene", "1920-årene"]}
+    "no": {"text": "I hvilket tiår ble det første kommersielle julekortet laget i London?", "options": ["1790-årene", "1840-årene", "1890-årene", "1920-årene"]},
+    "fact": {"en": "The card showed a family drinking wine, with a small child joining in. Some people were shocked.", "no": "Kortet viste en familie som drakk vin, og et lite barn fikk også smake. Noen ble sjokkert."}
   },
   {
     "category": "Christmas History",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "Who was crowned emperor in Rome on Christmas Day in the year 800?", "options": ["Nero", "Charlemagne", "Julius Caesar", "Napoleon"]},
-    "no": {"text": "Hvem ble kronet til keiser i Roma første juledag år 800?", "options": ["Nero", "Karl den store", "Julius Cæsar", "Napoleon"]}
+    "no": {"text": "Hvem ble kronet til keiser i Roma første juledag år 800?", "options": ["Nero", "Karl den store", "Julius Cæsar", "Napoleon"]},
+    "fact": {"en": "His empire covered much of western Europe, and he is sometimes called the father of Europe.", "no": "Riket hans dekket store deler av Vest-Europa, og han kalles noen ganger Europas far."}
   },
   {
     "category": "Christmas Stories",
     "points": 100,
     "correctOptionIndex": 2,
     "en": {"text": "Who is the miser in Charles Dickens' 'A Christmas Carol'?", "options": ["Oliver Twist", "David Copperfield", "Ebenezer Scrooge", "Fagin"]},
-    "no": {"text": "Hvem er gnieren i Charles Dickens' «Et juleeventyr»?", "options": ["Oliver Twist", "David Copperfield", "Ebenezer Scrooge", "Fagin"]}
+    "no": {"text": "Hvem er gnieren i Charles Dickens' «Et juleeventyr»?", "options": ["Oliver Twist", "David Copperfield", "Ebenezer Scrooge", "Fagin"]},
+    "fact": {"en": "Dickens wrote the whole book in about six weeks.", "no": "Dickens skrev hele boka på omtrent seks uker."}
   },
   {
     "category": "Christmas Stories",
     "points": 100,
     "correctOptionIndex": 0,
     "en": {"text": "Who visits Scrooge during the night in 'A Christmas Carol'?", "options": ["Ghosts", "Burglars", "Elves", "Wolves"]},
-    "no": {"text": "Hvem besøker Scrooge om natten i «Et juleeventyr»?", "options": ["Spøkelser", "Innbruddstyver", "Alver", "Ulver"]}
+    "no": {"text": "Hvem besøker Scrooge om natten i «Et juleeventyr»?", "options": ["Spøkelser", "Innbruddstyver", "Alver", "Ulver"]},
+    "fact": {"en": "The last three are the ghosts of Christmas Past, Christmas Present and Christmas Yet to Come.", "no": "De tre siste er åndene for tidligere juler, årets jul og kommende juler."}
   },
   {
     "category": "Christmas Stories",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "Who composed the music for the ballet 'The Nutcracker'?", "options": ["Mozart", "Tchaikovsky", "Stravinsky", "Chopin"]},
-    "no": {"text": "Hvem komponerte musikken til balletten «Nøtteknekkeren»?", "options": ["Mozart", "Tsjajkovskij", "Stravinskij", "Chopin"]}
+    "no": {"text": "Hvem komponerte musikken til balletten «Nøtteknekkeren»?", "options": ["Mozart", "Tsjajkovskij", "Stravinskij", "Chopin"]},
+    "fact": {"en": "Tchaikovsky himself thought 'The Nutcracker' was weaker than 'The Sleeping Beauty'.", "no": "Tsjajkovskij selv syntes «Nøtteknekkeren» var svakere enn «Tornerose»."}
   },
   {
     "category": "Christmas Stories",
     "points": 200,
     "correctOptionIndex": 2,
     "en": {"text": "Who wrote 'The Little Match Girl'?", "options": ["Astrid Lindgren", "Charles Dickens", "Hans Christian Andersen", "Selma Lagerlöf"]},
-    "no": {"text": "Hvem skrev «Piken med svovelstikkene»?", "options": ["Astrid Lindgren", "Charles Dickens", "H. C. Andersen", "Selma Lagerlöf"]}
+    "no": {"text": "Hvem skrev «Piken med svovelstikkene»?", "options": ["Astrid Lindgren", "Charles Dickens", "H. C. Andersen", "Selma Lagerlöf"]},
+    "fact": {"en": "The story actually takes place on New Year's Eve, not at Christmas.", "no": "Historien foregår egentlig på nyttårsaften, ikke i jula."}
   },
   {
     "category": "Christmas Stories",
     "points": 300,
     "correctOptionIndex": 0,
     "en": {"text": "Who wrote 'How the Grinch Stole Christmas!'?", "options": ["Dr. Seuss", "Roald Dahl", "A. A. Milne", "Beatrix Potter"]},
-    "no": {"text": "Hvem skrev boken om Grinchen som stjal julen?", "options": ["Dr. Seuss", "Roald Dahl", "A. A. Milne", "Beatrix Potter"]}
+    "no": {"text": "Hvem skrev boken om Grinchen som stjal julen?", "options": ["Dr. Seuss", "Roald Dahl", "A. A. Milne", "Beatrix Potter"]},
+    "fact": {"en": "His real name was Theodor Seuss Geisel.", "no": "Han het egentlig Theodor Seuss Geisel."}
   },
   {
     "category": "Christmas Stories",
     "points": 300,
     "correctOptionIndex": 3,
     "en": {"text": "What is the name of Bob Cratchit's sick young son in 'A Christmas Carol'?", "options": ["Oliver", "Pip", "Jack", "Tiny Tim"]},
-    "no": {"text": "Hva heter den syke, lille sønnen til Bob Cratchit i «Et juleeventyr»?", "options": ["Oliver", "Pip", "Jack", "Tiny Tim"]}
+    "no": {"text": "Hva heter den syke, lille sønnen til Bob Cratchit i «Et juleeventyr»?", "options": ["Oliver", "Pip", "Jack", "Tiny Tim"]},
+    "fact": {"en": "The book ends with his words: 'God bless us, every one!'", "no": "Boka slutter med ordene hans: «Gud velsigne oss alle sammen!»"}
   },
   {
     "category": "Christmas Stories",
     "points": 400,
     "correctOptionIndex": 3,
     "en": {"text": "What was the name of Scrooge's dead business partner?", "options": ["Bob Cratchit", "Mr. Fezziwig", "Tiny Tim", "Jacob Marley"]},
-    "no": {"text": "Hva het den avdøde kompanjongen til Scrooge?", "options": ["Bob Cratchit", "Mr. Fezziwig", "Tiny Tim", "Jacob Marley"]}
+    "no": {"text": "Hva het den avdøde kompanjongen til Scrooge?", "options": ["Bob Cratchit", "Mr. Fezziwig", "Tiny Tim", "Jacob Marley"]},
+    "fact": {"en": "His ghost drags a long chain of cash boxes, keys and padlocks.", "no": "Gjenferdet hans drar på en lang lenke av pengeskrin, nøkler og hengelåser."}
   },
   {
     "category": "Christmas Stories",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "Who leads the army that fights the Nutcracker in the ballet?", "options": ["The Snow Queen", "The Mouse King", "The Wolf", "The Sugar Plum Fairy"]},
-    "no": {"text": "Hvem leder hæren som kjemper mot Nøtteknekkeren i balletten?", "options": ["Snødronningen", "Musekongen", "Ulven", "Sukkerfeen"]}
+    "no": {"text": "Hvem leder hæren som kjemper mot Nøtteknekkeren i balletten?", "options": ["Snødronningen", "Musekongen", "Ulven", "Sukkerfeen"]},
+    "fact": {"en": "In the original story, the Mouse King has seven heads.", "no": "I den opprinnelige historien har Musekongen sju hoder."}
   },
   {
     "category": "Christmas Stories",
     "points": 500,
     "correctOptionIndex": 0,
     "en": {"text": "Who wrote the 1816 story that 'The Nutcracker' is based on?", "options": ["E. T. A. Hoffmann", "Hans Christian Andersen", "Jacob Grimm", "Goethe"]},
-    "no": {"text": "Hvem skrev fortellingen fra 1816 som «Nøtteknekkeren» bygger på?", "options": ["E. T. A. Hoffmann", "H. C. Andersen", "Jacob Grimm", "Goethe"]}
+    "no": {"text": "Hvem skrev fortellingen fra 1816 som «Nøtteknekkeren» bygger på?", "options": ["E. T. A. Hoffmann", "H. C. Andersen", "Jacob Grimm", "Goethe"]},
+    "fact": {"en": "In his story, the girl is called Marie. In the ballet, she is often called Clara.", "no": "I historien hans heter jenta Marie. I balletten heter hun ofte Clara."}
   },
   {
     "category": "Christmas Stories",
     "points": 500,
     "correctOptionIndex": 0,
     "en": {"text": "What does Della sell to buy her husband a present in O. Henry's 'The Gift of the Magi'?", "options": ["Her hair", "Her wedding ring", "Her piano", "Her coat"]},
-    "no": {"text": "Hva selger Della for å kjøpe gave til mannen sin i O. Henrys novelle «The Gift of the Magi»?", "options": ["Håret sitt", "Gifteringen sin", "Pianoet sitt", "Kåpen sin"]}
+    "no": {"text": "Hva selger Della for å kjøpe gave til mannen sin i O. Henrys novelle «The Gift of the Magi»?", "options": ["Håret sitt", "Gifteringen sin", "Pianoet sitt", "Kåpen sin"]},
+    "fact": {"en": "Meanwhile, her husband has sold his watch to buy her combs for her hair.", "no": "Samtidig har mannen solgt klokka si for å kjøpe kammer til håret hennes."}
   },
   {
     "category": "Winter & Snow",
     "points": 100,
     "correctOptionIndex": 1,
     "en": {"text": "Which of these animals does not live in the Arctic?", "options": ["Polar bear", "Penguin", "Walrus", "Reindeer"]},
-    "no": {"text": "Hvilket av disse dyrene lever ikke i Arktis?", "options": ["Isbjørn", "Pingvin", "Hvalross", "Reinsdyr"]}
+    "no": {"text": "Hvilket av disse dyrene lever ikke i Arktis?", "options": ["Isbjørn", "Pingvin", "Hvalross", "Reinsdyr"]},
+    "fact": {"en": "Almost all penguins live in the Southern Hemisphere, so they never meet polar bears in the wild.", "no": "Nesten alle pingviner lever på den sørlige halvkule, så de møter aldri isbjørner i naturen."}
   },
   {
     "category": "Winter & Snow",
     "points": 100,
     "correctOptionIndex": 3,
     "en": {"text": "What is a snowman's nose traditionally made of?", "options": ["A banana", "A potato", "A pine cone", "A carrot"]},
-    "no": {"text": "Hva lages nesen til en snømann tradisjonelt av?", "options": ["En banan", "En potet", "En kongle", "En gulrot"]}
+    "no": {"text": "Hva lages nesen til en snømann tradisjonelt av?", "options": ["En banan", "En potet", "En kongle", "En gulrot"]},
+    "fact": {"en": "The world record is a snow woman built in Maine, USA, in 2008. She was 37 metres tall.", "no": "Verdensrekorden er en snødame som ble bygd i Maine i USA i 2008. Hun var 37 meter høy."}
   },
   {
     "category": "Winter & Snow",
     "points": 200,
     "correctOptionIndex": 2,
     "en": {"text": "How many arms does a typical snowflake have?", "options": ["4", "5", "6", "8"]},
-    "no": {"text": "Hvor mange armer har et typisk snøfnugg?", "options": ["4", "5", "6", "8"]}
+    "no": {"text": "Hvor mange armer har et typisk snøfnugg?", "options": ["4", "5", "6", "8"]},
+    "fact": {"en": "It's because of the way water molecules fit together when they freeze.", "no": "Det er på grunn av måten vannmolekylene fester seg til hverandre når de fryser."}
   },
   {
     "category": "Winter & Snow",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "Which country hosted the Winter Olympics in 1994?", "options": ["Sweden", "Norway", "Canada", "France"]},
-    "no": {"text": "Hvilket land arrangerte vinter-OL i 1994?", "options": ["Sverige", "Norge", "Canada", "Frankrike"]}
+    "no": {"text": "Hvilket land arrangerte vinter-OL i 1994?", "options": ["Sverige", "Norge", "Canada", "Frankrike"]},
+    "fact": {"en": "At the opening ceremony in Lillehammer, the Olympic torch was carried down the ski jump by a jumper.", "no": "Under åpningen på Lillehammer ble OL-ilden fraktet ned hoppbakken av en skihopper."}
   },
   {
     "category": "Winter & Snow",
     "points": 300,
     "correctOptionIndex": 2,
     "en": {"text": "Around which date is the winter solstice in the Northern Hemisphere?", "options": ["December 1", "December 13", "December 21", "December 31"]},
-    "no": {"text": "Omtrent hvilken dato er vintersolverv på den nordlige halvkule?", "options": ["1. desember", "13. desember", "21. desember", "31. desember"]}
+    "no": {"text": "Omtrent hvilken dato er vintersolverv på den nordlige halvkule?", "options": ["1. desember", "13. desember", "21. desember", "31. desember"]},
+    "fact": {"en": "At the same time, it is the longest day of the year in the Southern Hemisphere.", "no": "Samtidig er det årets lengste dag på den sørlige halvkule."}
   },
   {
     "category": "Winter & Snow",
     "points": 300,
     "correctOptionIndex": 0,
     "en": {"text": "What causes the northern lights?", "options": ["Particles from the Sun", "Moonlight reflected by ice", "Distant lightning", "Dust from comets"]},
-    "no": {"text": "Hva skaper nordlyset?", "options": ["Partikler fra solen", "Månelys som reflekteres av is", "Lyn langt unna", "Støv fra kometer"]}
+    "no": {"text": "Hva skaper nordlyset?", "options": ["Partikler fra solen", "Månelys som reflekteres av is", "Lyn langt unna", "Støv fra kometer"]},
+    "fact": {"en": "The most common colour is green, which comes from oxygen high up in the atmosphere.", "no": "Den vanligste fargen er grønn, og den kommer fra oksygen høyt oppe i atmosfæren."}
   },
   {
     "category": "Winter & Snow",
     "points": 400,
     "correctOptionIndex": 0,
     "en": {"text": "What colour is a polar bear's skin under its fur?", "options": ["Black", "White", "Pink", "Brown"]},
-    "no": {"text": "Hvilken farge har huden til isbjørnen under pelsen?", "options": ["Svart", "Hvit", "Rosa", "Brun"]}
+    "no": {"text": "Hvilken farge har huden til isbjørnen under pelsen?", "options": ["Svart", "Hvit", "Rosa", "Brun"]},
+    "fact": {"en": "The fur isn't really white either. The hairs are see-through.", "no": "Pelsen er egentlig ikke hvit heller. Hårene er gjennomsiktige."}
   },
   {
     "category": "Winter & Snow",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "In which country is Icehotel in Jukkasjärvi, known as the world's first ice hotel?", "options": ["Finland", "Norway", "Sweden", "Iceland"]},
-    "no": {"text": "I hvilket land ligger Icehotel i Jukkasjärvi, kjent som verdens første ishotell?", "options": ["Finland", "Norge", "Sverige", "Island"]}
+    "no": {"text": "I hvilket land ligger Icehotel i Jukkasjärvi, kjent som verdens første ishotell?", "options": ["Finland", "Norge", "Sverige", "Island"]},
+    "fact": {"en": "The hotel is built again every winter, with ice from the river Torne.", "no": "Hotellet bygges på nytt hver vinter, med is fra Torneelva."}
   },
   {
     "category": "Winter & Snow",
     "points": 500,
     "correctOptionIndex": 3,
     "en": {"text": "At what temperature do Celsius and Fahrenheit show the same number?", "options": ["0", "−10", "−25", "−40"]},
-    "no": {"text": "Ved hvilken temperatur viser celsius og fahrenheit samme tall?", "options": ["0", "−10", "−25", "−40"]}
+    "no": {"text": "Ved hvilken temperatur viser celsius og fahrenheit samme tall?", "options": ["0", "−10", "−25", "−40"]},
+    "fact": {"en": "Mercury freezes at about −39 degrees, so old thermometers stop working at that point.", "no": "Kvikksølv fryser ved rundt −39 grader, så gamle termometre slutter å virke da."}
   },
   {
     "category": "Winter & Snow",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "Roughly what is the lowest air temperature ever measured at a weather station?", "options": ["−59 °C", "−74 °C", "−89 °C", "−112 °C"]},
-    "no": {"text": "Omtrent hva er den laveste lufttemperaturen som er målt på en værstasjon?", "options": ["−59 °C", "−74 °C", "−89 °C", "−112 °C"]}
+    "no": {"text": "Omtrent hva er den laveste lufttemperaturen som er målt på en værstasjon?", "options": ["−59 °C", "−74 °C", "−89 °C", "−112 °C"]},
+    "fact": {"en": "It was measured at the Vostok station in Antarctica in 1983.", "no": "Den ble målt på Vostok-stasjonen i Antarktis i 1983."}
   },
   {
     "category": "The Nativity",
     "points": 100,
     "correctOptionIndex": 0,
     "en": {"text": "In which town was Jesus born, according to the Bible?", "options": ["Bethlehem", "Nazareth", "Jerusalem", "Jericho"]},
-    "no": {"text": "I hvilken by ble Jesus født, ifølge Bibelen?", "options": ["Betlehem", "Nasaret", "Jerusalem", "Jeriko"]}
+    "no": {"text": "I hvilken by ble Jesus født, ifølge Bibelen?", "options": ["Betlehem", "Nasaret", "Jerusalem", "Jeriko"]},
+    "fact": {"en": "In Hebrew, the name means 'house of bread'.", "no": "På hebraisk betyr navnet «brødhuset»."}
   },
   {
     "category": "The Nativity",
     "points": 100,
     "correctOptionIndex": 1,
     "en": {"text": "What was the newborn Jesus laid in, according to the Bible?", "options": ["A basket", "A manger", "A boat", "A hammock"]},
-    "no": {"text": "Hva ble den nyfødte Jesus lagt i, ifølge Bibelen?", "options": ["En kurv", "En krybbe", "En båt", "En hengekøye"]}
+    "no": {"text": "Hva ble den nyfødte Jesus lagt i, ifølge Bibelen?", "options": ["En kurv", "En krybbe", "En båt", "En hengekøye"]},
+    "fact": {"en": "A manger is a feeding trough for animals. The Bible doesn't actually mention a stable.", "no": "En krybbe er et kar som dyr spiser av. Bibelen nevner faktisk ikke noen stall."}
   },
   {
     "category": "The Nativity",
     "points": 200,
     "correctOptionIndex": 3,
     "en": {"text": "What did the wise men follow to find Jesus?", "options": ["A river", "A shepherd", "An angel", "A star"]},
-    "no": {"text": "Hva fulgte vismennene for å finne Jesus?", "options": ["En elv", "En gjeter", "En engel", "En stjerne"]}
+    "no": {"text": "Hva fulgte vismennene for å finne Jesus?", "options": ["En elv", "En gjeter", "En engel", "En stjerne"]},
+    "fact": {"en": "Some people think it may have been a comet, or planets that were close together in the sky.", "no": "Noen tror det kan ha vært en komet, eller planeter som sto tett sammen på himmelen."}
   },
   {
     "category": "The Nativity",
     "points": 200,
     "correctOptionIndex": 3,
     "en": {"text": "What was Joseph's trade?", "options": ["Fisherman", "Shepherd", "Tax collector", "Carpenter"]},
-    "no": {"text": "Hvilket yrke hadde Josef?", "options": ["Fisker", "Gjeter", "Toller", "Snekker"]}
+    "no": {"text": "Hvilket yrke hadde Josef?", "options": ["Fisker", "Gjeter", "Toller", "Snekker"]},
+    "fact": {"en": "The Greek word in the Bible can also mean builder or craftsman.", "no": "Det greske ordet i Bibelen kan også bety byggmester eller håndverker."}
   },
   {
     "category": "The Nativity",
     "points": 300,
     "correctOptionIndex": 1,
     "en": {"text": "The wise men brought gold, frankincense and what else?", "options": ["Silver", "Myrrh", "Silk", "Olive oil"]},
-    "no": {"text": "Vismennene hadde med seg gull, røkelse og hva mer?", "options": ["Sølv", "Myrra", "Silke", "Olivenolje"]}
+    "no": {"text": "Vismennene hadde med seg gull, røkelse og hva mer?", "options": ["Sølv", "Myrra", "Silke", "Olivenolje"]},
+    "fact": {"en": "Myrrh is a resin from a small tree, and was used in perfume, medicine and burials.", "no": "Myrra er harpiks fra et lite tre, og ble brukt i parfyme, medisin og begravelser."}
   },
   {
     "category": "The Nativity",
     "points": 300,
     "correctOptionIndex": 0,
     "en": {"text": "Which Roman emperor ordered the census that sent Mary and Joseph to Bethlehem, according to Luke?", "options": ["Augustus", "Nero", "Constantine", "Hadrian"]},
-    "no": {"text": "Hvilken romersk keiser ga ordre om folketellingen som sendte Maria og Josef til Betlehem, ifølge Lukas?", "options": ["Augustus", "Nero", "Konstantin", "Hadrian"]}
+    "no": {"text": "Hvilken romersk keiser ga ordre om folketellingen som sendte Maria og Josef til Betlehem, ifølge Lukas?", "options": ["Augustus", "Nero", "Konstantin", "Hadrian"]},
+    "fact": {"en": "The month of August is named after him.", "no": "Måneden august er oppkalt etter ham."}
   },
   {
     "category": "The Nativity",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "Which angel told Mary that she would have a son?", "options": ["Michael", "Raphael", "Gabriel", "Uriel"]},
-    "no": {"text": "Hvilken engel fortalte Maria at hun skulle få en sønn?", "options": ["Mikael", "Rafael", "Gabriel", "Uriel"]}
+    "no": {"text": "Hvilken engel fortalte Maria at hun skulle få en sønn?", "options": ["Mikael", "Rafael", "Gabriel", "Uriel"]},
+    "fact": {"en": "Gabriel also plays an important part in Islam, as the angel who brought the Quran to Muhammad.", "no": "Gabriel er også viktig i islam, som engelen som brakte Koranen til Muhammed."}
   },
   {
     "category": "The Nativity",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "To which country did Mary, Joseph and Jesus flee from King Herod?", "options": ["Greece", "Persia", "Egypt", "Ethiopia"]},
-    "no": {"text": "Til hvilket land flyktet Maria, Josef og Jesus fra kong Herodes?", "options": ["Hellas", "Persia", "Egypt", "Etiopia"]}
+    "no": {"text": "Til hvilket land flyktet Maria, Josef og Jesus fra kong Herodes?", "options": ["Hellas", "Persia", "Egypt", "Etiopia"]},
+    "fact": {"en": "Many Christians in Egypt still visit places where the family is said to have stayed.", "no": "Mange kristne i Egypt besøker fortsatt steder der familien skal ha bodd."}
   },
   {
     "category": "The Nativity",
     "points": 500,
     "correctOptionIndex": 0,
     "en": {"text": "Which gospel tells the story of the wise men?", "options": ["Matthew", "Mark", "Luke", "John"]},
-    "no": {"text": "Hvilket evangelium forteller om vismennene?", "options": ["Matteus", "Markus", "Lukas", "Johannes"]}
+    "no": {"text": "Hvilket evangelium forteller om vismennene?", "options": ["Matteus", "Markus", "Lukas", "Johannes"]},
+    "fact": {"en": "The shepherds appear only in the gospel of Luke.", "no": "Gjeterne er bare med i Lukasevangeliet."}
   },
   {
     "category": "The Nativity",
     "points": 500,
     "correctOptionIndex": 3,
     "en": {"text": "How many wise men does the Bible say came to see Jesus?", "options": ["Three", "Seven", "Twelve", "It doesn't say"]},
-    "no": {"text": "Hvor mange vismenn kom til Jesus, ifølge Bibelen?", "options": ["Tre", "Sju", "Tolv", "Det står ikke"]}
+    "no": {"text": "Hvor mange vismenn kom til Jesus, ifølge Bibelen?", "options": ["Tre", "Sju", "Tolv", "Det står ikke"]},
+    "fact": {"en": "People assume there were three because the Bible mentions three gifts.", "no": "Folk regner med at det var tre, fordi Bibelen nevner tre gaver."}
   },
   {
     "category": "True or Weird?",
     "points": 100,
     "correctOptionIndex": 3,
     "en": {"text": "Which giant straw animal is built in Gävle, Sweden, and often burned down?", "options": ["A moose", "A horse", "A bear", "A goat"]},
-    "no": {"text": "Hvilket gigantisk halmdyr bygges i Gävle i Sverige og blir ofte brent ned?", "options": ["En elg", "En hest", "En bjørn", "En bukk"]}
+    "no": {"text": "Hvilket gigantisk halmdyr bygges i Gävle i Sverige og blir ofte brent ned?", "options": ["En elg", "En hest", "En bjørn", "En bukk"]},
+    "fact": {"en": "The goat is about 13 metres tall and has been put up since 1966.", "no": "Bukken er rundt 13 meter høy og har blitt satt opp siden 1966."}
   },
   {
     "category": "True or Weird?",
     "points": 100,
     "correctOptionIndex": 0,
     "en": {"text": "What do naughty children in Iceland find in their shoes before Christmas?", "options": ["A potato", "A fish head", "A lump of ice", "A sheep bone"]},
-    "no": {"text": "Hva finner slemme barn på Island i skoen sin før jul?", "options": ["En potet", "Et fiskehode", "En isklump", "Et sauebein"]}
+    "no": {"text": "Hva finner slemme barn på Island i skoen sin før jul?", "options": ["En potet", "Et fiskehode", "En isklump", "Et sauebein"]},
+    "fact": {"en": "Well-behaved children find small gifts or sweets in their shoes instead.", "no": "Snille barn finner små gaver eller godteri i skoene i stedet."}
   },
   {
     "category": "True or Weird?",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "Which unusual decoration is said to bring luck on Christmas trees in Ukraine?", "options": ["Fish bones", "Spider webs", "Old shoes", "Garlic"]},
-    "no": {"text": "Hvilken uvanlig juletrepynt sies å bringe lykke i Ukraina?", "options": ["Fiskebein", "Spindelvev", "Gamle sko", "Hvitløk"]}
+    "no": {"text": "Hvilken uvanlig juletrepynt sies å bringe lykke i Ukraina?", "options": ["Fiskebein", "Spindelvev", "Gamle sko", "Hvitløk"]},
+    "fact": {"en": "A folk tale tells of a poor family whose tree was covered in webs that turned to silver and gold.", "no": "Et folkeeventyr forteller om en fattig familie med et tre fullt av spindelvev som ble til sølv og gull."}
   },
   {
     "category": "True or Weird?",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "What do many Britons wear on their heads during Christmas dinner?", "options": ["Reindeer antlers", "Paper crowns", "Top hats", "Napkins"]},
-    "no": {"text": "Hva har mange briter på hodet under julemiddagen?", "options": ["Reinsdyrgevir", "Papirkroner", "Flosshatter", "Servietter"]}
+    "no": {"text": "Hva har mange briter på hodet under julemiddagen?", "options": ["Reinsdyrgevir", "Papirkroner", "Flosshatter", "Servietter"]},
+    "fact": {"en": "The crowns come out of Christmas crackers, together with a small gift and a bad joke.", "no": "Kronene kommer fra juleknallbonboner, sammen med en liten gave og en dårlig vits."}
   },
   {
     "category": "True or Weird?",
     "points": 300,
     "correctOptionIndex": 2,
     "en": {"text": "Three of these are real. Which one is made up?", "options": ["In Mexico, people compete at carving radishes", "In Austria, the horned Krampus scares children", "In Canada, building snowmen on Sundays is illegal", "In the Philippines, Christmas music starts in September"]},
-    "no": {"text": "Tre av disse er ekte. Hvilken er oppdiktet?", "options": ["I Mexico konkurrerer folk i å skjære ut reddiker", "I Østerrike skremmer den hornete Krampus barn", "I Canada er det forbudt å bygge snømenn på søndager", "På Filippinene begynner julemusikken i september"]}
+    "no": {"text": "Tre av disse er ekte. Hvilken er oppdiktet?", "options": ["I Mexico konkurrerer folk i å skjære ut reddiker", "I Østerrike skremmer den hornete Krampus barn", "I Canada er det forbudt å bygge snømenn på søndager", "På Filippinene begynner julemusikken i september"]},
+    "fact": {"en": "The radish carving really happens: in Oaxaca, Mexico, every December.", "no": "Reddikskjæringen er ekte: Den foregår i Oaxaca i Mexico hver desember."}
   },
   {
     "category": "True or Weird?",
     "points": 300,
     "correctOptionIndex": 3,
     "en": {"text": "Three of these are real customs or legends. Which one is made up?", "options": ["In Greece, mischievous goblins come out at Christmas", "In Finland, many people go to the sauna on Christmas Eve", "In Iceland, books are a favourite Christmas present", "In Switzerland, eating cheese on Christmas Day is illegal"]},
-    "no": {"text": "Tre av disse er ekte skikker eller sagn. Hvilken er oppdiktet?", "options": ["I Hellas dukker det opp rampete smådjevler i julen", "I Finland går mange i badstue på julaften", "På Island er bøker en favoritt som julegave", "I Sveits er det forbudt å spise ost første juledag"]}
+    "no": {"text": "Tre av disse er ekte skikker eller sagn. Hvilken er oppdiktet?", "options": ["I Hellas dukker det opp rampete smådjevler i julen", "I Finland går mange i badstue på julaften", "På Island er bøker en favoritt som julegave", "I Sveits er det forbudt å spise ost første juledag"]},
+    "fact": {"en": "In Iceland, so many books come out before Christmas that they call it the 'book flood'.", "no": "På Island kommer det så mange bøker før jul at de kaller det «bokflommen»."}
   },
   {
     "category": "True or Weird?",
     "points": 400,
     "correctOptionIndex": 0,
     "en": {"text": "Which song did two astronauts play in space in December 1965?", "options": ["Jingle Bells", "Silent Night", "White Christmas", "Let It Snow"]},
-    "no": {"text": "Hvilken sang spilte to astronauter i verdensrommet i desember 1965?", "options": ["Jingle Bells", "Silent Night", "White Christmas", "Let It Snow"]}
+    "no": {"text": "Hvilken sang spilte to astronauter i verdensrommet i desember 1965?", "options": ["Jingle Bells", "Silent Night", "White Christmas", "Let It Snow"]},
+    "fact": {"en": "They had smuggled a harmonica and small bells on board.", "no": "De hadde smuglet med seg et munnspill og små bjeller om bord."}
   },
   {
     "category": "True or Weird?",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "What do unmarried Czech women traditionally throw over their shoulder at Christmas to see if they will marry soon?", "options": ["An apple", "A spoon", "A shoe", "A candle"]},
-    "no": {"text": "Hva kaster ugifte tsjekkiske kvinner tradisjonelt over skulderen i julen for å se om de snart blir gift?", "options": ["Et eple", "En skje", "En sko", "Et lys"]}
+    "no": {"text": "Hva kaster ugifte tsjekkiske kvinner tradisjonelt over skulderen i julen for å se om de snart blir gift?", "options": ["Et eple", "En skje", "En sko", "Et lys"]},
+    "fact": {"en": "If the toe points towards the door, she will marry within a year.", "no": "Hvis tåa peker mot døra, blir hun gift innen et år."}
   },
   {
     "category": "True or Weird?",
     "points": 500,
     "correctOptionIndex": 3,
     "en": {"text": "Three of these are real traditions or legends. Which one is made up?", "options": ["In Wales, a horse skull is carried from door to door", "In Iceland, a giant cat eats people without new clothes", "In Catalonia, nativity scenes include a pooping man", "In Belgium, people throw their Christmas trees at the mayor"]},
-    "no": {"text": "Tre av disse er ekte tradisjoner eller sagn. Hvilken er oppdiktet?", "options": ["I Wales bæres en hesteskalle fra dør til dør", "På Island spiser en kjempekatt folk uten nye klær", "I Catalonia har julekrybben en mann som bæsjer", "I Belgia kaster folk juletrærne sine på borgermesteren"]}
+    "no": {"text": "Tre av disse er ekte tradisjoner eller sagn. Hvilken er oppdiktet?", "options": ["I Wales bæres en hesteskalle fra dør til dør", "På Island spiser en kjempekatt folk uten nye klær", "I Catalonia har julekrybben en mann som bæsjer", "I Belgia kaster folk juletrærne sine på borgermesteren"]},
+    "fact": {"en": "The horse skull in Wales is called Mari Lwyd, and people compete with it in rhyme at the door.", "no": "Hesteskallen i Wales heter Mari Lwyd, og folk konkurrerer mot den på rim i døra."}
   },
   {
     "category": "True or Weird?",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "What happens at the Takanakuy festival in Peru on December 25?", "options": ["People race llamas", "People settle disputes with fist fights", "People swap houses", "People bury their shoes"]},
-    "no": {"text": "Hva skjer på Takanakuy-festivalen i Peru 25. desember?", "options": ["Folk kjører kappløp med lamaer", "Folk gjør opp konflikter med nevekamp", "Folk bytter hus", "Folk begraver skoene sine"]}
+    "no": {"text": "Hva skjer på Takanakuy-festivalen i Peru 25. desember?", "options": ["Folk kjører kappløp med lamaer", "Folk gjør opp konflikter med nevekamp", "Folk bytter hus", "Folk begraver skoene sine"]},
+    "fact": {"en": "The fights have judges, and many people hug when they are done.", "no": "Kampene har dommere, og mange gir hverandre en klem når de er ferdige."}
   },
   {
     "category": "Nordic Christmas",
     "points": 100,
     "correctOptionIndex": 1,
     "en": {"text": "What is hidden in the rice porridge at Christmas in Norway?", "options": ["A coin", "An almond", "A raisin", "A ring"]},
-    "no": {"text": "Hva gjemmes i riskremen eller grøten til jul i Norge?", "options": ["En mynt", "En mandel", "En rosin", "En ring"]}
+    "no": {"text": "Hva gjemmes i riskremen eller grøten til jul i Norge?", "options": ["En mynt", "En mandel", "En rosin", "En ring"]},
+    "fact": {"en": "Whoever finds the almond usually wins a marzipan pig.", "no": "Den som finner mandelen, vinner som regel en marsipangris."}
   },
   {
     "category": "Nordic Christmas",
     "points": 100,
     "correctOptionIndex": 2,
     "en": {"text": "What do Norwegian families traditionally do with the Christmas tree on Christmas Eve?", "options": ["Throw it out", "Paint it", "Walk around it, singing", "Sleep under it"]},
-    "no": {"text": "Hva gjør norske familier tradisjonelt med juletreet på julaften?", "options": ["Kaster det ut", "Maler det", "Går rundt det og synger", "Sover under det"]}
+    "no": {"text": "Hva gjør norske familier tradisjonelt med juletreet på julaften?", "options": ["Kaster det ut", "Maler det", "Går rundt det og synger", "Sover under det"]},
+    "fact": {"en": "If there are many people, they walk in several rings, each going the opposite way.", "no": "Er det mange folk, går de i flere ringer som går hver sin vei."}
   },
   {
     "category": "Nordic Christmas",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "What is the most common Christmas Eve dinner in Norway?", "options": ["Pork ribs (ribbe)", "Cured lamb ribs (pinnekjøtt)", "Lutefisk", "Turkey"]},
-    "no": {"text": "Hva er den vanligste julaftensmiddagen i Norge?", "options": ["Ribbe", "Pinnekjøtt", "Lutefisk", "Kalkun"]}
+    "no": {"text": "Hva er den vanligste julaftensmiddagen i Norge?", "options": ["Ribbe", "Pinnekjøtt", "Lutefisk", "Kalkun"]},
+    "fact": {"en": "In western Norway, many people eat pinnekjøtt instead: salted and dried lamb ribs.", "no": "På Vestlandet spiser mange pinnekjøtt i stedet, som er saltede og tørkede lammeribber."}
   },
   {
     "category": "Nordic Christmas",
     "points": 200,
     "correctOptionIndex": 2,
     "en": {"text": "On which date do people in Scandinavia celebrate Saint Lucia?", "options": ["December 1", "December 6", "December 13", "December 20"]},
-    "no": {"text": "Hvilken dato feires Luciadagen i Skandinavia?", "options": ["1. desember", "6. desember", "13. desember", "20. desember"]}
+    "no": {"text": "Hvilken dato feires Luciadagen i Skandinavia?", "options": ["1. desember", "6. desember", "13. desember", "20. desember"]},
+    "fact": {"en": "In the old calendar, this was thought to be the longest night of the year.", "no": "I den gamle kalenderen regnet man dette som årets lengste natt."}
   },
   {
     "category": "Nordic Christmas",
     "points": 300,
     "correctOptionIndex": 2,
     "en": {"text": "'Three Wishes for Cinderella' (1973) was made by East Germany and which other country?", "options": ["Poland", "Hungary", "Czechoslovakia", "The Soviet Union"]},
-    "no": {"text": "«Tre nøtter til Askepott» (1973) ble laget av Øst-Tyskland og hvilket annet land?", "options": ["Polen", "Ungarn", "Tsjekkoslovakia", "Sovjetunionen"]}
+    "no": {"text": "«Tre nøtter til Askepott» (1973) ble laget av Øst-Tyskland og hvilket annet land?", "options": ["Polen", "Ungarn", "Tsjekkoslovakia", "Sovjetunionen"]},
+    "fact": {"en": "On Norwegian TV, one man, Knut Risan, reads all the voices.", "no": "På norsk TV leser én mann, Knut Risan, alle stemmene."}
   },
   {
     "category": "Nordic Christmas",
     "points": 300,
     "correctOptionIndex": 0,
     "en": {"text": "On which date does Norwegian TV traditionally show the sketch 'Dinner for One'?", "options": ["December 23", "December 24", "December 26", "December 31"]},
-    "no": {"text": "Hvilken dato sender NRK tradisjonelt «Grevinnen og hovmesteren»?", "options": ["23. desember", "24. desember", "26. desember", "31. desember"]}
+    "no": {"text": "Hvilken dato sender NRK tradisjonelt «Grevinnen og hovmesteren»?", "options": ["23. desember", "24. desember", "26. desember", "31. desember"]},
+    "fact": {"en": "In Germany, the sketch is shown on New Year's Eve instead.", "no": "I Tyskland blir sketsjen vist på nyttårsaften i stedet."}
   },
   {
     "category": "Nordic Christmas",
     "points": 400,
     "correctOptionIndex": 3,
     "en": {"text": "Which cartoon character do Swedes traditionally watch on TV on Christmas Eve?", "options": ["Mickey Mouse", "Pippi Longstocking", "Tintin", "Donald Duck"]},
-    "no": {"text": "Hvilken tegneseriefigur ser svenskene tradisjonelt på TV på julaften?", "options": ["Mikke Mus", "Pippi Langstrømpe", "Tintin", "Donald Duck"]}
+    "no": {"text": "Hvilken tegneseriefigur ser svenskene tradisjonelt på TV på julaften?", "options": ["Mikke Mus", "Pippi Langstrømpe", "Tintin", "Donald Duck"]},
+    "fact": {"en": "The programme has been a Christmas tradition in Sweden since 1960.", "no": "Programmet har vært en juletradisjon i Sverige siden 1960."}
   },
   {
     "category": "Nordic Christmas",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "Which Finnish city is famous for declaring 'Christmas Peace' every Christmas Eve?", "options": ["Helsinki", "Turku", "Tampere", "Oulu"]},
-    "no": {"text": "Hvilken finsk by er kjent for å erklære «julefred» hver julaften?", "options": ["Helsinki", "Turku", "Tampere", "Oulu"]}
+    "no": {"text": "Hvilken finsk by er kjent for å erklære «julefred» hver julaften?", "options": ["Helsinki", "Turku", "Tampere", "Oulu"]},
+    "fact": {"en": "The tradition goes back to the Middle Ages.", "no": "Tradisjonen går tilbake til middelalderen."}
   },
   {
     "category": "Nordic Christmas",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "How many Yule Lads visit children in Iceland before Christmas?", "options": ["7", "9", "13", "24"]},
-    "no": {"text": "Hvor mange julesveiner besøker barna på Island før jul?", "options": ["7", "9", "13", "24"]}
+    "no": {"text": "Hvor mange julesveiner besøker barna på Island før jul?", "options": ["7", "9", "13", "24"]},
+    "fact": {"en": "They have names such as Spoon-Licker, Door-Slammer and Sausage-Swiper.", "no": "De har navn som Skjeslikkeren, Dørsmelleren og Pølsetyven."}
   },
   {
     "category": "Nordic Christmas",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "Santa is called 'Joulupukki' in Finnish. What does the name literally mean?", "options": ["Winter bear", "Red grandfather", "Christmas goat", "Snow king"]},
-    "no": {"text": "Julenissen heter «Joulupukki» på finsk. Hva betyr navnet bokstavelig?", "options": ["Vinterbjørn", "Rød bestefar", "Julebukk", "Snøkonge"]}
+    "no": {"text": "Julenissen heter «Joulupukki» på finsk. Hva betyr navnet bokstavelig?", "options": ["Vinterbjørn", "Rød bestefar", "Julebukk", "Snøkonge"]},
+    "fact": {"en": "In the old days, people dressed up as goats and went from house to house.", "no": "I gamle dager kledde folk seg ut som bukker og gikk fra hus til hus."}
   }
 ]

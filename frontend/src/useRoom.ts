@@ -4,9 +4,8 @@ import { connectToRoom, type BoardMessage, type QuestionMessage, type ResultsMes
 
 type View = 'lobby' | 'board' | 'question' | 'results' | 'finished'
 
-const RESULTS_DISPLAY_MS = 4000
-/** Everyone's answers are shown, so there is more to look at. */
-const BONUS_RESULTS_DISPLAY_MS = 8000
+/** Long enough to read the fact. The server's BONUS_INTRO allows for it. */
+const RESULTS_DISPLAY_MS = 8000
 
 /** Follows a game live, as a player or, when the nickname is null, as a shared screen. */
 export function useRoom(code: string, nickname: string | null) {
@@ -22,6 +21,8 @@ export function useRoom(code: string, nickname: string | null) {
   const pendingBoardRef = useRef<BoardMessage | null>(null)
 
   useEffect(() => {
+    let resultsTimer: number | undefined
+
     function showBoard(b: BoardMessage) {
       setView((prevView) => {
         if (prevView === 'results') {
@@ -70,18 +71,20 @@ export function useRoom(code: string, nickname: string | null) {
       onResults: (r) => {
         setResults(r)
         setView('results')
-        window.setTimeout(() => {
+        window.clearTimeout(resultsTimer)
+        resultsTimer = window.setTimeout(() => {
           if (pendingBoardRef.current) {
             const nextBoard = pendingBoardRef.current
             pendingBoardRef.current = null
             setBoard(nextBoard)
             setView(nextBoard.gameOver ? 'finished' : 'board')
           }
-        }, r.bonus ? BONUS_RESULTS_DISPLAY_MS : RESULTS_DISPLAY_MS)
+        }, RESULTS_DISPLAY_MS)
       },
     })
     clientRef.current = client
     return () => {
+      window.clearTimeout(resultsTimer)
       clientRef.current = null
       void client.deactivate()
     }

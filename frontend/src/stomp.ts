@@ -80,6 +80,8 @@ export type ResultsMessage = {
   category: string
   points: number
   correctOptionIndex: number
+  /** A line about the answer. */
+  fact: { en: string; no: string }
   winningTeam: string | null
   /** The host ended the question. */
   skipped: boolean

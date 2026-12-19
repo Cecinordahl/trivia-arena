@@ -4,12 +4,11 @@ Ideas for later, most useful first within each section.
 
 ## Next up
 
-- [ ] **More questions per square**: each square picks one of its questions at random, and "Play again" avoids the last ones. Both boards have 2 per square. Aim for 3–4. Each question needs fact-checking and must work in both Norwegian and English.
+- [ ] **More questions per square**: each square picks one of its questions at random, and "Play again" avoids the last ones. Both boards have 2 per square. Aim for 3–4. Each question needs a fun fact and fact-checking, and must work in both Norwegian and English.
 
 ## More fun
 
 - [ ] **Daily Double**: a hidden square where the player bets points.
-- [ ] **Fun fact after each answer**: one line about why it's right.
 
 ## Smoother hosting
 

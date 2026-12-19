@@ -1243,6 +1243,14 @@ input[type='range'] {
   margin-top: 0.5rem;
 }
 
+.fun-fact {
+  max-width: 34rem;
+  margin: 1.25rem auto 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
 /* ---------- Ending ---------- */
 
 .ending {
@@ -1664,6 +1672,19 @@ button.small {
 
 .tv-result.winner {
   color: var(--success);
+}
+
+.tv-question .fun-fact {
+  max-width: none;
+  margin-top: 1.4rem;
+  font-size: 1.5rem;
+}
+
+/* The question has been read, so make room for the fact. */
+.tv-question:has(.fun-fact) .question-text {
+  max-width: none;
+  margin: 0.6rem auto 1.2rem;
+  font-size: 1.8rem;
 }
 
 .tv-options {

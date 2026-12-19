@@ -8,6 +8,7 @@ public record ResultsMessage(
         String category,
         int points,
         int correctOptionIndex,
+        Fact fact,
         String winningTeam,
         boolean skipped,
         List<TeamScore> scoreboard,

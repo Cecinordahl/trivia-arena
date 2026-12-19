@@ -4,55 +4,63 @@
     "points": 300,
     "correctOptionIndex": 1,
     "en": {"text": "Which planet takes longer to spin around once than to travel around the Sun?", "options": ["Mercury", "Venus", "Mars", "Neptune"]},
-    "no": {"text": "Hvilken planet bruker lengre tid på å snurre én gang rundt seg selv enn på en runde rundt sola?", "options": ["Merkur", "Venus", "Mars", "Neptun"]}
+    "no": {"text": "Hvilken planet bruker lengre tid på å snurre én gang rundt seg selv enn på en runde rundt sola?", "options": ["Merkur", "Venus", "Mars", "Neptun"]},
+    "fact": {"en": "Venus also spins the opposite way from most planets, so the Sun rises in the west there.", "no": "Venus snurrer også motsatt vei av de fleste planetene, så der står sola opp i vest."}
   },
   {
     "category": "Bonus",
     "points": 300,
     "correctOptionIndex": 0,
     "en": {"text": "Which two countries share the world's longest border?", "options": ["The USA and Canada", "Russia and Kazakhstan", "Argentina and Chile", "China and Mongolia"]},
-    "no": {"text": "Hvilke to land har verdens lengste grense mot hverandre?", "options": ["USA og Canada", "Russland og Kasakhstan", "Argentina og Chile", "Kina og Mongolia"]}
+    "no": {"text": "Hvilke to land har verdens lengste grense mot hverandre?", "options": ["USA og Canada", "Russland og Kasakhstan", "Argentina og Chile", "Kina og Mongolia"]},
+    "fact": {"en": "The border is almost 8,900 kilometres long, including the part along Alaska.", "no": "Grensen er nesten 8900 kilometer lang, når man regner med delen langs Alaska."}
   },
   {
     "category": "Bonus",
     "points": 300,
     "correctOptionIndex": 2,
     "en": {"text": "How many small squares are there on a chessboard?", "options": ["36", "49", "64", "81"]},
-    "no": {"text": "Hvor mange små ruter er det på et sjakkbrett?", "options": ["36", "49", "64", "81"]}
+    "no": {"text": "Hvor mange små ruter er det på et sjakkbrett?", "options": ["36", "49", "64", "81"]},
+    "fact": {"en": "If you count squares of every size, there are 204 on the board.", "no": "Hvis du teller kvadrater i alle størrelser, er det 204 på brettet."}
   },
   {
     "category": "Bonus",
     "points": 300,
     "correctOptionIndex": 3,
     "en": {"text": "Which of these materials is the hardest?", "options": ["Granite", "Steel", "Quartz", "Diamond"]},
-    "no": {"text": "Hvilket av disse materialene er hardest?", "options": ["Granitt", "Stål", "Kvarts", "Diamant"]}
+    "no": {"text": "Hvilket av disse materialene er hardest?", "options": ["Granitt", "Stål", "Kvarts", "Diamant"]},
+    "fact": {"en": "Diamonds are made of carbon, just like the graphite in a pencil.", "no": "Diamanter er laget av karbon, akkurat som grafitten i en blyant."}
   },
   {
     "category": "Bonus",
     "points": 300,
     "correctOptionIndex": 1,
     "en": {"text": "What is Scotland's national animal?", "options": ["The lion", "The unicorn", "The stag", "The dragon"]},
-    "no": {"text": "Hva er Skottlands nasjonaldyr?", "options": ["Løven", "Enhjørningen", "Hjorten", "Dragen"]}
+    "no": {"text": "Hva er Skottlands nasjonaldyr?", "options": ["Løven", "Enhjørningen", "Hjorten", "Dragen"]},
+    "fact": {"en": "The unicorn has been a Scottish royal symbol for hundreds of years.", "no": "Enhjørningen har vært et skotsk kongelig symbol i flere hundre år."}
   },
   {
     "category": "Bonus",
     "points": 300,
     "correctOptionIndex": 3,
     "en": {"text": "Which country sold Alaska to the United States in 1867?", "options": ["Canada", "Great Britain", "Japan", "Russia"]},
-    "no": {"text": "Hvilket land solgte Alaska til USA i 1867?", "options": ["Canada", "Storbritannia", "Japan", "Russland"]}
+    "no": {"text": "Hvilket land solgte Alaska til USA i 1867?", "options": ["Canada", "Storbritannia", "Japan", "Russland"]},
+    "fact": {"en": "The price was 7.2 million dollars, less than five dollars per square kilometre.", "no": "Prisen var 7,2 millioner dollar, under fem dollar per kvadratkilometer."}
   },
   {
     "category": "Bonus",
     "points": 300,
     "correctOptionIndex": 2,
     "en": {"text": "What did the Romans call the city we now know as London?", "options": ["Lutetia", "Eboracum", "Londinium", "Vindobona"]},
-    "no": {"text": "Hva kalte romerne byen vi i dag kjenner som London?", "options": ["Lutetia", "Eboracum", "Londinium", "Vindobona"]}
+    "no": {"text": "Hva kalte romerne byen vi i dag kjenner som London?", "options": ["Lutetia", "Eboracum", "Londinium", "Vindobona"]},
+    "fact": {"en": "Lutetia was Paris, Eboracum was York and Vindobona was Vienna.", "no": "Lutetia var Paris, Eboracum var York og Vindobona var Wien."}
   },
   {
     "category": "Bonus",
     "points": 300,
     "correctOptionIndex": 0,
     "en": {"text": "Which of these is a berry, according to botanists?", "options": ["Banana", "Strawberry", "Raspberry", "Blackberry"]},
-    "no": {"text": "Hvilken av disse er et bær, ifølge botanikere?", "options": ["Banan", "Jordbær", "Bringebær", "Bjørnebær"]}
+    "no": {"text": "Hvilken av disse er et bær, ifølge botanikere?", "options": ["Banan", "Jordbær", "Bringebær", "Bjørnebær"]},
+    "fact": {"en": "Grapes and tomatoes are also berries, according to botanists.", "no": "Druer og tomater er også bær, ifølge botanikere."}
   }
 ]

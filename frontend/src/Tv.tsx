@@ -78,6 +78,7 @@ function TvQuestion({ question, results, answeredTeams }: TvQuestionProps) {
           )
         })}
       </ul>
+      {results && <p className="fun-fact">💡 {results.fact[language]}</p>}
       {question.bonus && !results && (
         <p className="tv-answered">
           {answeredTeams.length === 0

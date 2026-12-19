@@ -105,6 +105,7 @@ class GameServiceTest {
         gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
         ResultsMessage results = lastResults();
         assertThat(results.winningTeam()).isEqualTo("Red");
+        assertThat(results.fact()).isEqualTo(question.fact());
         assertThat(results.scoreboard())
                 .filteredOn(entry -> entry.teamName().equals("Red"))
                 .singleElement()

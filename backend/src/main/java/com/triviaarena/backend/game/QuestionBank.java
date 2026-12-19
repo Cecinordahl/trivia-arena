@@ -111,12 +111,21 @@ public class QuestionBank {
     private static void validate(Question question) {
         boolean valid = isComplete(question.en())
                 && isComplete(question.no())
+                && isComplete(question.fact())
                 && question.correctOptionIndex() >= 0
                 && question.correctOptionIndex() < OPTION_COUNT;
         if (!valid) {
             throw new IllegalStateException(
                     "Incomplete question: " + question.category() + " " + question.points());
         }
+    }
+
+    private static boolean isComplete(Fact fact) {
+        return fact != null
+                && fact.en() != null
+                && !fact.en().isBlank()
+                && fact.no() != null
+                && !fact.no().isBlank();
     }
 
     private static boolean isComplete(QuestionText text) {
