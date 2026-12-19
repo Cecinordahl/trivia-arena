@@ -15,6 +15,7 @@ public record RoomStateResponse(
         TeamAssignment assignment,
         LobbyStage stage,
         boolean readyToStart,
+        boolean hasScreen,
         List<PlayerView> players,
         List<TeamView> teams) {
 
@@ -58,6 +59,7 @@ public record RoomStateResponse(
                 settings.assignment(),
                 room.getStage(),
                 room.isReadyToStart(),
+                room.hasScreen(),
                 players,
                 teams);
     }

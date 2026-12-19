@@ -216,4 +216,27 @@ class RoomServiceTest {
         roomService.handleDisconnect("session-alice");
         assertThat(host.isConnected()).isTrue();
     }
+
+    @Test
+    void screenWatchesWithoutBeingAPlayer() {
+        Room room = teamsRoom(2, 2, TeamAssignment.RANDOM, true);
+
+        assertThat(roomService.watchRoom(room.getCode(), "tv-1")).isTrue();
+        assertThat(roomService.watchRoom(room.getCode(), "tv-2")).isTrue();
+        assertThat(roomService.watchRoom("NOPE", "tv-3")).isFalse();
+
+        assertThat(room.getPlayers()).isEmpty();
+        assertThat(roomService.findBySessionId("tv-1")).isEmpty();
+        assertThat(RoomStateResponse.of(room).hasScreen()).isTrue();
+
+        // The first real player still becomes the host.
+        Player host = join(room, "alice");
+        assertThat(room.getHostPlayerId()).isEqualTo(host.getId());
+
+        assertThat(roomService.handleDisconnect("tv-1")).contains(room);
+        assertThat(room.hasScreen()).isTrue();
+        assertThat(roomService.handleDisconnect("tv-2")).contains(room);
+        assertThat(room.hasScreen()).isFalse();
+        assertThat(room.getPlayers()).hasSize(1);
+    }
 }

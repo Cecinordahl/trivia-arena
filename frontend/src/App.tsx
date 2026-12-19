@@ -1,13 +1,14 @@
 import { useEffect, useLayoutEffect, useState, type FormEvent, type ReactNode } from 'react'
-import { ApiError, checkJoin, createRoom, fetchCategories, type BoardType, type GameMode, type TeamAssignment } from './api'
+import { ApiError, checkJoin, createRoom, fetchCategories, fetchScreen, type BoardType, type GameMode, type TeamAssignment } from './api'
 import { useI18n, type ErrorCode } from './i18n'
-import { clearJoinLink, linkedCode } from './joinLink'
+import { linkedCode, linkedTvCode, setTvAddress, tidyAddress } from './joinLink'
 import Lobby from './Lobby'
 import { currentGame, enterGame, forgetGame, leaveGame, savedGames, type SavedGame } from './savedGames'
+import Tv from './Tv'
 import { categoryIcon, LanguageSwitch, Title } from './ui'
 import YourGames from './YourGames'
 
-type Screen = 'choose' | 'create' | 'join'
+type Screen = 'choose' | 'create' | 'join' | 'tv'
 
 const MAX_NAME = 20
 const MAX_GAME_NAME = 40
@@ -72,6 +73,7 @@ function Field({ id, label, children }: { id: string; label: ReactNode; children
 
 /** The game to go back to after a refresh, unless the page was opened to join another one. */
 function gameToResume(): SavedGame | null {
+  if (linkedTvCode()) return null
   const game = currentGame()
   const code = linkedCode()
   return code && code !== game?.code ? null : game
@@ -79,10 +81,12 @@ function gameToResume(): SavedGame | null {
 
 function App() {
   const { t, categoryName } = useI18n()
-  const [screen, setScreen] = useState<Screen>(() => (linkedCode() ? 'join' : 'choose'))
+  const [screen, setScreen] = useState<Screen>(() => (linkedTvCode() ? 'tv' : linkedCode() ? 'join' : 'choose'))
   const [session, setSession] = useState<SavedGame | null>(null)
   // The game that was open in this tab before a refresh, while we check that it still exists.
   const [resuming, setResuming] = useState(gameToResume)
+  // The game this page shows as a shared screen.
+  const [tv, setTv] = useState<{ code: string; board: BoardType } | null>(null)
   const [error, setError] = useState<ErrorCode | null>(null)
   const [busy, setBusy] = useState(false)
 
@@ -103,15 +107,19 @@ function App() {
   const categories = allCategories.filter((category) => !excluded.includes(category))
 
   // Join
-  const [joinCode, setJoinCode] = useState(() => linkedCode() ?? '')
+  const [joinCode, setJoinCode] = useState(() => linkedTvCode() ?? linkedCode() ?? '')
   const [joinName, setJoinName] = useState(
     () => savedGames().find((game) => game.code === linkedCode())?.nickname ?? '',
   )
 
-  useEffect(clearJoinLink, [])
+  useEffect(() => {
+    tidyAddress()
+    const tvCode = linkedTvCode()
+    if (tvCode) void openTv(tvCode)
+  }, [])
 
   // The colors follow the board: the game's own, or the one being chosen on the create page.
-  const theme = (session ?? resuming)?.board ?? (screen === 'create' ? boardType : 'CLASSIC')
+  const theme = (tv ?? session ?? resuming)?.board ?? (screen === 'create' ? boardType : 'CLASSIC')
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme.toLowerCase()
   }, [theme])
@@ -215,6 +223,29 @@ function App() {
     if (code && nickname) void join(code, nickname)
   }
 
+  async function openTv(code: string) {
+    setError(null)
+    setBusy(true)
+    try {
+      const { board } = await fetchScreen(code)
+      setTvAddress(code)
+      setTv({ code, board })
+    } catch (err) {
+      setError(toErrorCode(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function closeTv() {
+    setTvAddress(null)
+    setTv(null)
+    setJoinCode('')
+    go('choose')
+  }
+
+  if (tv) return <Tv code={tv.code} onLeave={closeTv} />
+
   if (session) {
     return (
       <Lobby
@@ -260,6 +291,15 @@ function App() {
             <span className="landing-text">
               <strong>{t.joinGame}</strong>
               <span>{t.joinGameHint}</span>
+            </span>
+          </button>
+          <button className="landing-option tv-option" onClick={() => go('tv')}>
+            <span className="landing-icon" aria-hidden>
+              📺
+            </span>
+            <span className="landing-text">
+              <strong>{t.showOnTv}</strong>
+              <span>{t.showOnTvHint}</span>
             </span>
           </button>
         </div>
@@ -454,6 +494,41 @@ function App() {
             </button>
             <button type="submit" disabled={busy || !joinCode.trim() || !joinName.trim()}>
               {t.joinSubmit}
+            </button>
+          </div>
+        </form>
+      )}
+
+      {screen === 'tv' && (
+        <form
+          className="card"
+          onSubmit={(e) => {
+            e.preventDefault()
+            void openTv(joinCode.trim())
+          }}
+        >
+          <h2 className="card-header">
+            <span aria-hidden>📺</span> {t.showOnTv}
+          </h2>
+          <Field id="tv-code" label={t.gameCode}>
+            <input
+              id="tv-code"
+              className="code-input"
+              value={joinCode}
+              onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
+              placeholder="ABCD"
+              maxLength={4}
+              autoComplete="off"
+              autoFocus
+            />
+          </Field>
+          {error && <p className="error-text">{t.errors[error]}</p>}
+          <div className="row form-actions">
+            <button type="button" className="secondary" onClick={closeTv}>
+              {t.back}
+            </button>
+            <button type="submit" disabled={busy || !joinCode.trim()}>
+              {t.showOnTvSubmit}
             </button>
           </div>
         </form>

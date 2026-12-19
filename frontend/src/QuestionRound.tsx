@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import type { QuestionMessage, ResultsMessage } from './stomp'
 import { useI18n } from './i18n'
+import { LookAtTv } from './Controller'
+import { optionLetter } from './helpers'
 import { categoryIcon } from './ui'
+import { useSecondsLeft } from './useSecondsLeft'
 
 type QuestionRoundProps = {
   question: QuestionMessage
@@ -9,26 +12,20 @@ type QuestionRoundProps = {
   myTeam: string | null
   /** My team has already answered this question incorrectly. */
   answeredWrong: boolean
+  /** A TV shows the question and the countdown, so only show what is needed to answer. */
+  controller: boolean
   onAnswer: (optionIndex: number) => void
 }
 
-function QuestionRound({ question, results, myTeam, answeredWrong, onAnswer }: QuestionRoundProps) {
+function QuestionRound({ question, results, myTeam, answeredWrong, controller, onAnswer }: QuestionRoundProps) {
   const { language, t, categoryName, teamLabel } = useI18n()
   const { text, options } = question[language]
   const primaryTeam = teamLabel(question.primaryTeam)
   const [selected, setSelected] = useState<number | null>(null)
-  const [secondsLeft, setSecondsLeft] = useState(question.durationSeconds)
+  const secondsLeft = useSecondsLeft(question)
 
   useEffect(() => {
     setSelected(null)
-  }, [question])
-
-  useEffect(() => {
-    setSecondsLeft(question.durationSeconds)
-    const interval = window.setInterval(() => {
-      setSecondsLeft((prev) => Math.max(0, prev - 1))
-    }, 1000)
-    return () => window.clearInterval(interval)
   }, [question])
 
   const canAnswer =
@@ -48,10 +45,12 @@ function QuestionRound({ question, results, myTeam, answeredWrong, onAnswer }: Q
 
   return (
     <div>
-      <h2 className="question-header">
-        <span aria-hidden>{categoryIcon(question.category)}</span> {categoryName(question.category)} —{' '}
-        <span className="points">{question.points}</span>
-      </h2>
+      {!controller && (
+        <h2 className="question-header">
+          <span aria-hidden>{categoryIcon(question.category)}</span> {categoryName(question.category)} —{' '}
+          <span className="points">{question.points}</span>
+        </h2>
+      )}
       {results ? (
         <div className="results-banner">
           <p>
@@ -66,29 +65,43 @@ function QuestionRound({ question, results, myTeam, answeredWrong, onAnswer }: Q
       ) : (
         <>
           <p className="status-line">
-            {question.stealPhase ? t.steal(primaryTeam) : t.isAnswering(primaryTeam)}
+            {question.stealPhase
+              ? t.steal(primaryTeam)
+              : controller && canAnswer
+                ? t.yourTurnToAnswer
+                : t.isAnswering(primaryTeam)}
           </p>
-          <p className={`countdown ${secondsLeft <= 5 ? 'low' : ''}`}>{String(secondsLeft).padStart(2, '0')}s</p>
-          <p className="question-text">{text}</p>
-          <ul className="options">
-            {options.map((option, index) => (
-              <li key={index}>
-                <button
-                  onClick={() => handleAnswer(index)}
-                  disabled={!canAnswer || selected !== null}
-                  className={selected === index ? 'selected' : ''}
-                >
-                  {option}
-                </button>
-              </li>
-            ))}
-          </ul>
+          {!controller && (
+            <>
+              <p className={`countdown ${secondsLeft <= 5 ? 'low' : ''}`}>{String(secondsLeft).padStart(2, '0')}s</p>
+              <p className="question-text">{text}</p>
+            </>
+          )}
+          {controller && !canAnswer ? (
+            <LookAtTv />
+          ) : (
+            <ul className={controller ? 'options controller' : 'options'}>
+              {options.map((option, index) => (
+                <li key={index}>
+                  <button
+                    onClick={() => handleAnswer(index)}
+                    disabled={!canAnswer || selected !== null}
+                    className={selected === index ? 'selected' : ''}
+                  >
+                    {controller && <span className="option-letter">{optionLetter(index)}</span>}
+                    <span>{option}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
           {missed ? (
             <p className="missed-note" role="status">
               <strong>{answeredWrong ? `🤔 ${t.notQuiteRight}` : `⏰ ${t.timesUp}`}</strong> {t.anyoneElse}
             </p>
           ) : (
-            !canAnswer && (
+            !canAnswer &&
+            !controller && (
               <p className="status-line" style={{ marginTop: '1rem' }}>
                 {question.stealPhase ? t.waitingForOthers : t.waitingFor(primaryTeam)}
               </p>

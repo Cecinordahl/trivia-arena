@@ -69,3 +69,10 @@ export async function checkJoin(code: string, nickname: string): Promise<JoinInf
   if (!res.ok) throw await toError(res)
   return res.json() as Promise<JoinInfo>
 }
+
+/** Checks the code before showing a game on a shared screen. */
+export async function fetchScreen(code: string): Promise<{ board: BoardType }> {
+  const res = await fetch(`/api/rooms/${encodeURIComponent(code)}/screen`)
+  if (!res.ok) throw await toError(res)
+  return res.json() as Promise<{ board: BoardType }>
+}

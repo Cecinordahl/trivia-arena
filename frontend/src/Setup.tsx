@@ -2,7 +2,7 @@ import { QRCodeSVG } from 'qrcode.react'
 import { useState } from 'react'
 import type { PlayerView, RoomState, TeamView } from './stomp'
 import { useI18n } from './i18n'
-import { joinLink } from './joinLink'
+import { joinLink, tvLink } from './joinLink'
 import { Avatar, CopyButton } from './ui'
 
 const MAX_PLAYERS = 50
@@ -114,6 +114,24 @@ function Invite({ code }: { code: string }) {
   )
 }
 
+/** For the host: opens the game on a screen everyone can see. */
+function TvPanel({ state }: { state: RoomState }) {
+  const { language, t } = useI18n()
+  const link = tvLink(state.roomCode, language)
+  return (
+    <div className="tv-panel">
+      <p>
+        <span aria-hidden>📺</span>{' '}
+        <a href={link} target="_blank" rel="noopener">
+          {t.showOnTv}
+        </a>
+        <CopyButton text={link} label={t.copyTvLink} />
+      </p>
+      <p className="hint">{state.hasScreen ? `✓ ${t.tvConnected}` : t.tvPanelHint(state.roomCode)}</p>
+    </div>
+  )
+}
+
 function WaitingStage({ state, me, actions }: SetupProps) {
   const { t } = useI18n()
   const [editingCount, setEditingCount] = useState(false)
@@ -123,8 +141,9 @@ function WaitingStage({ state, me, actions }: SetupProps) {
   const allHere = isTeams && playing.length >= state.expectedPlayers
 
   return (
-    <div className="card">
+    <div className="card waiting">
       <Invite code={state.roomCode} />
+      {isHost && <TvPanel state={state} />}
       {isTeams && (
         <p className="progress">
           <span aria-hidden>👥</span> <strong>{playing.length}</strong> {t.of}{' '}
@@ -355,6 +374,7 @@ function TeamsStage({ state, me, actions }: SetupProps) {
 
       {isHost ? (
         <div className="card">
+          <TvPanel state={state} />
           <StartPanel state={state} onStart={actions.startGame} />
         </div>
       ) : (

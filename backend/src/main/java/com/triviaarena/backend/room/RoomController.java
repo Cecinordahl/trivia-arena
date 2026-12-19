@@ -65,6 +65,16 @@ public class RoomController {
         };
     }
 
+    /** Checks the code before a shared screen connects, and tells it which board's colors to use. */
+    @GetMapping("/{code}/screen")
+    public ResponseEntity<Map<String, Object>> checkScreen(@PathVariable String code) {
+        return roomService
+                .getRoom(code)
+                .map(room -> ResponseEntity.ok(
+                        Map.<String, Object>of("board", room.getSettings().board().name())))
+                .orElseGet(() -> ResponseEntity.status(HttpStatus.NOT_FOUND).body(joinError(JoinCheck.NOT_FOUND)));
+    }
+
     /** The code lets clients show the reason in the player's language. */
     private static Map<String, Object> joinError(JoinCheck check) {
         return Map.of("error", check.message(), "code", check.name());

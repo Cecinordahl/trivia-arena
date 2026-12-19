@@ -42,4 +42,13 @@ class RoomControllerTest {
         assertThat(controller.checkJoin(code, "bob", null).getBody()).containsEntry("isHost", false);
         assertThat(controller.checkJoin(code, "alice", null).getStatusCode()).isEqualTo(HttpStatus.CONFLICT);
     }
+
+    @Test
+    void screenNeedsOnlyTheCode() {
+        String code = create(Board.CHRISTMAS, "The Nativity").getBody().get("code");
+
+        assertThat(controller.checkScreen(code).getBody()).containsEntry("board", "CHRISTMAS");
+        assertThat(controller.checkScreen("NOPE").getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+        assertThat(controller.checkScreen("NOPE").getBody()).containsEntry("code", "NOT_FOUND");
+    }
 }

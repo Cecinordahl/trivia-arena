@@ -484,7 +484,8 @@ button.link:active:not(:disabled) {
     0 5px 0 var(--frame-dark);
 }
 
-.landing-option.join {
+.landing-option.join,
+.landing-option.tv-option {
   background: linear-gradient(180deg, #f3f7fd, #e7eefa);
   box-shadow:
     inset 0 0 0 3px #fbf0d0,
@@ -1365,4 +1366,274 @@ input[type='range'] {
   .landing-text strong {
     font-size: 1.4rem;
   }
+}
+
+/* ---------- Phone as controller ---------- */
+
+.look-at-tv {
+  margin: 0.5rem 0;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.option-letter {
+  flex: none;
+  font-family: var(--display);
+  color: var(--gold-text);
+}
+
+.options.controller {
+  grid-template-columns: 1fr;
+}
+
+.options.controller button {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 4rem;
+  font-size: 1.2rem;
+}
+
+.pick-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.pick-category {
+  margin-bottom: 0.3rem;
+  font-weight: 800;
+}
+
+.pick-points {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0.4rem;
+}
+
+.pick-points .board-cell {
+  aspect-ratio: auto;
+  height: 2.9rem;
+  font-size: 1.3rem;
+}
+
+.my-score {
+  margin-bottom: 1.25rem;
+}
+
+.tv-panel {
+  margin-bottom: 1.25rem;
+}
+
+.tv-panel p {
+  margin: 0;
+}
+
+.tv-panel a {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.tv-panel .icon-button {
+  font-size: 1.2rem;
+}
+
+/* ---------- TV ---------- */
+
+/* Everything is sized in rem, so this scales the page to the screen. */
+:root[data-tv] {
+  font-size: clamp(11px, min(1.25vw, 2.2vh), 48px);
+}
+
+.app-shell.tv {
+  max-width: none;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem 2rem;
+}
+
+.tv-top {
+  position: absolute;
+  top: 1rem;
+  left: 2rem;
+  right: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.tv-top .language-switch {
+  margin: 0;
+}
+
+.tv-top button {
+  font-size: 0.75rem;
+}
+
+.tv .title {
+  max-width: 70%;
+  margin-bottom: 1rem;
+  font-size: 2.8rem;
+}
+
+.tv .card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-bottom: 0.5rem;
+}
+
+.tv .card.waiting {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 3rem;
+  align-items: start;
+}
+
+.tv .invite {
+  grid-row: 1 / -1;
+  align-self: center;
+  flex-direction: column;
+  text-align: center;
+  margin: 0;
+}
+
+.tv .invite .share {
+  justify-content: center;
+}
+
+.tv .qr-code {
+  width: 19rem;
+  height: 19rem;
+}
+
+.tv .room-code {
+  font-size: 3rem;
+}
+
+.tv .icon-button {
+  display: none;
+}
+
+.tv .join-link {
+  justify-content: center;
+}
+
+.tv .player-list,
+.tv .scoreboard {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.tv .board-turn {
+  font-size: 1.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.tv .board-scroll {
+  margin: 0;
+  padding: 0;
+}
+
+.tv .board-table {
+  /* Overrides the width set for phones and laptops. */
+  max-width: none !important;
+  min-width: 0;
+  border-spacing: 0.5rem;
+}
+
+.tv .board-table th,
+.tv .board-table td {
+  width: auto;
+}
+
+.tv .board-table th {
+  font-size: 0.72rem;
+}
+
+.tv .board-cell {
+  aspect-ratio: auto;
+  height: 3.6rem;
+  font-size: 2.1rem;
+}
+
+.tv h3 {
+  display: none;
+}
+
+.tv .team-card h3 {
+  display: block;
+}
+
+.tv .scoreboard {
+  justify-content: center;
+}
+
+.tv-question,
+.tv .ending {
+  text-align: center;
+}
+
+.tv-question .question-text {
+  max-width: 50rem;
+  margin: 1rem auto 2rem;
+  font-size: 2.3rem;
+  line-height: 1.25;
+}
+
+.tv-question .status-line {
+  font-size: 1.4rem;
+}
+
+.tv-question .countdown {
+  font-size: 3.2rem;
+}
+
+.tv-result {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--ink-muted);
+}
+
+.tv-result.winner {
+  color: var(--success);
+}
+
+.tv-options {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+.tv-options li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  text-align: left;
+  font-size: 1.7rem;
+  font-weight: 700;
+  background: var(--tile);
+  border: 3px solid var(--outline);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 0 var(--outline);
+}
+
+.tv-options li.correct {
+  background: linear-gradient(180deg, #fde9ae, #f8d985);
+  border-color: var(--gold-dark);
+  box-shadow: 0 4px 0 var(--gold-dark);
+}
+
+.tv-options li.incorrect {
+  opacity: 0.45;
 }

@@ -27,6 +27,14 @@ public class RoomMessagingController {
                 .ifPresent(player -> broadcastState(code));
     }
 
+    /** A shared screen follows the game without being a player. */
+    @MessageMapping("/rooms/{code}/watch")
+    public void watch(@DestinationVariable String code, SimpMessageHeaderAccessor headers) {
+        if (roomService.watchRoom(code, headers.getSessionId())) {
+            broadcastState(code);
+        }
+    }
+
     @MessageMapping("/rooms/{code}/expected-players")
     public void setExpectedPlayers(
             @DestinationVariable String code, ExpectedPlayersRequest request, SimpMessageHeaderAccessor headers) {

@@ -1,4 +1,5 @@
 import type { BoardMessage } from './stomp'
+import { isUsed } from './helpers'
 import { useI18n } from './i18n'
 import { Avatar, categoryIcon } from './ui'
 
@@ -11,10 +12,6 @@ type BoardProps = {
 function Board({ board, myTeam, onSelect }: BoardProps) {
   const { t, categoryName, teamLabel } = useI18n()
   const canPick = myTeam !== null && myTeam === board.pickingTeam
-
-  function isUsed(category: string, points: number): boolean {
-    return board.usedCells.some((cell) => cell.category === category && cell.points === points)
-  }
 
   return (
     <div>
@@ -48,7 +45,7 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
             {board.pointValues.map((points) => (
               <tr key={points}>
                 {board.categories.map((category) => {
-                  const used = isUsed(category, points)
+                  const used = isUsed(board, category, points)
                   return (
                     <td key={category}>
                       <button

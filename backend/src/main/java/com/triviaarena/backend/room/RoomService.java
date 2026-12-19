@@ -82,6 +82,16 @@ public class RoomService {
         }
     }
 
+    /** Shows the game on a shared screen, at any stage. Returns false if there is no such game. */
+    public boolean watchRoom(String code, String sessionId) {
+        Room room = rooms.get(code);
+        if (room == null) {
+            return false;
+        }
+        room.addScreen(sessionId);
+        return true;
+    }
+
     /** Host only, while players are joining in teams mode. */
     public boolean setExpectedPlayers(String code, String hostId, int count) {
         return withTeamsRoom(code, hostId, LobbyStage.WAITING, room -> {
@@ -169,10 +179,13 @@ public class RoomService {
 
     /**
      * While players are joining, someone who leaves is removed. The host, and anyone once joining has closed, is
-     * only marked as disconnected so they can come back under the same name.
+     * only marked as disconnected so they can come back under the same name. A shared screen is simply forgotten.
      */
     public Optional<Room> handleDisconnect(String sessionId) {
         for (Room room : rooms.values()) {
+            if (room.removeScreen(sessionId)) {
+                return Optional.of(room);
+            }
             synchronized (room) {
                 for (Player player : room.getPlayers().values()) {
                     if (!sessionId.equals(player.getSessionId())) {

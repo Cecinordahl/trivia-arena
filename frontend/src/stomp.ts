@@ -30,6 +30,8 @@ export type RoomState = {
   assignment: TeamAssignment | null
   stage: LobbyStage
   readyToStart: boolean
+  /** A TV is showing the game right now. */
+  hasScreen: boolean
   players: PlayerView[]
   teams: TeamView[]
 }
@@ -103,7 +105,8 @@ function brokerUrl(): string {
   return `${protocol}://${window.location.host}/ws`
 }
 
-export function connectToRoom(code: string, nickname: string, callbacks: RoomCallbacks): Client {
+/** Joins as a player, or only watches when the nickname is null. */
+export function connectToRoom(code: string, nickname: string | null, callbacks: RoomCallbacks): Client {
   const client = new Client({
     brokerURL: brokerUrl(),
     reconnectDelay: 2000,
@@ -123,10 +126,8 @@ export function connectToRoom(code: string, nickname: string, callbacks: RoomCal
       client.subscribe(`/topic/rooms/${code}/results`, (message) => {
         callbacks.onResults(JSON.parse(message.body) as ResultsMessage)
       })
-      client.publish({
-        destination: `/app/rooms/${code}/join`,
-        body: JSON.stringify({ nickname, playerKey: playerKey() }),
-      })
+      if (nickname === null) send(client, code, 'watch')
+      else send(client, code, 'join', { nickname, playerKey: playerKey() })
       client.subscribe(`/app/rooms/${code}/game`, (message) => {
         callbacks.onSnapshot(JSON.parse(message.body) as GameSnapshot)
       })

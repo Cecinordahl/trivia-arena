@@ -5,6 +5,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.stream.IntStream;
@@ -16,6 +17,8 @@ public class Room {
     private final Instant createdAt = Instant.now();
     private final RoomSettings settings;
     private final Map<String, Player> players = new ConcurrentHashMap<>();
+    /** Connections showing the game on a shared screen. They aren't players. */
+    private final Set<String> screenSessionIds = ConcurrentHashMap.newKeySet();
     private final List<Team> teams;
     private final AtomicLong sequence = new AtomicLong();
     private final AtomicLong stateVersion = new AtomicLong();
@@ -44,6 +47,20 @@ public class Room {
 
     public Map<String, Player> getPlayers() {
         return players;
+    }
+
+    void addScreen(String sessionId) {
+        screenSessionIds.add(sessionId);
+    }
+
+    /** Returns true if the connection was a shared screen. */
+    boolean removeScreen(String sessionId) {
+        return screenSessionIds.remove(sessionId);
+    }
+
+    /** Whether the game is shown on a shared screen right now, so phones can leave out what is on it. */
+    public boolean hasScreen() {
+        return !screenSessionIds.isEmpty();
     }
 
     public List<Team> getTeams() {
