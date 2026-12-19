@@ -8,10 +8,24 @@
   },
   {
     "category": "Geography",
+    "points": 100,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which ocean lies between Europe and North America?", "options": ["The Pacific", "The Indian Ocean", "The Southern Ocean", "The Atlantic"]},
+    "no": {"text": "Hvilket hav ligger mellom Europa og Nord-Amerika?", "options": ["Stillehavet", "Det indiske hav", "Sørishavet", "Atlanterhavet"]}
+  },
+  {
+    "category": "Geography",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "Which continent is the Sahara Desert located on?", "options": ["Asia", "Africa", "South America", "Australia"]},
     "no": {"text": "Hvilket kontinent ligger Sahara-ørkenen på?", "options": ["Asia", "Afrika", "Sør-Amerika", "Australia"]}
+  },
+  {
+    "category": "Geography",
+    "points": 200,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which country is shaped like a boot?", "options": ["Italy", "Portugal", "Croatia", "Turkey"]},
+    "no": {"text": "Hvilket land er formet som en støvel?", "options": ["Italia", "Portugal", "Kroatia", "Tyrkia"]}
   },
   {
     "category": "Geography",
@@ -22,6 +36,13 @@
   },
   {
     "category": "Geography",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "What is the capital of Australia?", "options": ["Sydney", "Melbourne", "Canberra", "Perth"]},
+    "no": {"text": "Hva er hovedstaden i Australia?", "options": ["Sydney", "Melbourne", "Canberra", "Perth"]}
+  },
+  {
+    "category": "Geography",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "Which country has the most time zones (including its overseas territories)?", "options": ["Russia", "United States", "France", "China"]},
@@ -29,10 +50,24 @@
   },
   {
     "category": "Geography",
+    "points": 400,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which river flows through Vienna, Budapest and Belgrade?", "options": ["The Danube", "The Rhine", "The Elbe", "The Volga"]},
+    "no": {"text": "Hvilken elv renner gjennom Wien, Budapest og Beograd?", "options": ["Donau", "Rhinen", "Elben", "Volga"]}
+  },
+  {
+    "category": "Geography",
     "points": 500,
     "correctOptionIndex": 3,
     "en": {"text": "What is the smallest country in the world by area?", "options": ["Monaco", "San Marino", "Liechtenstein", "Vatican City"]},
     "no": {"text": "Hva er verdens minste land målt i areal?", "options": ["Monaco", "San Marino", "Liechtenstein", "Vatikanstaten"]}
+  },
+  {
+    "category": "Geography",
+    "points": 500,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which country is usually ranked as having the most islands?", "options": ["Indonesia", "The Philippines", "Greece", "Sweden"]},
+    "no": {"text": "Hvilket land regnes vanligvis for å ha flest øyer?", "options": ["Indonesia", "Filippinene", "Hellas", "Sverige"]}
   },
   {
     "category": "Science",
@@ -43,10 +78,24 @@
   },
   {
     "category": "Science",
+    "points": 100,
+    "correctOptionIndex": 0,
+    "en": {"text": "What is H₂O better known as?", "options": ["Water", "Salt", "Oxygen", "Sugar"]},
+    "no": {"text": "Hva er H₂O bedre kjent som?", "options": ["Vann", "Salt", "Oksygen", "Sukker"]}
+  },
+  {
+    "category": "Science",
     "points": 200,
     "correctOptionIndex": 2,
     "en": {"text": "What gas do plants absorb from the atmosphere?", "options": ["Oxygen", "Nitrogen", "Carbon dioxide", "Hydrogen"]},
     "no": {"text": "Hvilken gass tar planter opp fra atmosfæren?", "options": ["Oksygen", "Nitrogen", "Karbondioksid", "Hydrogen"]}
+  },
+  {
+    "category": "Science",
+    "points": 200,
+    "correctOptionIndex": 3,
+    "en": {"text": "What is the largest planet in our solar system?", "options": ["Earth", "Saturn", "Neptune", "Jupiter"]},
+    "no": {"text": "Hva er den største planeten i solsystemet vårt?", "options": ["Jorden", "Saturn", "Neptun", "Jupiter"]}
   },
   {
     "category": "Science",
@@ -57,6 +106,13 @@
   },
   {
     "category": "Science",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "How many bones does an adult human usually have?", "options": ["156", "206", "256", "306"]},
+    "no": {"text": "Hvor mange knokler har et voksent menneske vanligvis?", "options": ["156", "206", "256", "306"]}
+  },
+  {
+    "category": "Science",
     "points": 400,
     "correctOptionIndex": 3,
     "en": {"text": "What is the powerhouse of the cell?", "options": ["Nucleus", "Ribosome", "Golgi apparatus", "Mitochondria"]},
@@ -64,10 +120,24 @@
   },
   {
     "category": "Science",
+    "points": 400,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which gas makes up most of Earth's atmosphere?", "options": ["Nitrogen", "Oxygen", "Carbon dioxide", "Argon"]},
+    "no": {"text": "Hvilken gass er det mest av i jordens atmosfære?", "options": ["Nitrogen", "Oksygen", "Karbondioksid", "Argon"]}
+  },
+  {
+    "category": "Science",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "Which subatomic particle has no electric charge and is found in an atom's nucleus?", "options": ["Electron", "Proton", "Neutron", "Positron"]},
     "no": {"text": "Hvilken partikkel i atomkjernen har ingen elektrisk ladning?", "options": ["Elektronet", "Protonet", "Nøytronet", "Positronet"]}
+  },
+  {
+    "category": "Science",
+    "points": 500,
+    "correctOptionIndex": 3,
+    "en": {"text": "Who was the first person to win two Nobel Prizes?", "options": ["Albert Einstein", "Niels Bohr", "Ernest Rutherford", "Marie Curie"]},
+    "no": {"text": "Hvem var den første som fikk to nobelpriser?", "options": ["Albert Einstein", "Niels Bohr", "Ernest Rutherford", "Marie Curie"]}
   },
   {
     "category": "History",
@@ -78,10 +148,24 @@
   },
   {
     "category": "History",
+    "points": 100,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which ship sank on its maiden voyage in April 1912?", "options": ["Titanic", "Lusitania", "Bismarck", "Mayflower"]},
+    "no": {"text": "Hvilket skip sank på jomfruturen i april 1912?", "options": ["Titanic", "Lusitania", "Bismarck", "Mayflower"]}
+  },
+  {
+    "category": "History",
     "points": 200,
     "correctOptionIndex": 2,
     "en": {"text": "Who was the first President of the United States?", "options": ["Thomas Jefferson", "John Adams", "George Washington", "Benjamin Franklin"]},
     "no": {"text": "Hvem var USAs første president?", "options": ["Thomas Jefferson", "John Adams", "George Washington", "Benjamin Franklin"]}
+  },
+  {
+    "category": "History",
+    "points": 200,
+    "correctOptionIndex": 3,
+    "en": {"text": "Who was the first person to walk on the Moon?", "options": ["Yuri Gagarin", "Buzz Aldrin", "John Glenn", "Neil Armstrong"]},
+    "no": {"text": "Hvem var det første mennesket som gikk på månen?", "options": ["Jurij Gagarin", "Buzz Aldrin", "John Glenn", "Neil Armstrong"]}
   },
   {
     "category": "History",
@@ -92,6 +176,13 @@
   },
   {
     "category": "History",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which country gave the Statue of Liberty to the United States?", "options": ["Spain", "Great Britain", "France", "Italy"]},
+    "no": {"text": "Hvilket land ga Frihetsgudinnen til USA?", "options": ["Spania", "Storbritannia", "Frankrike", "Italia"]}
+  },
+  {
+    "category": "History",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "The Berlin Wall fell in which year?", "options": ["1987", "1989", "1991", "1993"]},
@@ -99,10 +190,24 @@
   },
   {
     "category": "History",
+    "points": 400,
+    "correctOptionIndex": 1,
+    "en": {"text": "In which year did the French Revolution begin?", "options": ["1689", "1789", "1815", "1848"]},
+    "no": {"text": "Hvilket år startet den franske revolusjonen?", "options": ["1689", "1789", "1815", "1848"]}
+  },
+  {
+    "category": "History",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "Which Byzantine Emperor is famous for codifying Roman law in the 6th century?", "options": ["Constantine I", "Justinian I", "Theodosius I", "Heraclius"]},
     "no": {"text": "Hvilken bysantinsk keiser er kjent for å ha samlet romerretten på 500-tallet?", "options": ["Konstantin 1.", "Justinian 1.", "Theodosius 1.", "Heraklios"]}
+  },
+  {
+    "category": "History",
+    "points": 500,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which war ended with the Peace of Westphalia in 1648?", "options": ["The Thirty Years' War", "The Hundred Years' War", "The Crimean War", "The Napoleonic Wars"]},
+    "no": {"text": "Hvilken krig tok slutt med freden i Westfalen i 1648?", "options": ["Trettiårskrigen", "Hundreårskrigen", "Krimkrigen", "Napoleonskrigene"]}
   },
   {
     "category": "Movies & TV",
@@ -113,10 +218,24 @@
   },
   {
     "category": "Movies & TV",
+    "points": 100,
+    "correctOptionIndex": 2,
+    "en": {"text": "What kind of fish is Nemo in 'Finding Nemo'?", "options": ["Goldfish", "Shark", "Clownfish", "Pufferfish"]},
+    "no": {"text": "Hva slags fisk er Nemo i «Oppdrag Nemo»?", "options": ["Gullfisk", "Hai", "Klovnefisk", "Kulefisk"]}
+  },
+  {
+    "category": "Movies & TV",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "Which of these is one of the highest-grossing films of all time?", "options": ["Avatar", "The Godfather", "Casablanca", "Psycho"]},
     "no": {"text": "Hvilken av disse er en av tidenes mest innbringende filmer?", "options": ["Avatar", "Gudfaren", "Casablanca", "Psycho"]}
+  },
+  {
+    "category": "Movies & TV",
+    "points": 200,
+    "correctOptionIndex": 0,
+    "en": {"text": "Who plays Jack in 'Titanic' (1997)?", "options": ["Leonardo DiCaprio", "Brad Pitt", "Johnny Depp", "Matt Damon"]},
+    "no": {"text": "Hvem spiller Jack i «Titanic» (1997)?", "options": ["Leonardo DiCaprio", "Brad Pitt", "Johnny Depp", "Matt Damon"]}
   },
   {
     "category": "Movies & TV",
@@ -127,6 +246,13 @@
   },
   {
     "category": "Movies & TV",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Who directed 'Psycho' and 'The Birds'?", "options": ["Stanley Kubrick", "Orson Welles", "Billy Wilder", "Alfred Hitchcock"]},
+    "no": {"text": "Hvem regisserte «Psycho» og «Fuglene»?", "options": ["Stanley Kubrick", "Orson Welles", "Billy Wilder", "Alfred Hitchcock"]}
+  },
+  {
+    "category": "Movies & TV",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "Who played the Joker in 'The Dark Knight' (2008)?", "options": ["Jared Leto", "Joaquin Phoenix", "Heath Ledger", "Jack Nicholson"]},
@@ -134,10 +260,24 @@
   },
   {
     "category": "Movies & TV",
+    "points": 400,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which film from 1995 was the first full-length computer-animated feature?", "options": ["Toy Story", "Shrek", "The Lion King", "Ice Age"]},
+    "no": {"text": "Hvilken film fra 1995 var den første helaftens dataanimerte filmen?", "options": ["Toy Story", "Shrek", "Løvenes konge", "Istid"]}
+  },
+  {
+    "category": "Movies & TV",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "Which 1994 Quentin Tarantino film has a nonlinear narrative and won the Palme d'Or?", "options": ["Reservoir Dogs", "Kill Bill", "Pulp Fiction", "Jackie Brown"]},
     "no": {"text": "Hvilken Quentin Tarantino-film fra 1994 har en ikke-lineær fortelling og vant Gullpalmen?", "options": ["Reservoir Dogs", "Kill Bill", "Pulp Fiction", "Jackie Brown"]}
+  },
+  {
+    "category": "Movies & TV",
+    "points": 500,
+    "correctOptionIndex": 1,
+    "en": {"text": "Which South Korean film won the Oscar for Best Picture in 2020?", "options": ["Oldboy", "Parasite", "Train to Busan", "Minari"]},
+    "no": {"text": "Hvilken sørkoreansk film vant Oscar for beste film i 2020?", "options": ["Oldboy", "Parasite", "Train to Busan", "Minari"]}
   },
   {
     "category": "Sports",
@@ -148,10 +288,24 @@
   },
   {
     "category": "Sports",
+    "points": 100,
+    "correctOptionIndex": 2,
+    "en": {"text": "How often are the Summer Olympics normally held?", "options": ["Every year", "Every two years", "Every four years", "Every five years"]},
+    "no": {"text": "Hvor ofte arrangeres sommer-OL vanligvis?", "options": ["Hvert år", "Hvert andre år", "Hvert fjerde år", "Hvert femte år"]}
+  },
+  {
+    "category": "Sports",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "In which sport would you perform a 'slam dunk'?", "options": ["Tennis", "Basketball", "Golf", "Cricket"]},
     "no": {"text": "I hvilken idrett kan du utføre en «slam dunk»?", "options": ["Tennis", "Basketball", "Golf", "Cricket"]}
+  },
+  {
+    "category": "Sports",
+    "points": 200,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which sport is played at Wimbledon?", "options": ["Tennis", "Golf", "Cricket", "Badminton"]},
+    "no": {"text": "Hvilken idrett spilles i Wimbledon?", "options": ["Tennis", "Golf", "Cricket", "Badminton"]}
   },
   {
     "category": "Sports",
@@ -162,6 +316,13 @@
   },
   {
     "category": "Sports",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "About how long is a marathon?", "options": ["21 km", "32 km", "42 km", "50 km"]},
+    "no": {"text": "Omtrent hvor langt er et maraton?", "options": ["21 km", "32 km", "42 km", "50 km"]}
+  },
+  {
+    "category": "Sports",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "Which country has won the most FIFA World Cup titles?", "options": ["Germany", "Argentina", "Brazil", "Italy"]},
@@ -169,10 +330,24 @@
   },
   {
     "category": "Sports",
+    "points": 400,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which city hosted the first modern Olympic Games in 1896?", "options": ["Paris", "London", "Rome", "Athens"]},
+    "no": {"text": "Hvilken by arrangerte de første moderne olympiske leker i 1896?", "options": ["Paris", "London", "Roma", "Aten"]}
+  },
+  {
+    "category": "Sports",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "In which sport do teams compete for the Ryder Cup?", "options": ["Tennis", "Golf", "Sailing", "Rugby"]},
     "no": {"text": "I hvilken idrett konkurrerer lag om Ryder Cup?", "options": ["Tennis", "Golf", "Seiling", "Rugby"]}
+  },
+  {
+    "category": "Sports",
+    "points": 500,
+    "correctOptionIndex": 0,
+    "en": {"text": "What does the jersey of the best climber in the Tour de France look like?", "options": ["White with red dots", "Solid yellow", "Solid green", "White with blue stripes"]},
+    "no": {"text": "Hvordan ser trøyen til den beste klatreren i Tour de France ut?", "options": ["Hvit med røde prikker", "Helt gul", "Helt grønn", "Hvit med blå striper"]}
   },
   {
     "category": "Music",
@@ -183,10 +358,24 @@
   },
   {
     "category": "Music",
+    "points": 100,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which Swedish group had a hit with 'Dancing Queen'?", "options": ["Roxette", "Ace of Base", "Europe", "ABBA"]},
+    "no": {"text": "Hvilken svensk gruppe hadde en hit med «Dancing Queen»?", "options": ["Roxette", "Ace of Base", "Europe", "ABBA"]}
+  },
+  {
+    "category": "Music",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "Which band released the album 'Abbey Road'?", "options": ["The Rolling Stones", "The Beatles", "Led Zeppelin", "Pink Floyd"]},
     "no": {"text": "Hvilket band ga ut albumet «Abbey Road»?", "options": ["The Rolling Stones", "The Beatles", "Led Zeppelin", "Pink Floyd"]}
+  },
+  {
+    "category": "Music",
+    "points": 200,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which Norwegian band released 'Take On Me'?", "options": ["a-ha", "Röyksopp", "Kaizers Orchestra", "Madrugada"]},
+    "no": {"text": "Hvilket norsk band ga ut «Take On Me»?", "options": ["a-ha", "Röyksopp", "Kaizers Orchestra", "Madrugada"]}
   },
   {
     "category": "Music",
@@ -197,6 +386,13 @@
   },
   {
     "category": "Music",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Who was the lead singer of Queen in the 1970s and 1980s?", "options": ["David Bowie", "Mick Jagger", "Robert Plant", "Freddie Mercury"]},
+    "no": {"text": "Hvem var vokalist i Queen på 1970- og 1980-tallet?", "options": ["David Bowie", "Mick Jagger", "Robert Plant", "Freddie Mercury"]}
+  },
+  {
+    "category": "Music",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "Who is known as the 'King of Pop'?", "options": ["Elvis Presley", "Prince", "Michael Jackson", "James Brown"]},
@@ -204,10 +400,24 @@
   },
   {
     "category": "Music",
+    "points": 400,
+    "correctOptionIndex": 0,
+    "en": {"text": "Who composed 'The Four Seasons'?", "options": ["Vivaldi", "Bach", "Handel", "Haydn"]},
+    "no": {"text": "Hvem komponerte «De fire årstider»?", "options": ["Vivaldi", "Bach", "Händel", "Haydn"]}
+  },
+  {
+    "category": "Music",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "Which composer wrote his Ninth Symphony while completely deaf?", "options": ["Mozart", "Bach", "Beethoven", "Brahms"]},
     "no": {"text": "Hvilken komponist var helt døv da han skrev sin niende symfoni?", "options": ["Mozart", "Bach", "Beethoven", "Brahms"]}
+  },
+  {
+    "category": "Music",
+    "points": 500,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which country does the melancholy singing style fado come from?", "options": ["Brazil", "Argentina", "Spain", "Portugal"]},
+    "no": {"text": "Hvilket land kommer den vemodige sangstilen fado fra?", "options": ["Brasil", "Argentina", "Spania", "Portugal"]}
   },
   {
     "category": "Food & Drink",
@@ -218,10 +428,24 @@
   },
   {
     "category": "Food & Drink",
+    "points": 100,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which fruit is wine usually made from?", "options": ["Grapes", "Apples", "Plums", "Cherries"]},
+    "no": {"text": "Hvilken frukt lages vin vanligvis av?", "options": ["Druer", "Epler", "Plommer", "Kirsebær"]}
+  },
+  {
+    "category": "Food & Drink",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "Sushi originated in which country?", "options": ["China", "Japan", "Thailand", "Korea"]},
     "no": {"text": "Hvilket land forbindes sushi med?", "options": ["Kina", "Japan", "Thailand", "Korea"]}
+  },
+  {
+    "category": "Food & Drink",
+    "points": 200,
+    "correctOptionIndex": 3,
+    "en": {"text": "What is the main ingredient in hummus?", "options": ["Lentils", "Aubergine", "Peas", "Chickpeas"]},
+    "no": {"text": "Hva er hovedingrediensen i hummus?", "options": ["Linser", "Aubergine", "Erter", "Kikerter"]}
   },
   {
     "category": "Food & Drink",
@@ -232,6 +456,13 @@
   },
   {
     "category": "Food & Drink",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which country does feta cheese come from?", "options": ["Italy", "Bulgaria", "Greece", "Cyprus"]},
+    "no": {"text": "Hvilket land kommer fetaost fra?", "options": ["Italia", "Bulgaria", "Hellas", "Kypros"]}
+  },
+  {
+    "category": "Food & Drink",
     "points": 400,
     "correctOptionIndex": 2,
     "en": {"text": "What is the primary alcohol in a traditional margarita?", "options": ["Vodka", "Rum", "Tequila", "Gin"]},
@@ -239,10 +470,24 @@
   },
   {
     "category": "Food & Drink",
+    "points": 400,
+    "correctOptionIndex": 0,
+    "en": {"text": "What is tofu made from?", "options": ["Soybeans", "Rice", "Coconut", "Milk"]},
+    "no": {"text": "Hva lages tofu av?", "options": ["Soyabønner", "Ris", "Kokosnøtt", "Melk"]}
+  },
+  {
+    "category": "Food & Drink",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "Champagne must come from a specific region of which country to bear that name?", "options": ["Italy", "France", "Spain", "Germany"]},
     "no": {"text": "Ekte champagne må komme fra et bestemt område i hvilket land?", "options": ["Italia", "Frankrike", "Spania", "Tyskland"]}
+  },
+  {
+    "category": "Food & Drink",
+    "points": 500,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which scale measures how hot a chilli is?", "options": ["Beaufort", "Richter", "Brix", "Scoville"]},
+    "no": {"text": "Hvilken skala måler hvor sterk en chili er?", "options": ["Beaufort", "Richter", "Brix", "Scoville"]}
   },
   {
     "category": "Literature",
@@ -253,10 +498,24 @@
   },
   {
     "category": "Literature",
+    "points": 100,
+    "correctOptionIndex": 2,
+    "en": {"text": "Who wrote the books about Pippi Longstocking?", "options": ["Tove Jansson", "Enid Blyton", "Astrid Lindgren", "Thorbjørn Egner"]},
+    "no": {"text": "Hvem skrev bøkene om Pippi Langstrømpe?", "options": ["Tove Jansson", "Enid Blyton", "Astrid Lindgren", "Thorbjørn Egner"]}
+  },
+  {
+    "category": "Literature",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "Who is the main protagonist of 'The Lord of the Rings' trilogy?", "options": ["Bilbo Baggins", "Frodo Baggins", "Samwise Gamgee", "Peregrin Took"]},
     "no": {"text": "Hvem er hovedpersonen i «Ringenes herre»?", "options": ["Bilbo Baggins", "Frodo Baggins", "Samwise Gamgee", "Peregrin Took"]}
+  },
+  {
+    "category": "Literature",
+    "points": 200,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which detective lives at 221B Baker Street?", "options": ["Hercule Poirot", "Miss Marple", "Father Brown", "Sherlock Holmes"]},
+    "no": {"text": "Hvilken detektiv bor i Baker Street 221B?", "options": ["Hercule Poirot", "Miss Marple", "Pater Brown", "Sherlock Holmes"]}
   },
   {
     "category": "Literature",
@@ -267,6 +526,13 @@
   },
   {
     "category": "Literature",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "Who wrote the play 'A Doll's House'?", "options": ["August Strindberg", "Henrik Ibsen", "Anton Chekhov", "Oscar Wilde"]},
+    "no": {"text": "Hvem skrev skuespillet «Et dukkehjem»?", "options": ["August Strindberg", "Henrik Ibsen", "Anton Tsjekhov", "Oscar Wilde"]}
+  },
+  {
+    "category": "Literature",
     "points": 400,
     "correctOptionIndex": 0,
     "en": {"text": "In George Orwell's '1984', what is the name of the all-seeing figurehead of the ruling Party?", "options": ["Big Brother", "O'Brien", "The Chief", "Winston"]},
@@ -274,10 +540,24 @@
   },
   {
     "category": "Literature",
+    "points": 400,
+    "correctOptionIndex": 3,
+    "en": {"text": "Who wrote 'Crime and Punishment'?", "options": ["Leo Tolstoy", "Ivan Turgenev", "Nikolai Gogol", "Fyodor Dostoevsky"]},
+    "no": {"text": "Hvem skrev «Forbrytelse og straff»?", "options": ["Lev Tolstoj", "Ivan Turgenjev", "Nikolaj Gogol", "Fjodor Dostojevskij"]}
+  },
+  {
+    "category": "Literature",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "Who wrote the epic poem 'The Odyssey'?", "options": ["Virgil", "Homer", "Sophocles", "Ovid"]},
     "no": {"text": "Hvem skrev eposet «Odysseen»?", "options": ["Vergil", "Homer", "Sofokles", "Ovid"]}
+  },
+  {
+    "category": "Literature",
+    "points": 500,
+    "correctOptionIndex": 2,
+    "en": {"text": "Who wrote 'One Hundred Years of Solitude'?", "options": ["Pablo Neruda", "Isabel Allende", "Gabriel García Márquez", "Jorge Luis Borges"]},
+    "no": {"text": "Hvem skrev «Hundre års ensomhet»?", "options": ["Pablo Neruda", "Isabel Allende", "Gabriel García Márquez", "Jorge Luis Borges"]}
   },
   {
     "category": "Technology",
@@ -288,10 +568,24 @@
   },
   {
     "category": "Technology",
+    "points": 100,
+    "correctOptionIndex": 3,
+    "en": {"text": "What does Ctrl+C usually do on a PC?", "options": ["Closes the window", "Cuts", "Pastes", "Copies"]},
+    "no": {"text": "Hva gjør Ctrl+C vanligvis på en PC?", "options": ["Lukker vinduet", "Klipper ut", "Limer inn", "Kopierer"]}
+  },
+  {
+    "category": "Technology",
     "points": 200,
     "correctOptionIndex": 1,
     "en": {"text": "Which company created the iPhone?", "options": ["Samsung", "Apple", "Google", "Microsoft"]},
     "no": {"text": "Hvilket selskap lagde iPhone?", "options": ["Samsung", "Apple", "Google", "Microsoft"]}
+  },
+  {
+    "category": "Technology",
+    "points": 200,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which company makes the PlayStation?", "options": ["Nintendo", "Microsoft", "Sony", "Sega"]},
+    "no": {"text": "Hvilket selskap lager PlayStation?", "options": ["Nintendo", "Microsoft", "Sony", "Sega"]}
   },
   {
     "category": "Technology",
@@ -302,6 +596,13 @@
   },
   {
     "category": "Technology",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Bluetooth is named after a Viking-age king of which country?", "options": ["England", "Scotland", "Iceland", "Denmark"]},
+    "no": {"text": "Bluetooth er oppkalt etter en vikingtidskonge fra hvilket land?", "options": ["England", "Skottland", "Island", "Danmark"]}
+  },
+  {
+    "category": "Technology",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "Who co-founded Microsoft alongside Bill Gates?", "options": ["Steve Jobs", "Paul Allen", "Larry Page", "Jeff Bezos"]},
@@ -309,10 +610,24 @@
   },
   {
     "category": "Technology",
+    "points": 400,
+    "correctOptionIndex": 2,
+    "en": {"text": "How many bits are there in a byte?", "options": ["2", "4", "8", "16"]},
+    "no": {"text": "Hvor mange bit er det i en byte?", "options": ["2", "4", "8", "16"]}
+  },
+  {
+    "category": "Technology",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "What year was the first iPhone released?", "options": ["2005", "2006", "2007", "2008"]},
     "no": {"text": "Hvilket år kom den første iPhonen?", "options": ["2005", "2006", "2007", "2008"]}
+  },
+  {
+    "category": "Technology",
+    "points": 500,
+    "correctOptionIndex": 0,
+    "en": {"text": "Who is often called the world's first computer programmer?", "options": ["Ada Lovelace", "Grace Hopper", "Alan Turing", "Charles Babbage"]},
+    "no": {"text": "Hvem blir ofte kalt verdens første programmerer?", "options": ["Ada Lovelace", "Grace Hopper", "Alan Turing", "Charles Babbage"]}
   },
   {
     "category": "Art & Architecture",
@@ -323,10 +638,24 @@
   },
   {
     "category": "Art & Architecture",
+    "points": 100,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which two colours of paint do you mix to get green?", "options": ["Red and blue", "Red and yellow", "Blue and yellow", "Black and white"]},
+    "no": {"text": "Hvilke to malingsfarger blander du for å få grønt?", "options": ["Rød og blå", "Rød og gul", "Blå og gul", "Svart og hvit"]}
+  },
+  {
+    "category": "Art & Architecture",
     "points": 200,
     "correctOptionIndex": 2,
     "en": {"text": "Which artist famously cut off part of his own ear?", "options": ["Pablo Picasso", "Claude Monet", "Vincent van Gogh", "Salvador Dali"]},
     "no": {"text": "Hvilken kunstner er kjent for å ha skåret av en del av sitt eget øre?", "options": ["Pablo Picasso", "Claude Monet", "Vincent van Gogh", "Salvador Dalí"]}
+  },
+  {
+    "category": "Art & Architecture",
+    "points": 200,
+    "correctOptionIndex": 3,
+    "en": {"text": "Who painted 'The Scream'?", "options": ["Gustav Klimt", "Paul Gauguin", "Henri Matisse", "Edvard Munch"]},
+    "no": {"text": "Hvem malte «Skrik»?", "options": ["Gustav Klimt", "Paul Gauguin", "Henri Matisse", "Edvard Munch"]}
   },
   {
     "category": "Art & Architecture",
@@ -337,6 +666,13 @@
   },
   {
     "category": "Art & Architecture",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "In which country is the Taj Mahal?", "options": ["India", "Pakistan", "Iran", "Turkey"]},
+    "no": {"text": "I hvilket land ligger Taj Mahal?", "options": ["India", "Pakistan", "Iran", "Tyrkia"]}
+  },
+  {
+    "category": "Art & Architecture",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "Which art movement is Salvador Dali most associated with?", "options": ["Cubism", "Surrealism", "Impressionism", "Baroque"]},
@@ -344,10 +680,24 @@
   },
   {
     "category": "Art & Architecture",
+    "points": 400,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which architect is most associated with the Sagrada Família in Barcelona?", "options": ["Le Corbusier", "Frank Gehry", "Santiago Calatrava", "Antoni Gaudí"]},
+    "no": {"text": "Hvilken arkitekt forbindes mest med Sagrada Família i Barcelona?", "options": ["Le Corbusier", "Frank Gehry", "Santiago Calatrava", "Antoni Gaudí"]}
+  },
+  {
+    "category": "Art & Architecture",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "Who sculpted 'David', the famous Renaissance statue?", "options": ["Donatello", "Michelangelo", "Bernini", "Raphael"]},
     "no": {"text": "Hvem laget «David», den berømte renessanseskulpturen?", "options": ["Donatello", "Michelangelo", "Bernini", "Rafael"]}
+  },
+  {
+    "category": "Art & Architecture",
+    "points": 500,
+    "correctOptionIndex": 2,
+    "en": {"text": "Who painted 'Girl with a Pearl Earring'?", "options": ["Rembrandt", "Rubens", "Vermeer", "Van Dyck"]},
+    "no": {"text": "Hvem malte «Pike med perleøredobb»?", "options": ["Rembrandt", "Rubens", "Vermeer", "Van Dyck"]}
   },
   {
     "category": "Mythology",
@@ -358,10 +708,24 @@
   },
   {
     "category": "Mythology",
+    "points": 100,
+    "correctOptionIndex": 3,
+    "en": {"text": "What is special about the horse Pegasus in Greek mythology?", "options": ["It can talk", "It has two heads", "It breathes fire", "It has wings"]},
+    "no": {"text": "Hva er spesielt med hesten Pegasus i gresk mytologi?", "options": ["Den kan snakke", "Den har to hoder", "Den spruter ild", "Den har vinger"]}
+  },
+  {
+    "category": "Mythology",
     "points": 200,
     "correctOptionIndex": 0,
     "en": {"text": "What creature has the body of a lion and the head of a human in Egyptian mythology?", "options": ["Sphinx", "Minotaur", "Griffin", "Chimera"]},
     "no": {"text": "Hvilket vesen i egyptisk mytologi har løvekropp og menneskehode?", "options": ["Sfinks", "Minotauros", "Griff", "Kimære"]}
+  },
+  {
+    "category": "Mythology",
+    "points": 200,
+    "correctOptionIndex": 3,
+    "en": {"text": "Who is the Roman goddess of love?", "options": ["Juno", "Minerva", "Diana", "Venus"]},
+    "no": {"text": "Hvem er kjærlighetsgudinnen i romersk mytologi?", "options": ["Juno", "Minerva", "Diana", "Venus"]}
   },
   {
     "category": "Mythology",
@@ -372,6 +736,13 @@
   },
   {
     "category": "Mythology",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "Who turned people to stone with a look in Greek mythology?", "options": ["Medusa", "Medea", "Circe", "Pandora"]},
+    "no": {"text": "Hvem forvandlet folk til stein med blikket i gresk mytologi?", "options": ["Medusa", "Medeia", "Kirke", "Pandora"]}
+  },
+  {
+    "category": "Mythology",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "Who was the Trojan prince whose abduction of Helen started the Trojan War?", "options": ["Hector", "Paris", "Achilles", "Priam"]},
@@ -379,10 +750,24 @@
   },
   {
     "category": "Mythology",
+    "points": 400,
+    "correctOptionIndex": 2,
+    "en": {"text": "What is the name of Odin's eight-legged horse?", "options": ["Fenrir", "Ratatoskr", "Sleipnir", "Gullinbursti"]},
+    "no": {"text": "Hva heter den åttebeinte hesten til Odin?", "options": ["Fenrir", "Ratatosk", "Sleipner", "Gullinbuste"]}
+  },
+  {
+    "category": "Mythology",
     "points": 500,
     "correctOptionIndex": 2,
     "en": {"text": "Which Greek hero was famous for performing twelve labors?", "options": ["Perseus", "Theseus", "Heracles", "Jason"]},
     "no": {"text": "Hvilken gresk helt er kjent for å ha utført tolv storverk?", "options": ["Persevs", "Thesevs", "Herakles", "Jason"]}
+  },
+  {
+    "category": "Mythology",
+    "points": 500,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which Egyptian god has the head of a jackal?", "options": ["Anubis", "Horus", "Ra", "Thoth"]},
+    "no": {"text": "Hvilken egyptisk gud har sjakalhode?", "options": ["Anubis", "Horus", "Ra", "Thot"]}
   },
   {
     "category": "Animals",
@@ -393,10 +778,24 @@
   },
   {
     "category": "Animals",
+    "points": 100,
+    "correctOptionIndex": 0,
+    "en": {"text": "What is the fastest land animal?", "options": ["Cheetah", "Lion", "Horse", "Ostrich"]},
+    "no": {"text": "Hva er det raskeste dyret på land?", "options": ["Gepard", "Løve", "Hest", "Struts"]}
+  },
+  {
+    "category": "Animals",
     "points": 200,
     "correctOptionIndex": 2,
     "en": {"text": "How many hearts does an octopus have?", "options": ["1", "2", "3", "4"]},
     "no": {"text": "Hvor mange hjerter har en blekksprut?", "options": ["1", "2", "3", "4"]}
+  },
+  {
+    "category": "Animals",
+    "points": 200,
+    "correctOptionIndex": 2,
+    "en": {"text": "How many legs does a spider have?", "options": ["4", "6", "8", "10"]},
+    "no": {"text": "Hvor mange bein har en edderkopp?", "options": ["4", "6", "8", "10"]}
   },
   {
     "category": "Animals",
@@ -407,6 +806,13 @@
   },
   {
     "category": "Animals",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "What do koalas mainly eat?", "options": ["Bamboo", "Grass", "Insects", "Eucalyptus leaves"]},
+    "no": {"text": "Hva spiser koalaer mest av?", "options": ["Bambus", "Gress", "Insekter", "Eukalyptusblader"]}
+  },
+  {
+    "category": "Animals",
     "points": 400,
     "correctOptionIndex": 1,
     "en": {"text": "Which bird is known for mimicking human speech and is often kept as a pet?", "options": ["Crow", "Parrot", "Pigeon", "Owl"]},
@@ -414,9 +820,23 @@
   },
   {
     "category": "Animals",
+    "points": 400,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which of these mammals lays eggs?", "options": ["Platypus", "Kangaroo", "Armadillo", "Sloth"]},
+    "no": {"text": "Hvilket av disse pattedyrene legger egg?", "options": ["Nebbdyr", "Kenguru", "Beltedyr", "Dovendyr"]}
+  },
+  {
+    "category": "Animals",
     "points": 500,
     "correctOptionIndex": 1,
     "en": {"text": "What is the only mammal capable of true, sustained flight?", "options": ["Flying squirrel", "Bat", "Sugar glider", "Colugo"]},
     "no": {"text": "Hvilket pattedyr er det eneste som virkelig kan fly?", "options": ["Flygeekorn", "Flaggermus", "Flygepungekorn", "Kaguang"]}
+  },
+  {
+    "category": "Animals",
+    "points": 500,
+    "correctOptionIndex": 2,
+    "en": {"text": "What colour is an octopus's blood?", "options": ["Red", "Green", "Blue", "Yellow"]},
+    "no": {"text": "Hvilken farge har blodet til en blekksprut?", "options": ["Rød", "Grønn", "Blå", "Gul"]}
   }
 ]

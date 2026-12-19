@@ -21,14 +21,16 @@ class QuestionBankTest {
     }
 
     @Test
-    void everyChristmasSquareHasTwoDifferentQuestions() {
-        for (String category : questionBank.categories(Board.CHRISTMAS)) {
-            for (int points : questionBank.pointValues()) {
-                assertThat(questionBank.questions(category, points))
-                        .as(category + " " + points)
-                        .hasSize(2)
-                        .extracting(Question::en)
-                        .doesNotHaveDuplicates();
+    void everySquareHasTwoDifferentQuestions() {
+        for (Board board : Board.values()) {
+            for (String category : questionBank.categories(board)) {
+                for (int points : questionBank.pointValues()) {
+                    assertThat(questionBank.questions(category, points))
+                            .as(category + " " + points)
+                            .hasSize(2)
+                            .extracting(Question::en)
+                            .doesNotHaveDuplicates();
+                }
             }
         }
     }
