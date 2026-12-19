@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trivia Arena sounds</title>
+  </head>
+  <body>
+    <!-- For listening to the sounds while changing them. Only served by `npm run dev`; not part of the build. -->
+    <div id="root">
+      <main class="app-shell">
+        <h1 class="title">Sounds</h1>
+        <div id="buttons" class="card row"></div>
+      </main>
+    </div>
+    <script type="module">
+      import '/src/index.css'
+      import { schedule, SOUND_NAMES } from '/src/sounds.ts'
+
+      let context
+
+      function add(label, names, gap = 0) {
+        const button = document.createElement('button')
+        button.textContent = label
+        button.onclick = async () => {
+          // A new context each time stops whatever is still playing.
+          await context?.close()
+          context = new AudioContext()
+          let at = context.currentTime + 0.05
+          for (const name of names) at = Math.max(schedule(context, context.destination, name, at), at + gap)
+        }
+        document.getElementById('buttons').append(button)
+      }
+
+      SOUND_NAMES.forEach((name) => add(name, [name]))
+      add('wrong, then steal', ['wrong', 'steal'])
+      add('countdown', Array(5).fill('tick'), 1)
+    </script>
+  </body>
+</html>

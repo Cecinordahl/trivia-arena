@@ -16,9 +16,11 @@ import { ControllerBoard, MyScore } from './Controller'
 import Ending from './Ending'
 import QuestionRound from './QuestionRound'
 import Setup, { type SetupActions } from './Setup'
+import SoundButton from './SoundButton'
 import { useI18n } from './i18n'
 import { Avatar, LanguageSwitch, Title } from './ui'
 import { useRoom } from './useRoom'
+import { useGameSounds } from './useSounds'
 
 type LobbyProps = {
   code: string
@@ -28,7 +30,8 @@ type LobbyProps = {
 
 function Lobby({ code, nickname, onLeave }: LobbyProps) {
   const { t, teamLabel } = useI18n()
-  const { roomState, view, board, question, results, wrongTeams, clientRef } = useRoom(code, nickname)
+  const room = useRoom(code, nickname)
+  const { roomState, view, board, question, results, wrongTeams, clientRef } = room
   // A way out if the TV is hard to see, or went to sleep without telling the server.
   const [showAll, setShowAll] = useState(false)
 
@@ -36,6 +39,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
   const myTeam = me?.teamName ?? null
   const hasScreen = roomState?.hasScreen ?? false
   const controller = hasScreen && !showAll
+  useGameSounds(room, !hasScreen)
   const playing = view === 'board' || view === 'question' || view === 'results'
   const scoreboard = (view === 'results' ? results : board)?.scoreboard
 
@@ -62,7 +66,10 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
 
   return (
     <main className="app-shell">
-      <LanguageSwitch />
+      <div className="game-top">
+        {!hasScreen && <SoundButton />}
+        <LanguageSwitch />
+      </div>
       <Title>{roomState?.gameName ?? 'Trivia Arena'}</Title>
       {myTeam && view !== 'lobby' && (
         <p className="playing-as">
@@ -97,6 +104,7 @@ function Lobby({ code, nickname, onLeave }: LobbyProps) {
             myTeam={myTeam}
             answeredWrong={myTeam !== null && wrongTeams.includes(myTeam)}
             controller={controller}
+            sound={!hasScreen}
             onAnswer={handleAnswer}
           />
         </div>

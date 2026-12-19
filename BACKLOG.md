@@ -11,7 +11,6 @@ Ideas for later, most useful first within each section.
 - [ ] **Daily Double**: a hidden square where the player bets points.
 - [ ] **Final question**: everyone bets and answers at once, so the last-placed player can still win.
 - [ ] **Fun fact after each answer**: one line about why it's right.
-- [ ] **Sounds**: countdown, right and wrong, with a mute button.
 
 ## Smoother hosting
 

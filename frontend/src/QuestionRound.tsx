@@ -5,6 +5,7 @@ import { LookAtTv } from './Controller'
 import { optionLetter } from './helpers'
 import { categoryIcon } from './ui'
 import { useSecondsLeft } from './useSecondsLeft'
+import { useTicks } from './useSounds'
 
 type QuestionRoundProps = {
   question: QuestionMessage
@@ -14,15 +15,18 @@ type QuestionRoundProps = {
   answeredWrong: boolean
   /** A TV shows the question and the countdown, so only show what is needed to answer. */
   controller: boolean
+  /** This device plays the game's sounds. */
+  sound: boolean
   onAnswer: (optionIndex: number) => void
 }
 
-function QuestionRound({ question, results, myTeam, answeredWrong, controller, onAnswer }: QuestionRoundProps) {
+function QuestionRound({ question, results, myTeam, answeredWrong, controller, sound, onAnswer }: QuestionRoundProps) {
   const { language, t, categoryName, teamLabel } = useI18n()
   const { text, options } = question[language]
   const primaryTeam = teamLabel(question.primaryTeam)
   const [selected, setSelected] = useState<number | null>(null)
   const secondsLeft = useSecondsLeft(question)
+  useTicks(secondsLeft, sound && results === null)
 
   useEffect(() => {
     setSelected(null)

@@ -4,10 +4,12 @@ import Ending from './Ending'
 import { optionLetter } from './helpers'
 import Setup, { type SetupActions } from './Setup'
 import type { QuestionMessage, ResultsMessage } from './stomp'
+import SoundButton from './SoundButton'
 import { useI18n } from './i18n'
 import { categoryIcon, LanguageSwitch, Title } from './ui'
 import { useRoom } from './useRoom'
 import { useSecondsLeft } from './useSecondsLeft'
+import { useGameSounds, useTicks } from './useSounds'
 
 const nothing = () => {}
 
@@ -24,6 +26,7 @@ const NO_ACTIONS: SetupActions = {
 function TvQuestion({ question, results }: { question: QuestionMessage; results: ResultsMessage | null }) {
   const { language, t, categoryName, teamLabel } = useI18n()
   const secondsLeft = useSecondsLeft(question)
+  useTicks(secondsLeft, results === null)
   const { text, options } = question[language]
   const primaryTeam = teamLabel(question.primaryTeam)
 
@@ -62,7 +65,9 @@ function TvQuestion({ question, results }: { question: QuestionMessage; results:
 /** The game on a shared screen. It isn't a player: it has no name, no turn and no buttons that affect the game. */
 function Tv({ code, onLeave }: { code: string; onLeave: () => void }) {
   const { t } = useI18n()
-  const { roomState, view, board, question, results } = useRoom(code, null)
+  const room = useRoom(code, null)
+  const { roomState, view, board, question, results } = room
+  useGameSounds(room, true)
 
   // Scales the whole page to the screen.
   useLayoutEffect(() => {
@@ -78,6 +83,7 @@ function Tv({ code, onLeave }: { code: string; onLeave: () => void }) {
         <button className="link" onClick={onLeave}>
           {t.leave}
         </button>
+        <SoundButton />
         <LanguageSwitch />
       </div>
       <Title>{roomState?.gameName ?? 'Trivia Arena'}</Title>
