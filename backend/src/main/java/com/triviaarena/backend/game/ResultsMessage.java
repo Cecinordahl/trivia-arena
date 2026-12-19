@@ -3,7 +3,7 @@ package com.triviaarena.backend.game;
 import java.util.List;
 import java.util.Map;
 
-/** The answers are for the bonus question only: the option each team chose. */
+/** The points are what the winner got. The answers are for the bonus question only: the option each team chose. */
 public record ResultsMessage(
         String category,
         int points,

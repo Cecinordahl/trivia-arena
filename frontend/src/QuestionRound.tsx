@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { QuestionMessage, ResultsMessage } from './stomp'
 import { useI18n } from './i18n'
 import { LookAtTv } from './Controller'
+import DoublePoints from './DoublePoints'
 import { optionLetter } from './helpers'
 import { categoryIcon } from './ui'
 import { useResultText } from './useResultText'
@@ -73,6 +74,7 @@ function QuestionRound({ question, results, myTeam, answeredWrong, answeredBonus
         </div>
       ) : (
         <>
+          {question.doublePoints && <DoublePoints question={question} />}
           <p className="status-line">
             {question.bonus
               ? t.everyoneAnswers

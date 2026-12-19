@@ -70,6 +70,20 @@ class QuestionBankTest {
     }
 
     @Test
+    void doublesAreNeverOnTheMostValuableSquares() {
+        List<String> all = questionBank.categories(Board.CLASSIC);
+        for (int i = 0; i < 200; i++) {
+            assertThat(questionBank.dealDoubles(all.subList(0, 5))).hasSize(1);
+            assertThat(questionBank.dealDoubles(all.subList(0, 6)))
+                    .hasSize(2)
+                    .allMatch(cell -> cell.points() <= 400)
+                    .extracting(BoardCell::category)
+                    .doesNotHaveDuplicates()
+                    .isSubsetOf(all.subList(0, 6));
+        }
+    }
+
+    @Test
     void everyBoardHasDifferentBonusQuestionsWorth300() {
         for (Board board : Board.values()) {
             List<Question> bonus = questionBank.bonusQuestions(board);

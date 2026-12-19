@@ -10,9 +10,11 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import org.springframework.stereotype.Component;
 
 /** The questions for every {@link Board}. Categories appear in the order they have in the board's file. */
@@ -21,6 +23,9 @@ public class QuestionBank {
 
     private static final List<Integer> POINT_VALUES = List.of(100, 200, 300, 400, 500);
     private static final int OPTION_COUNT = 4;
+    /** The most valuable squares are never doubled, so that one answer can't decide the game. */
+    private static final int MAX_DOUBLED_POINTS = 400;
+    private static final int CATEGORIES_FOR_TWO_DOUBLES = 6;
 
     private final Random random = new Random();
     private final List<Question> questions = new ArrayList<>();
@@ -65,6 +70,20 @@ public class QuestionBank {
             }
         }
         return dealt;
+    }
+
+    /** Hides double points behind one square, or behind two in different categories on a big board. */
+    public Set<BoardCell> dealDoubles(List<String> categories) {
+        List<String> shuffled = new ArrayList<>(categories);
+        Collections.shuffle(shuffled, random);
+        List<Integer> points =
+                POINT_VALUES.stream().filter(value -> value <= MAX_DOUBLED_POINTS).toList();
+        int count = categories.size() >= CATEGORIES_FOR_TWO_DOUBLES ? 2 : 1;
+        Set<BoardCell> doubles = new HashSet<>();
+        for (String category : shuffled.subList(0, count)) {
+            doubles.add(new BoardCell(category, points.get(random.nextInt(points.size()))));
+        }
+        return doubles;
     }
 
     /** Picks the question that ends the game, one that isn't in {@code avoid} if there is any left. */

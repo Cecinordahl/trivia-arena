@@ -17,6 +17,7 @@ import com.triviaarena.backend.room.RoomSettings;
 import com.triviaarena.backend.room.TeamAssignment;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,15 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 class GameServiceTest {
 
     private final RoomService roomService = new RoomService();
-    private final QuestionBank questionBank = new QuestionBank();
+    /** None unless a test asks for them, so that scores don't depend on luck. */
+    private Set<BoardCell> doubleSquares = Set.of();
+
+    private final QuestionBank questionBank = new QuestionBank() {
+        @Override
+        public Set<BoardCell> dealDoubles(List<String> categories) {
+            return doubleSquares;
+        }
+    };
     private final SimpMessagingTemplate messagingTemplate = mock(SimpMessagingTemplate.class);
     private final GameService gameService = new GameService(roomService, questionBank, messagingTemplate);
 
@@ -588,6 +597,30 @@ class GameServiceTest {
 
         // The last player has to stay
         assertThat(gameService.removePlayer(code, quizmaster.getId(), cat.getId())).isEmpty();
+    }
+
+    @Test
+    void doublePointsAreOnlyForTheTeamThatFindsThem() {
+        String code = room.getCode();
+        doubleSquares = Set.of(new BoardCell("Geography", 400), new BoardCell("Geography", 300));
+        gameService.startGame(code, host.getId());
+
+        gameService.selectQuestion(code, host.getId(), "Geography", 400);
+        assertThat(gameService.snapshot(code).orElseThrow().question().doublePoints()).isTrue();
+        gameService.submitAnswer(code, host.getId(), askedIn(code).correctOptionIndex());
+        assertThat(lastResults().points()).isEqualTo(800);
+
+        gameService.selectQuestion(code, other.getId(), "Geography", 300);
+        Question question = askedIn(code);
+        gameService.submitAnswer(code, other.getId(), (question.correctOptionIndex() + 1) % 4);
+        assertThat(gameService.snapshot(code).orElseThrow().question().doublePoints()).isFalse();
+        gameService.submitAnswer(code, host.getId(), question.correctOptionIndex());
+        assertThat(lastResults().points()).isEqualTo(300);
+
+        gameService.selectQuestion(code, host.getId(), "Geography", 200);
+        assertThat(gameService.snapshot(code).orElseThrow().question().doublePoints()).isFalse();
+        assertThat(lastResults().scoreboard())
+                .containsExactly(new TeamScore("Red", 1100), new TeamScore("Blue", 0));
     }
 
     @Test

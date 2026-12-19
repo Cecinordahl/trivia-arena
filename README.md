@@ -13,6 +13,7 @@ A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a
 - **Joining** — the lobby shows a code, a QR code and a link. The link opens the join page with the code filled in.
 - **TV view** — the host's lobby has a "Show on TV" link, or choose "Show on TV" on the front page and enter the code. The TV shows the QR code, board, questions and scores without being a player, and phones become controllers while it is connected.
 - **Sounds** — made in code in `frontend/src/sounds.ts`. They play on the TV when one is connected, otherwise on each player's device, and can be muted. With the frontend dev server running, `/sounds.html` plays each one.
+- **Double points** — one hidden square per game, or two with six or more categories, is worth double to whoever picks it. A steal gives the normal points, and it is never a 500.
 - **Bonus question** — when the board is empty, everyone answers one last question at the same time. Everyone who gets it right wins 300 points, and a wrong answer costs nothing. The questions are in `bonus-classic.json` and `bonus-christmas.json`.
 - **Host controls** — during the game the host can pause, skip a question (the answer is shown, nobody gets points), skip a turn and remove players. Removed players can come back only while joining is open.
 - **Ending** — a podium shows the winners, and the host can play again with the same players and settings.

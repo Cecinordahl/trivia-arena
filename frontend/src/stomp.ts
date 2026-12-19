@@ -74,6 +74,8 @@ export type QuestionMessage = {
   primaryTeam: string | null
   paused: boolean
   bonus: boolean
+  /** Only for the primary team, so never true in the steal phase. */
+  doublePoints: boolean
 }
 
 export type ResultsMessage = {

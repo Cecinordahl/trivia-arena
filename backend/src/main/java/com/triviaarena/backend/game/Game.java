@@ -16,6 +16,7 @@ public class Game {
     private final int answerDurationSeconds;
     private final List<String> categories;
     private final Map<BoardCell, Question> questions;
+    private final Set<BoardCell> doubleSquares;
     private GamePhase phase = GamePhase.SELECTION;
     private final List<String> teamOrder;
     private final Map<String, Integer> teamScores = new HashMap<>();
@@ -39,12 +40,14 @@ public class Game {
             int answerDurationSeconds,
             List<String> categories,
             Map<BoardCell, Question> questions,
+            Set<BoardCell> doubleSquares,
             List<Question> bonusQuestions) {
         this.roomCode = roomCode;
         this.teamOrder = teamOrder;
         this.answerDurationSeconds = answerDurationSeconds;
         this.categories = categories;
         this.questions = questions;
+        this.doubleSquares = doubleSquares;
         this.bonusQuestions = bonusQuestions;
         this.pickingTeam = teamOrder.isEmpty() ? null : teamOrder.get(0);
         teamOrder.forEach(team -> teamScores.put(team, 0));
@@ -66,6 +69,11 @@ public class Game {
     /** The question behind each square. */
     public Map<BoardCell, Question> getQuestions() {
         return questions;
+    }
+
+    /** The squares worth double to whoever picks them. Kept secret from the clients until then. */
+    public Set<BoardCell> getDoubleSquares() {
+        return doubleSquares;
     }
 
     /** The bonus questions of this room's games so far. The last one is this game's. */

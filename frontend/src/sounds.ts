@@ -40,6 +40,16 @@ const SOUNDS = {
     { pitch: E5, at: 0.2, length: 0.08 },
     { pitch: A5, at: 0.3, length: 0.22 },
   ],
+  double: [
+    { pitch: C5, at: 0, length: 0.07 },
+    { pitch: G5, at: 0.08, length: 0.07 },
+    { pitch: E5, at: 0.16, length: 0.07 },
+    { pitch: A5, at: 0.24, length: 0.07 },
+    { pitch: G5, at: 0.32, length: 0.07 },
+    { pitch: C6, at: 0.42, length: 0.12 },
+    { pitch: C6, at: 0.58, length: 0.4 },
+    { pitch: E5, at: 0.58, length: 0.4, volume: 0.08 },
+  ],
   bonus: [
     { pitch: C5, at: 0, length: 0.1 },
     { pitch: C5, at: 0.12, length: 0.1 },

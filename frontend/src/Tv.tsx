@@ -1,6 +1,7 @@
 import { useLayoutEffect } from 'react'
 import Board from './Board'
 import BonusIntro from './Bonus'
+import DoublePoints from './DoublePoints'
 import Ending from './Ending'
 import { optionLetter, teamsThatChose } from './helpers'
 import Setup, { type SetupActions } from './Setup'
@@ -50,9 +51,13 @@ function TvQuestion({ question, results, answeredTeams }: TvQuestionProps) {
         <p className={result.won ? 'tv-result winner' : 'tv-result'}>{result.text}</p>
       ) : (
         <>
-          <p className="status-line">
-            {question.bonus ? t.everyoneAnswers : question.stealPhase ? t.steal(primaryTeam) : t.isAnswering(primaryTeam)}
-          </p>
+          {question.doublePoints ? (
+            <DoublePoints question={question} />
+          ) : (
+            <p className="status-line">
+              {question.bonus ? t.everyoneAnswers : question.stealPhase ? t.steal(primaryTeam) : t.isAnswering(primaryTeam)}
+            </p>
+          )}
           <p className={`countdown ${secondsLeft <= 5 ? 'low' : ''}`}>{String(secondsLeft).padStart(2, '0')}s</p>
         </>
       )}

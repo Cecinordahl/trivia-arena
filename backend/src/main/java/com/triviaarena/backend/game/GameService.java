@@ -91,6 +91,7 @@ public class GameService {
                 settings.answerSeconds(),
                 settings.categories(),
                 questionBank.deal(settings.categories(), alreadyPlayed),
+                questionBank.dealDoubles(settings.categories()),
                 bonusQuestions);
         if (!room.isConnected(game.getPickingTeam())) {
             game.setPickingTeam(nextTeam(room, game));
@@ -412,7 +413,7 @@ public class GameService {
     /** Must be called while holding the {@code game} monitor. */
     private void endRound(String code, Room room, Game game, String winningTeam, boolean skipped) {
         if (winningTeam != null) {
-            game.getTeamScores().merge(winningTeam, game.getCurrentQuestion().points(), Integer::sum);
+            game.getTeamScores().merge(winningTeam, pointsToWin(game), Integer::sum);
         }
         game.setPickingTeam(nextTeam(room, game));
         int totalCells = game.getCategories().size() * questionBank.pointValues().size();
@@ -429,6 +430,19 @@ public class GameService {
             game.setPhase(GamePhase.SELECTION);
         }
         broadcastBoard(code, game);
+    }
+
+    /** Double points are only for the team that found the square, so a steal is worth the normal points. */
+    private static boolean isWorthDouble(Game game) {
+        Question question = game.getCurrentQuestion();
+        return game.getPhase() == GamePhase.QUESTION
+                && !game.isStealOpen()
+                && game.getDoubleSquares().contains(new BoardCell(question.category(), question.points()));
+    }
+
+    private static int pointsToWin(Game game) {
+        int points = game.getCurrentQuestion().points();
+        return isWorthDouble(game) ? 2 * points : points;
     }
 
     /**
@@ -489,7 +503,8 @@ public class GameService {
                 game.isStealOpen(),
                 game.getPrimaryTeam(),
                 game.isPaused(),
-                game.getPhase() == GamePhase.BONUS_QUESTION);
+                game.getPhase() == GamePhase.BONUS_QUESTION,
+                isWorthDouble(game));
     }
 
     private void broadcastResults(
@@ -499,7 +514,7 @@ public class GameService {
                 "/topic/rooms/" + code + "/results",
                 new ResultsMessage(
                         question.category(),
-                        question.points(),
+                        pointsToWin(game),
                         question.correctOptionIndex(),
                         question.fact(),
                         winningTeam,

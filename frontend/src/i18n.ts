@@ -149,6 +149,10 @@ const en = {
   nobodyGotIt: 'Nobody got it.',
   questionSkipped: 'The host skipped this question.',
 
+  // Double points
+  doublePoints: 'Double points!',
+  canWin: (team: string, points: number) => `${team} can win ${points}.`,
+
   // Bonus question
   bonusRules: 'One last chance! Everyone answers at once, and everyone who gets it right wins 300 points.',
   bonusGetReady: 'Get ready...',
@@ -325,6 +329,8 @@ const no: Messages = {
   nobodyGotIt: 'Ingen klarte det.',
   questionSkipped: 'Verten hoppet over spørsmålet.',
 
+  doublePoints: 'Dobbel poengsum!',
+  canWin: (team, points) => `${team} kan vinne ${points}.`,
   bonusRules: 'En siste sjanse! Alle svarer samtidig, og alle som svarer riktig får 300 poeng.',
   bonusGetReady: 'Gjør dere klare...',
   everyoneAnswers: 'Alle kan svare!',

@@ -31,6 +31,11 @@ export function useGameSounds(room: ReturnType<typeof useRoom>, enabled: boolean
     if (steal) sound('steal')
   }, [steal])
 
+  const double = question?.doublePoints ? `${question.category} ${question.points}` : null
+  useEffect(() => {
+    if (double) sound('double')
+  }, [double])
+
   useEffect(() => {
     if (!results) return
     if (results.skipped) return
