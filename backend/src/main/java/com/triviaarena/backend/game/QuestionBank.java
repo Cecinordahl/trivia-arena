@@ -6,11 +6,13 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
+import java.util.Random;
 import org.springframework.stereotype.Component;
 
 /** The questions for every {@link Board}. Categories appear in the order they have in the board's file. */
@@ -20,6 +22,7 @@ public class QuestionBank {
     private static final List<Integer> POINT_VALUES = List.of(100, 200, 300, 400, 500);
     private static final int OPTION_COUNT = 4;
 
+    private final Random random = new Random();
     private final List<Question> questions = new ArrayList<>();
     private final Map<Board, List<String>> categories = new EnumMap<>(Board.class);
 
@@ -46,10 +49,27 @@ public class QuestionBank {
         return POINT_VALUES;
     }
 
-    public Optional<Question> find(String category, int points) {
+    /**
+     * Picks one question at random for every square of these categories. Questions in {@code avoid} are only used where
+     * there is nothing else to choose from.
+     */
+    public Map<BoardCell, Question> deal(List<String> categories, Collection<Question> avoid) {
+        Map<BoardCell, Question> dealt = new HashMap<>();
+        for (String category : categories) {
+            for (int points : POINT_VALUES) {
+                List<Question> candidates = questions(category, points);
+                List<Question> fresh = candidates.stream().filter(q -> !avoid.contains(q)).toList();
+                List<Question> pool = fresh.isEmpty() ? candidates : fresh;
+                dealt.put(new BoardCell(category, points), pool.get(random.nextInt(pool.size())));
+            }
+        }
+        return dealt;
+    }
+
+    List<Question> questions(String category, int points) {
         return questions.stream()
                 .filter(q -> q.category().equals(category) && q.points() == points)
-                .findFirst();
+                .toList();
     }
 
     private static List<Question> load(String file) {
@@ -64,10 +84,11 @@ public class QuestionBank {
         List<Integer> points = questions.stream()
                 .filter(q -> q.category().equals(category))
                 .map(Question::points)
+                .distinct()
                 .sorted()
                 .toList();
         if (!points.equals(POINT_VALUES)) {
-            throw new IllegalStateException(category + " needs one question for each of " + POINT_VALUES);
+            throw new IllegalStateException(category + " needs at least one question for each of " + POINT_VALUES);
         }
     }
 

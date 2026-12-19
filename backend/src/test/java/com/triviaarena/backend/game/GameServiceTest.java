@@ -94,7 +94,7 @@ class GameServiceTest {
     void onlyPrimaryTeamMayAnswerDuringPrimaryWindow() {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
-        Question question = questionBank.find("Geography", 100).orElseThrow();
+        Question question = askedIn(room.getCode());
 
         gameService.submitAnswer(room.getCode(), other.getId(), question.correctOptionIndex());
         verify(messagingTemplate, org.mockito.Mockito.never())
@@ -113,7 +113,7 @@ class GameServiceTest {
     void wrongPrimaryAnswerOpensStealWindowAndOtherTeamCanWin() {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
-        Question question = questionBank.find("Geography", 100).orElseThrow();
+        Question question = askedIn(room.getCode());
         int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
 
         gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
@@ -139,7 +139,7 @@ class GameServiceTest {
     void nobodyAnsweringCorrectlyPassesTheTurnOn() {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
-        Question question = questionBank.find("Geography", 100).orElseThrow();
+        Question question = askedIn(room.getCode());
         int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
 
         gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
@@ -157,7 +157,7 @@ class GameServiceTest {
         String topic = "/topic/rooms/" + room.getCode() + "/wrong";
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
-        Question question = questionBank.find("Geography", 100).orElseThrow();
+        Question question = askedIn(room.getCode());
         int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
 
         gameService.endQuestion(room.getCode());
@@ -184,7 +184,7 @@ class GameServiceTest {
     void timeoutDuringStealWindowEndsRoundWithNoWinnerAndIsIdempotent() {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
-        Question question = questionBank.find("Geography", 100).orElseThrow();
+        Question question = askedIn(room.getCode());
         int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
         gameService.submitAnswer(room.getCode(), host.getId(), wrongIndex);
 
@@ -206,7 +206,7 @@ class GameServiceTest {
             for (int points : questionBank.pointValues()) {
                 String picker = (redsTurn ? host : other).getId();
                 gameService.selectQuestion(room.getCode(), picker, category, points);
-                Question question = questionBank.find(category, points).orElseThrow();
+                Question question = askedIn(room.getCode());
                 gameService.submitAnswer(room.getCode(), picker, question.correctOptionIndex());
                 if (redsTurn) {
                     redPoints += points;
@@ -229,7 +229,7 @@ class GameServiceTest {
     void selectingAlreadyUsedCellIsNoOp() {
         gameService.startGame(room.getCode(), host.getId());
         gameService.selectQuestion(room.getCode(), host.getId(), "Geography", 100);
-        Question question = questionBank.find("Geography", 100).orElseThrow();
+        Question question = askedIn(room.getCode());
         gameService.submitAnswer(room.getCode(), host.getId(), question.correctOptionIndex());
 
         gameService.selectQuestion(room.getCode(), other.getId(), "Geography", 100);
@@ -253,7 +253,7 @@ class GameServiceTest {
         for (String category : List.of("Science", "Music")) {
             for (int points : questionBank.pointValues()) {
                 gameService.selectQuestion(solo.getCode(), soloHost.getId(), category, points);
-                Question question = questionBank.find(category, points).orElseThrow();
+                Question question = askedIn(solo.getCode());
                 gameService.submitAnswer(solo.getCode(), soloHost.getId(), question.correctOptionIndex());
             }
         }
@@ -344,7 +344,7 @@ class GameServiceTest {
         if (picker != null) {
             gameService.selectQuestion(code, picker.getId(), "Geography", points);
         }
-        Question question = questionBank.find("Geography", points).orElseThrow();
+        Question question = askedIn(code);
         int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
         gameService.submitAnswer(code, answering.getId(), wrongIndex);
     }
@@ -378,10 +378,43 @@ class GameServiceTest {
         assertThat(solo.getStage()).isEqualTo(LobbyStage.STARTED);
     }
 
+    /** The open question, including the answer that clients aren't told. */
+    private Question askedIn(String code) {
+        QuestionMessage asked = gameService.snapshot(code).orElseThrow().question();
+        return questionBank.questions(asked.category(), asked.points()).stream()
+                .filter(question -> question.en().equals(asked.en()))
+                .findFirst()
+                .orElseThrow();
+    }
+
+    @Test
+    void playingAgainAsksOtherQuestions() {
+        Room solo = roomService.createRoom(new RoomSettings(
+                "Solo", GameMode.SINGLE, true, 0, 0, null, 30, Board.CHRISTMAS, List.of("The Nativity")));
+        String code = solo.getCode();
+        Player ann = roomService.joinRoom(code, "ann", "q-1", "a-key").orElseThrow();
+        gameService.startGame(code, ann.getId());
+        List<Question> first = playWholeBoard(code, ann);
+
+        gameService.playAgain(code, ann.getId());
+        assertThat(playWholeBoard(code, ann)).hasSize(5).doesNotContainAnyElementsOf(first);
+    }
+
+    private List<Question> playWholeBoard(String code, Player player) {
+        return questionBank.pointValues().stream()
+                .map(points -> {
+                    gameService.selectQuestion(code, player.getId(), "The Nativity", points);
+                    Question question = askedIn(code);
+                    gameService.submitAnswer(code, player.getId(), question.correctOptionIndex());
+                    return question;
+                })
+                .toList();
+    }
+
     /** The picker chooses a Geography question; if someone else is to win it, the picker answers wrong first. */
     private void playRound(String code, Player picker, Player winner, int points) {
         gameService.selectQuestion(code, picker.getId(), "Geography", points);
-        Question question = questionBank.find("Geography", points).orElseThrow();
+        Question question = askedIn(code);
         if (picker != winner) {
             int wrongIndex = (question.correctOptionIndex() + 1) % question.en().options().size();
             gameService.submitAnswer(code, picker.getId(), wrongIndex);
@@ -406,7 +439,7 @@ class GameServiceTest {
                 .isEqualTo(new GameSnapshot(lastBoard(), null, List.of()));
 
         gameService.selectQuestion(code, host.getId(), "Geography", 100);
-        Question question = questionBank.find("Geography", 100).orElseThrow();
+        Question question = askedIn(code);
         GameSnapshot answering = gameService.snapshot(code).orElseThrow();
         assertThat(answering.question().en()).isEqualTo(question.en());
         assertThat(answering.question().stealPhase()).isFalse();

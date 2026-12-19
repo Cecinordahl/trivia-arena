@@ -8,7 +8,7 @@ A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a
 - **Board** shows the chosen categories x 5 point values (100–500). Players or teams take turns picking a question, one each, whoever won the last one.
 - **Question round** reveals a multiple-choice question with a countdown timer.
 - **Scoring** — a correct answer awards the team points; a wrong or missed answer opens a steal opportunity for the other team.
-- **Boards** — the host picks the classic board or the Christmas board (11 categories of its own).
+- **Boards** — the host picks the classic board or the Christmas board (11 categories of its own). A square can have several questions; one is picked at random, and "Play again" avoids the ones just played.
 - **Joining** — the lobby shows a code, a QR code and a link. The link opens the join page with the code filled in.
 - **Ending** — a podium shows the winners, and the host can play again with the same players and settings.
 - **Coming back** — the browser remembers its games: a refresh returns to the game, and unfinished games are listed on the front page. Games are kept in memory, so they disappear when the server restarts.

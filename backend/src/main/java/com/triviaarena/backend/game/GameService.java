@@ -8,6 +8,7 @@ import com.triviaarena.backend.room.RoomSettings;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -51,7 +52,10 @@ public class GameService {
         return true;
     }
 
-    /** Host only, once the game is over: start over with the same players, teams and settings. */
+    /**
+     * Host only, once the game is over: start over with the same players, teams and settings, but with other questions
+     * where there are any.
+     */
     public boolean playAgain(String code, String requestingPlayerId) {
         Room room = roomService.getRoom(code).orElse(null);
         if (room == null) {
@@ -71,8 +75,15 @@ public class GameService {
     /** Must be called while holding the room's monitor. */
     private Game newGame(String code, Room room) {
         RoomSettings settings = room.getSettings();
+        Game previous = games.get(code);
+        Collection<Question> alreadyPlayed =
+                previous == null ? List.of() : previous.getQuestions().values();
         Game game = new Game(
-                code, new ArrayList<>(room.competitorNames()), settings.answerSeconds(), settings.categories());
+                code,
+                new ArrayList<>(room.competitorNames()),
+                settings.answerSeconds(),
+                settings.categories(),
+                questionBank.deal(settings.categories(), alreadyPlayed));
         if (!room.isConnected(game.getPickingTeam())) {
             game.setPickingTeam(nextTeam(room, game));
         }
@@ -117,7 +128,7 @@ public class GameService {
             if (!game.getCategories().contains(category) || game.getUsedCells().contains(cell)) {
                 return;
             }
-            Question question = questionBank.find(category, points).orElse(null);
+            Question question = game.getQuestions().get(cell);
             if (question == null) {
                 return;
             }
