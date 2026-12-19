@@ -1,6 +1,8 @@
+import { QRCodeSVG } from 'qrcode.react'
 import { useState } from 'react'
 import type { PlayerView, RoomState, TeamView } from './stomp'
 import { useI18n } from './i18n'
+import { joinLink } from './joinLink'
 import { Avatar, CopyButton } from './ui'
 
 const MAX_PLAYERS = 50
@@ -91,6 +93,27 @@ function StartPanel({ state, onStart }: { state: RoomState; onStart: () => void 
   )
 }
 
+function Invite({ code }: { code: string }) {
+  const { t } = useI18n()
+  const link = joinLink(code)
+  return (
+    <div className="invite">
+      <QRCodeSVG className="qr-code" value={link} size={148} marginSize={4} title={t.qrCode} />
+      <div>
+        <p className="share">
+          {t.shareCode} <span className="room-code">{code}</span>
+          <CopyButton text={code} label={t.copyCode} />
+        </p>
+        <p className="hint">{t.scanToJoin}</p>
+        <p className="join-link">
+          <a href={link}>{link.replace(/^https?:\/\//, '')}</a>
+          <CopyButton text={link} label={t.copyLink} />
+        </p>
+      </div>
+    </div>
+  )
+}
+
 function WaitingStage({ state, me, actions }: SetupProps) {
   const { t } = useI18n()
   const [editingCount, setEditingCount] = useState(false)
@@ -101,10 +124,7 @@ function WaitingStage({ state, me, actions }: SetupProps) {
 
   return (
     <div className="card">
-      <p className="share">
-        {t.shareCode} <span className="room-code">{state.roomCode}</span>
-        <CopyButton text={state.roomCode} />
-      </p>
+      <Invite code={state.roomCode} />
       {isTeams && (
         <p className="progress">
           <span aria-hidden>👥</span> <strong>{playing.length}</strong> {t.of}{' '}

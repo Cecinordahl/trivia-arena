@@ -763,6 +763,41 @@ fieldset.choice legend {
     0 4px 0 var(--gold-dark);
 }
 
+.invite {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.invite p:last-child {
+  margin-bottom: 0;
+}
+
+/* Always dark on white, which phone cameras read best. */
+.qr-code {
+  flex: none;
+  border: 3px solid var(--outline);
+  border-radius: var(--radius);
+}
+
+.join-link {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.join-link a {
+  color: var(--link);
+  font-weight: 700;
+}
+
+.join-link .icon-button {
+  font-size: 1.2rem;
+}
+
 .progress {
   font-size: 1.2rem;
 }
@@ -794,6 +829,10 @@ fieldset.choice legend {
   box-shadow:
     inset 0 -3px 0 var(--row-lo),
     0 3px 0 var(--row-shadow);
+}
+
+.player-list li {
+  flex-wrap: wrap;
 }
 
 .disconnected {

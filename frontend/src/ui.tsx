@@ -82,15 +82,15 @@ export function LanguageSwitch() {
   )
 }
 
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, label }: { text: string; label: string }) {
   const { t } = useI18n()
   const [copied, setCopied] = useState(false)
   return (
     <button
       type="button"
       className="icon-button"
-      aria-label={t.copyCode}
-      title={copied ? t.copied : t.copyCode}
+      aria-label={label}
+      title={copied ? t.copied : label}
       onClick={() => {
         void navigator.clipboard?.writeText(text).then(() => {
           setCopied(true)
