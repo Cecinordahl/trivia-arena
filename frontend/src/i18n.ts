@@ -145,8 +145,17 @@ const en = {
   hostCanPlayAgain: 'The host can start a new game with the same players.',
   correctAnswer: 'Correct answer:',
   won: (team: string, points: number) => `${team} won ${points} points!`,
+  wonEach: (teams: string, points: number) => `${teams} won ${points} points each!`,
   nobodyGotIt: 'Nobody got it.',
   questionSkipped: 'The host skipped this question.',
+
+  // Bonus question
+  bonusRules: 'One last chance! Everyone answers at once, and everyone who gets it right wins 300 points.',
+  bonusGetReady: 'Get ready...',
+  everyoneAnswers: 'Everyone can answer!',
+  answerIsIn: 'Your answer is in!',
+  nobodyAnsweredYet: 'Nobody has answered yet',
+  haveAnswered: (names: string) => `Answered: ${names}`,
 
   // Host controls
   hostControls: 'Host controls',
@@ -169,7 +178,7 @@ const en = {
   waitingForOthers: 'Waiting for the others...',
 
   /** Display names for the server's category identifiers; anything missing is shown as it is. */
-  categories: {} as Record<string, string>,
+  categories: { Bonus: 'Bonus question' } as Record<string, string>,
 }
 
 export type Messages = typeof en
@@ -312,8 +321,16 @@ const no: Messages = {
   hostCanPlayAgain: 'Verten kan starte et nytt spill med de samme spillerne.',
   correctAnswer: 'Riktig svar:',
   won: (team, points) => `${team} fikk ${points} poeng!`,
+  wonEach: (teams, points) => `${teams} fikk ${points} poeng hver!`,
   nobodyGotIt: 'Ingen klarte det.',
   questionSkipped: 'Verten hoppet over spørsmålet.',
+
+  bonusRules: 'En siste sjanse! Alle svarer samtidig, og alle som svarer riktig får 300 poeng.',
+  bonusGetReady: 'Gjør dere klare...',
+  everyoneAnswers: 'Alle kan svare!',
+  answerIsIn: 'Svaret ditt er levert!',
+  nobodyAnsweredYet: 'Ingen har svart ennå',
+  haveAnswered: (names) => `Har svart: ${names}`,
 
   hostControls: 'Vertskontroller',
   pause: 'Pause',
@@ -335,6 +352,7 @@ const no: Messages = {
   waitingForOthers: 'Venter på de andre...',
 
   categories: {
+    Bonus: 'Bonusspørsmål',
     Geography: 'Geografi',
     Science: 'Vitenskap',
     History: 'Historie',

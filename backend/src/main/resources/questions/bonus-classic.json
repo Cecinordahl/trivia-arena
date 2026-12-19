@@ -1,0 +1,58 @@
+[
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "Which planet takes longer to spin around once than to travel around the Sun?", "options": ["Mercury", "Venus", "Mars", "Neptune"]},
+    "no": {"text": "Hvilken planet bruker lengre tid på å snurre én gang rundt seg selv enn på en runde rundt sola?", "options": ["Merkur", "Venus", "Mars", "Neptun"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which two countries share the world's longest border?", "options": ["The USA and Canada", "Russia and Kazakhstan", "Argentina and Chile", "China and Mongolia"]},
+    "no": {"text": "Hvilke to land har verdens lengste grense mot hverandre?", "options": ["USA og Canada", "Russland og Kasakhstan", "Argentina og Chile", "Kina og Mongolia"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "How many small squares are there on a chessboard?", "options": ["36", "49", "64", "81"]},
+    "no": {"text": "Hvor mange små ruter er det på et sjakkbrett?", "options": ["36", "49", "64", "81"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which of these materials is the hardest?", "options": ["Granite", "Steel", "Quartz", "Diamond"]},
+    "no": {"text": "Hvilket av disse materialene er hardest?", "options": ["Granitt", "Stål", "Kvarts", "Diamant"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "What is Scotland's national animal?", "options": ["The lion", "The unicorn", "The stag", "The dragon"]},
+    "no": {"text": "Hva er Skottlands nasjonaldyr?", "options": ["Løven", "Enhjørningen", "Hjorten", "Dragen"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which country sold Alaska to the United States in 1867?", "options": ["Canada", "Great Britain", "Japan", "Russia"]},
+    "no": {"text": "Hvilket land solgte Alaska til USA i 1867?", "options": ["Canada", "Storbritannia", "Japan", "Russland"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "What did the Romans call the city we now know as London?", "options": ["Lutetia", "Eboracum", "Londinium", "Vindobona"]},
+    "no": {"text": "Hva kalte romerne byen vi i dag kjenner som London?", "options": ["Lutetia", "Eboracum", "Londinium", "Vindobona"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which of these is a berry, according to botanists?", "options": ["Banana", "Strawberry", "Raspberry", "Blackberry"]},
+    "no": {"text": "Hvilken av disse er et bær, ifølge botanikere?", "options": ["Banan", "Jordbær", "Bringebær", "Bjørnebær"]}
+  }
+]

@@ -9,4 +9,5 @@ public record BoardMessage(
         String pickingTeam,
         List<TeamScore> scoreboard,
         boolean gameOver,
-        boolean paused) {}
+        boolean paused,
+        boolean bonusNext) {}

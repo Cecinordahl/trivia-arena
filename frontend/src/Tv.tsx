@@ -1,12 +1,14 @@
 import { useLayoutEffect } from 'react'
 import Board from './Board'
+import BonusIntro from './Bonus'
 import Ending from './Ending'
-import { optionLetter } from './helpers'
+import { optionLetter, teamsThatChose } from './helpers'
 import Setup, { type SetupActions } from './Setup'
 import type { QuestionMessage, ResultsMessage } from './stomp'
 import SoundButton from './SoundButton'
 import { useI18n } from './i18n'
-import { categoryIcon, LanguageSwitch, Paused, Title } from './ui'
+import { Avatar, categoryIcon, LanguageSwitch, Paused, Title } from './ui'
+import { useResultText } from './useResultText'
 import { useRoom } from './useRoom'
 import { useSecondsLeft } from './useSecondsLeft'
 import { useGameSounds, useTicks } from './useSounds'
@@ -24,12 +26,20 @@ const NO_ACTIONS: SetupActions = {
   removePlayer: nothing,
 }
 
-function TvQuestion({ question, results }: { question: QuestionMessage; results: ResultsMessage | null }) {
+type TvQuestionProps = {
+  question: QuestionMessage
+  results: ResultsMessage | null
+  /** Who has answered the bonus question. */
+  answeredTeams: string[]
+}
+
+function TvQuestion({ question, results, answeredTeams }: TvQuestionProps) {
   const { language, t, categoryName, teamLabel } = useI18n()
   const secondsLeft = useSecondsLeft(question)
   useTicks(secondsLeft, results === null)
   const { text, options } = question[language]
-  const primaryTeam = teamLabel(question.primaryTeam)
+  const primaryTeam = teamLabel(question.primaryTeam ?? '')
+  const result = useResultText(results)
 
   return (
     <div className="card tv-question">
@@ -37,16 +47,12 @@ function TvQuestion({ question, results }: { question: QuestionMessage; results:
         <span aria-hidden>{categoryIcon(question.category)}</span> {categoryName(question.category)} — {question.points}
       </h2>
       {results ? (
-        <p className={results.winningTeam ? 'tv-result winner' : 'tv-result'}>
-          {results.winningTeam
-            ? `✨ ${t.won(teamLabel(results.winningTeam), results.points)} 🪙`
-            : results.skipped
-              ? t.questionSkipped
-              : t.nobodyGotIt}
-        </p>
+        <p className={result.won ? 'tv-result winner' : 'tv-result'}>{result.text}</p>
       ) : (
         <>
-          <p className="status-line">{question.stealPhase ? t.steal(primaryTeam) : t.isAnswering(primaryTeam)}</p>
+          <p className="status-line">
+            {question.bonus ? t.everyoneAnswers : question.stealPhase ? t.steal(primaryTeam) : t.isAnswering(primaryTeam)}
+          </p>
           <p className={`countdown ${secondsLeft <= 5 ? 'low' : ''}`}>{String(secondsLeft).padStart(2, '0')}s</p>
         </>
       )}
@@ -59,10 +65,26 @@ function TvQuestion({ question, results }: { question: QuestionMessage; results:
               <span className="option-letter">{optionLetter(index)}</span>
               <span>{option}</span>
               {correct && <span role="img" aria-label={t.correctAnswer}>✓</span>}
+              {results && (
+                <span className="chosen-by">
+                  {teamsThatChose(results, index).map((team) => (
+                    <span key={team}>
+                      <Avatar name={teamLabel(team)} size="sm" /> {teamLabel(team)}
+                    </span>
+                  ))}
+                </span>
+              )}
             </li>
           )
         })}
       </ul>
+      {question.bonus && !results && (
+        <p className="tv-answered">
+          {answeredTeams.length === 0
+            ? t.nobodyAnsweredYet
+            : t.haveAnswered(new Intl.ListFormat(language, { type: 'conjunction' }).format(answeredTeams.map(teamLabel)))}
+        </p>
+      )}
     </div>
   )
 }
@@ -71,7 +93,7 @@ function TvQuestion({ question, results }: { question: QuestionMessage; results:
 function Tv({ code, onLeave }: { code: string; onLeave: () => void }) {
   const { t } = useI18n()
   const room = useRoom(code, null)
-  const { roomState, view, board, question, results, paused } = room
+  const { roomState, view, board, question, results, answeredTeams, paused } = room
   useGameSounds(room, true)
 
   // Scales the whole page to the screen.
@@ -104,14 +126,20 @@ function Tv({ code, onLeave }: { code: string; onLeave: () => void }) {
 
       {paused && <Paused />}
 
-      {view === 'board' && board && !paused && (
+      {view === 'board' && board?.bonusNext && !paused && <BonusIntro />}
+
+      {view === 'board' && board && !board.bonusNext && !paused && (
         <div className="card">
           <Board board={board} myTeam={null} onSelect={nothing} />
         </div>
       )}
 
       {(view === 'question' || view === 'results') && question && !paused && (
-        <TvQuestion question={question} results={view === 'results' ? results : null} />
+        <TvQuestion
+          question={question}
+          results={view === 'results' ? results : null}
+          answeredTeams={answeredTeams}
+        />
       )}
 
       {view === 'finished' && board && <Ending scoreboard={board.scoreboard} isHost={false} onPlayAgain={nothing} />}

@@ -5,6 +5,8 @@ import { connectToRoom, type BoardMessage, type QuestionMessage, type ResultsMes
 type View = 'lobby' | 'board' | 'question' | 'results' | 'finished'
 
 const RESULTS_DISPLAY_MS = 4000
+/** Everyone's answers are shown, so there is more to look at. */
+const BONUS_RESULTS_DISPLAY_MS = 8000
 
 /** Follows a game live, as a player or, when the nickname is null, as a shared screen. */
 export function useRoom(code: string, nickname: string | null) {
@@ -14,6 +16,7 @@ export function useRoom(code: string, nickname: string | null) {
   const [question, setQuestion] = useState<QuestionMessage | null>(null)
   const [results, setResults] = useState<ResultsMessage | null>(null)
   const [wrongTeams, setWrongTeams] = useState<string[]>([])
+  const [answeredTeams, setAnsweredTeams] = useState<string[]>([])
   const [removed, setRemoved] = useState(false)
   const clientRef = useRef<Client | null>(null)
   const pendingBoardRef = useRef<BoardMessage | null>(null)
@@ -48,9 +51,12 @@ export function useRoom(code: string, nickname: string | null) {
         showQuestion(q)
         // The steal phase continues the same question, so keep who already got it wrong.
         if (!q.stealPhase) setWrongTeams([])
+        // Likewise when the bonus question continues after a pause.
+        if (!q.bonus) setAnsweredTeams([])
       },
       onSnapshot: (snapshot) => {
         setWrongTeams(snapshot.wrongTeams)
+        setAnsweredTeams(snapshot.answeredTeams)
         if (snapshot.question) {
           setBoard(snapshot.board)
           showQuestion(snapshot.question)
@@ -60,6 +66,7 @@ export function useRoom(code: string, nickname: string | null) {
       onPlayerRemoved: (name) => {
         if (name.toLowerCase() === nickname?.toLowerCase()) setRemoved(true)
       },
+      onAnswered: setAnsweredTeams,
       onResults: (r) => {
         setResults(r)
         setView('results')
@@ -70,7 +77,7 @@ export function useRoom(code: string, nickname: string | null) {
             setBoard(nextBoard)
             setView(nextBoard.gameOver ? 'finished' : 'board')
           }
-        }, RESULTS_DISPLAY_MS)
+        }, r.bonus ? BONUS_RESULTS_DISPLAY_MS : RESULTS_DISPLAY_MS)
       },
     })
     clientRef.current = client
@@ -82,5 +89,5 @@ export function useRoom(code: string, nickname: string | null) {
 
   const paused = (view === 'question' && question?.paused) || (view === 'board' && board?.paused) || false
 
-  return { roomState, view, board, question, results, wrongTeams, paused, removed, clientRef }
+  return { roomState, view, board, question, results, wrongTeams, answeredTeams, paused, removed, clientRef }
 }

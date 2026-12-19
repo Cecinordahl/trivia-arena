@@ -40,6 +40,15 @@ const SOUNDS = {
     { pitch: E5, at: 0.2, length: 0.08 },
     { pitch: A5, at: 0.3, length: 0.22 },
   ],
+  bonus: [
+    { pitch: C5, at: 0, length: 0.1 },
+    { pitch: C5, at: 0.12, length: 0.1 },
+    { pitch: E5, at: 0.24, length: 0.1 },
+    { pitch: E5, at: 0.36, length: 0.1 },
+    { pitch: G5, at: 0.48, length: 0.1 },
+    { pitch: G5, at: 0.6, length: 0.1 },
+    { pitch: C5, slideTo: C6, at: 0.75, length: 0.6 },
+  ],
   fanfare: [
     { pitch: G4, at: 0, length: 0.12 },
     { pitch: G4, at: 0.15, length: 0.12 },

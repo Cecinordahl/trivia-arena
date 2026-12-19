@@ -1,7 +1,9 @@
 package com.triviaarena.backend.game;
 
 import java.util.List;
+import java.util.Map;
 
+/** The answers are for the bonus question only: the option each team chose. */
 public record ResultsMessage(
         String category,
         int points,
@@ -9,4 +11,6 @@ public record ResultsMessage(
         String winningTeam,
         boolean skipped,
         List<TeamScore> scoreboard,
-        boolean gameOver) {}
+        boolean gameOver,
+        boolean bonus,
+        Map<String, Integer> answers) {}

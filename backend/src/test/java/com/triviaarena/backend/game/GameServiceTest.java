@@ -16,6 +16,8 @@ import com.triviaarena.backend.room.RoomService;
 import com.triviaarena.backend.room.RoomSettings;
 import com.triviaarena.backend.room.TeamAssignment;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -217,6 +219,14 @@ class GameServiceTest {
             }
         }
 
+        assertThat(lastBoard().gameOver()).isFalse();
+        assertThat(lastBoard().bonusNext()).isTrue();
+        gameService.endQuestion(room.getCode());
+        Question bonus = askedIn(room.getCode());
+        gameService.submitAnswer(room.getCode(), other.getId(), bonus.correctOptionIndex());
+        bluePoints += 300;
+        gameService.submitAnswer(room.getCode(), host.getId(), (bonus.correctOptionIndex() + 1) % 4);
+
         BoardMessage board = lastBoard();
         assertThat(board.gameOver()).isTrue();
         assertThat(room.getStage()).isEqualTo(LobbyStage.FINISHED);
@@ -265,8 +275,8 @@ class GameServiceTest {
         verify(messagingTemplate, times(11)).convertAndSend(eq(topic + "/board"), boards.capture());
         BoardMessage last = (BoardMessage) boards.getValue();
         assertThat(last.categories()).containsExactly("Science", "Music");
-        assertThat(last.gameOver()).isTrue();
-        assertThat(((BoardMessage) boards.getAllValues().get(9)).gameOver()).isFalse();
+        assertThat(last.bonusNext()).isTrue();
+        assertThat(((BoardMessage) boards.getAllValues().get(9)).bonusNext()).isFalse();
     }
 
     @Test
@@ -364,6 +374,8 @@ class GameServiceTest {
             playRound(code, picker, ben, points);
             picker = picker == ann ? ben : ann;
         }
+        assertThat(gameService.playAgain(code, ann.getId())).isFalse();
+        gameService.skipQuestion(code, ann.getId());
         assertThat(solo.getStage()).isEqualTo(LobbyStage.FINISHED);
         assertThat(gameService.playAgain(code, ben.getId())).isFalse();
 
@@ -381,7 +393,9 @@ class GameServiceTest {
     /** The open question, including the answer that clients aren't told. */
     private Question askedIn(String code) {
         QuestionMessage asked = gameService.snapshot(code).orElseThrow().question();
-        return questionBank.questions(asked.category(), asked.points()).stream()
+        return Stream.concat(
+                        questionBank.questions(asked.category(), asked.points()).stream(),
+                        Stream.of(Board.values()).flatMap(board -> questionBank.bonusQuestions(board).stream()))
                 .filter(question -> question.en().equals(asked.en()))
                 .findFirst()
                 .orElseThrow();
@@ -395,9 +409,14 @@ class GameServiceTest {
         Player ann = roomService.joinRoom(code, "ann", "q-1", "a-key").orElseThrow();
         gameService.startGame(code, ann.getId());
         List<Question> first = playWholeBoard(code, ann);
+        gameService.endQuestion(code);
+        Question firstBonus = askedIn(code);
+        gameService.submitAnswer(code, ann.getId(), 0);
 
         gameService.playAgain(code, ann.getId());
         assertThat(playWholeBoard(code, ann)).hasSize(5).doesNotContainAnyElementsOf(first);
+        gameService.endQuestion(code);
+        assertThat(askedIn(code)).isNotEqualTo(firstBonus);
     }
 
     private List<Question> playWholeBoard(String code, Player player) {
@@ -436,7 +455,7 @@ class GameServiceTest {
 
         gameService.startGame(code, host.getId());
         assertThat(gameService.snapshot(code).orElseThrow())
-                .isEqualTo(new GameSnapshot(lastBoard(), null, List.of()));
+                .isEqualTo(new GameSnapshot(lastBoard(), null, List.of(), List.of()));
 
         gameService.selectQuestion(code, host.getId(), "Geography", 100);
         Question question = askedIn(code);
@@ -568,5 +587,61 @@ class GameServiceTest {
 
         // The last player has to stay
         assertThat(gameService.removePlayer(code, quizmaster.getId(), cat.getId())).isEmpty();
+    }
+
+    @Test
+    void everyoneAnswersTheBonusQuestionOnceAndKeepsItSecretUntilTheEnd() {
+        Room single = roomService.createRoom(new RoomSettings(
+                "Solo", GameMode.SINGLE, true, 0, 0, null, 30, Board.CLASSIC, List.of("Geography")));
+        String code = single.getCode();
+        Player ann = roomService.joinRoom(code, "ann", "b-1", "k-1").orElseThrow();
+        Player ben = roomService.joinRoom(code, "ben", "b-2", "k-2").orElseThrow();
+        Player cat = roomService.joinRoom(code, "cat", "b-3", "k-3").orElseThrow();
+        gameService.startGame(code, ann.getId());
+        questionBank.pointValues().forEach(points -> {
+            String picker = gameService.snapshot(code).orElseThrow().board().pickingTeam();
+            Player player = Stream.of(ann, ben, cat)
+                    .filter(p -> p.getNickname().equals(picker))
+                    .findFirst()
+                    .orElseThrow();
+            gameService.selectQuestion(code, player.getId(), "Geography", points);
+            gameService.skipQuestion(code, ann.getId());
+        });
+
+        // The intro can be paused like everything else
+        gameService.setPaused(code, ann.getId(), true);
+        gameService.endQuestion(code);
+        assertThat(gameService.snapshot(code).orElseThrow().question()).isNull();
+        gameService.setPaused(code, ann.getId(), false);
+        gameService.endQuestion(code);
+
+        Question bonus = askedIn(code);
+        int right = bonus.correctOptionIndex();
+        int wrong = (right + 1) % 4;
+        gameService.submitAnswer(code, cat.getId(), wrong);
+        gameService.submitAnswer(code, cat.getId(), right);
+        GameSnapshot waiting = gameService.snapshot(code).orElseThrow();
+        assertThat(waiting.question().bonus()).isTrue();
+        assertThat(waiting.question().points()).isEqualTo(300);
+        assertThat(waiting.answeredTeams()).containsExactly("cat");
+        assertThat(waiting.wrongTeams()).isEmpty();
+        verify(messagingTemplate, org.mockito.Mockito.never())
+                .convertAndSend(eq("/topic/rooms/" + code + "/wrong"), any(Object.class));
+
+        gameService.submitAnswer(code, ann.getId(), right);
+        // Nobody waits for someone who has left.
+        roomService.handleDisconnect("b-3");
+        gameService.submitAnswer(code, ben.getId(), right);
+
+        ArgumentCaptor<Object> captor = ArgumentCaptor.forClass(Object.class);
+        verify(messagingTemplate, org.mockito.Mockito.atLeastOnce())
+                .convertAndSend(eq("/topic/rooms/" + code + "/results"), captor.capture());
+        ResultsMessage results = (ResultsMessage) captor.getValue();
+        assertThat(results.bonus()).isTrue();
+        assertThat(results.answers()).isEqualTo(Map.of("ann", right, "ben", right, "cat", wrong));
+        BoardMessage board = gameService.snapshot(code).orElseThrow().board();
+        assertThat(board.gameOver()).isTrue();
+        assertThat(board.scoreboard())
+                .containsExactly(new TeamScore("ann", 300), new TeamScore("ben", 300), new TeamScore("cat", 0));
     }
 }

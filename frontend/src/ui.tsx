@@ -2,7 +2,10 @@ import { useState, type ReactNode } from 'react'
 import type { PlayerView } from './stomp'
 import { useI18n, type Language } from './i18n'
 
+export const BONUS_CATEGORY = 'Bonus'
+
 const CATEGORY_ICONS: Record<string, string> = {
+  [BONUS_CATEGORY]: '⭐',
   Geography: '🌍',
   Science: '🔬',
   History: '🏛️',

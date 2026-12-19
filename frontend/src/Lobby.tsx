@@ -16,6 +16,7 @@ import {
 } from './stomp'
 import type { Client } from '@stomp/stompjs'
 import Board from './Board'
+import BonusIntro from './Bonus'
 import { ControllerBoard, MyScore } from './Controller'
 import Ending from './Ending'
 import HostControls from './HostControls'
@@ -38,7 +39,7 @@ type LobbyProps = {
 function Lobby({ code, nickname, onLeave, onRemoved }: LobbyProps) {
   const { t, teamLabel } = useI18n()
   const room = useRoom(code, nickname)
-  const { roomState, view, board, question, results, wrongTeams, paused, removed, clientRef } = room
+  const { roomState, view, board, question, results, wrongTeams, answeredTeams, paused, removed, clientRef } = room
   // A way out if the TV is hard to see, or went to sleep without telling the server.
   const [showAll, setShowAll] = useState(false)
 
@@ -53,6 +54,7 @@ function Lobby({ code, nickname, onLeave, onRemoved }: LobbyProps) {
   const controller = hasScreen && !showAll
   useGameSounds(room, !hasScreen)
   const playing = view === 'board' || view === 'question' || view === 'results'
+  const bonusNext = view === 'board' && (board?.bonusNext ?? false)
   const scoreboard = (view === 'results' ? results : board)?.scoreboard
 
   function withClient(action: (client: Client) => void) {
@@ -101,7 +103,9 @@ function Lobby({ code, nickname, onLeave, onRemoved }: LobbyProps) {
 
       {paused && <Paused />}
 
-      {view === 'board' && board && !paused && (
+      {bonusNext && !paused && <BonusIntro />}
+
+      {view === 'board' && board && !bonusNext && !paused && (
         <div className="card">
           {controller ? (
             <ControllerBoard board={board} myTeam={myTeam} onSelect={handleSelect} />
@@ -118,6 +122,7 @@ function Lobby({ code, nickname, onLeave, onRemoved }: LobbyProps) {
             results={view === 'results' ? results : null}
             myTeam={myTeam}
             answeredWrong={myTeam !== null && wrongTeams.includes(myTeam)}
+            answeredBonus={myTeam !== null && answeredTeams.includes(myTeam)}
             controller={controller}
             sound={!hasScreen}
             onAnswer={handleAnswer}
@@ -138,8 +143,8 @@ function Lobby({ code, nickname, onLeave, onRemoved }: LobbyProps) {
       {me?.isHost && roomState && view !== 'lobby' && (
         <HostControls
           players={roomState.players}
-          pickingTeam={view === 'board' ? (board?.pickingTeam ?? null) : null}
-          questionOpen={view === 'question'}
+          pickingTeam={view === 'board' && !bonusNext ? (board?.pickingTeam ?? null) : null}
+          questionOpen={view === 'question' || bonusNext}
           paused={paused}
           onPause={(next) => withClient((c) => setPaused(c, code, next))}
           onSkipTurn={(team) => withClient((c) => skipTurn(c, code, team))}

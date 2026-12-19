@@ -4,6 +4,7 @@ import { useI18n } from './i18n'
 import { LookAtTv } from './Controller'
 import { optionLetter } from './helpers'
 import { categoryIcon } from './ui'
+import { useResultText } from './useResultText'
 import { useSecondsLeft } from './useSecondsLeft'
 import { useTicks } from './useSounds'
 
@@ -13,6 +14,8 @@ type QuestionRoundProps = {
   myTeam: string | null
   /** My team has already answered this question incorrectly. */
   answeredWrong: boolean
+  /** My team has answered the bonus question. */
+  answeredBonus: boolean
   /** A TV shows the question and the countdown, so only show what is needed to answer. */
   controller: boolean
   /** This device plays the game's sounds. */
@@ -20,10 +23,11 @@ type QuestionRoundProps = {
   onAnswer: (optionIndex: number) => void
 }
 
-function QuestionRound({ question, results, myTeam, answeredWrong, controller, sound, onAnswer }: QuestionRoundProps) {
+function QuestionRound({ question, results, myTeam, answeredWrong, answeredBonus, controller, sound, onAnswer }: QuestionRoundProps) {
   const { language, t, categoryName, teamLabel } = useI18n()
   const { text, options } = question[language]
-  const primaryTeam = teamLabel(question.primaryTeam)
+  const primaryTeam = teamLabel(question.primaryTeam ?? '')
+  const result = useResultText(results)
   const [selected, setSelected] = useState<number | null>(null)
   const secondsLeft = useSecondsLeft(question)
   useTicks(secondsLeft, sound && results === null)
@@ -35,7 +39,11 @@ function QuestionRound({ question, results, myTeam, answeredWrong, controller, s
   const canAnswer =
     myTeam !== null &&
     !answeredWrong &&
-    (question.stealPhase ? myTeam !== question.primaryTeam : myTeam === question.primaryTeam)
+    (question.bonus
+      ? !answeredBonus
+      : question.stealPhase
+        ? myTeam !== question.primaryTeam
+        : myTeam === question.primaryTeam)
 
   // My team had its chance: it answered wrong, or ran out of time and the steal phase opened.
   const missed = answeredWrong || (question.stealPhase && myTeam === question.primaryTeam)
@@ -60,18 +68,16 @@ function QuestionRound({ question, results, myTeam, answeredWrong, controller, s
           <p>
             {t.correctAnswer} <strong>{options[results.correctOptionIndex]}</strong> <span className="check">✓</span>
           </p>
-          {results.winningTeam ? (
-            <p className="winner">✨ {t.won(teamLabel(results.winningTeam), results.points)} 🪙</p>
-          ) : (
-            <p className="no-winner">{results.skipped ? t.questionSkipped : t.nobodyGotIt}</p>
-          )}
+          <p className={result.won ? 'winner' : 'no-winner'}>{result.text}</p>
         </div>
       ) : (
         <>
           <p className="status-line">
-            {question.stealPhase
-              ? t.steal(primaryTeam)
-              : controller && canAnswer
+            {question.bonus
+              ? t.everyoneAnswers
+              : question.stealPhase
+                ? t.steal(primaryTeam)
+                : controller && canAnswer
                 ? t.yourTurnToAnswer
                 : t.isAnswering(primaryTeam)}
           </p>
@@ -99,7 +105,13 @@ function QuestionRound({ question, results, myTeam, answeredWrong, controller, s
               ))}
             </ul>
           )}
-          {missed ? (
+          {question.bonus ? (
+            answeredBonus && (
+              <p className="missed-note" role="status">
+                <strong>👍 {t.answerIsIn}</strong> {t.waitingForOthers}
+              </p>
+            )
+          ) : missed ? (
             <p className="missed-note" role="status">
               <strong>{answeredWrong ? `🤔 ${t.notQuiteRight}` : `⏰ ${t.timesUp}`}</strong> {t.anyoneElse}
             </p>

@@ -24,6 +24,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class GameService {
 
+    /** Starts with the result of the last square, which clients show for 4 seconds. */
+    private static final Duration BONUS_INTRO = Duration.ofSeconds(9);
+
     private final RoomService roomService;
     private final QuestionBank questionBank;
     private final SimpMessagingTemplate messagingTemplate;
@@ -79,12 +82,16 @@ public class GameService {
         Game previous = games.get(code);
         Collection<Question> alreadyPlayed =
                 previous == null ? List.of() : previous.getQuestions().values();
+        List<Question> bonusQuestions =
+                new ArrayList<>(previous == null ? List.of() : previous.getBonusQuestions());
+        bonusQuestions.add(questionBank.dealBonus(settings.board(), bonusQuestions));
         Game game = new Game(
                 code,
                 new ArrayList<>(room.competitorNames()),
                 settings.answerSeconds(),
                 settings.categories(),
-                questionBank.deal(settings.categories(), alreadyPlayed));
+                questionBank.deal(settings.categories(), alreadyPlayed),
+                bonusQuestions);
         if (!room.isConnected(game.getPickingTeam())) {
             game.setPickingTeam(nextTeam(room, game));
         }
@@ -100,11 +107,11 @@ public class GameService {
             return Optional.empty();
         }
         synchronized (game) {
-            if (game.getPhase() != GamePhase.QUESTION) {
-                return Optional.of(new GameSnapshot(boardMessage(game), null, List.of()));
-            }
             return Optional.of(new GameSnapshot(
-                    boardMessage(game), questionMessage(game), List.copyOf(game.getAttemptedTeams())));
+                    boardMessage(game),
+                    isQuestionOpen(game) ? questionMessage(game) : null,
+                    game.getPhase() == GamePhase.QUESTION ? List.copyOf(game.getAttemptedTeams()) : List.of(),
+                    List.copyOf(game.getBonusAnswers().keySet())));
         }
     }
 
@@ -118,20 +125,20 @@ public class GameService {
             if (game.isPaused() == paused || game.getPhase() == GamePhase.FINISHED) {
                 return;
             }
-            boolean questionOpen = game.getPhase() == GamePhase.QUESTION;
+            boolean timerRuns = isQuestionOpen(game) || game.getPhase() == GamePhase.BONUS_INTRO;
             if (paused) {
-                if (questionOpen) {
+                if (timerRuns) {
                     cancelTimeout(game);
                     game.setTimeLeftWhenPaused(timeLeft(game));
                 }
                 game.setPaused(true);
             } else {
                 game.setPaused(false);
-                if (questionOpen) {
+                if (timerRuns) {
                     startTimer(code, game, game.getTimeLeftWhenPaused());
                 }
             }
-            if (questionOpen) {
+            if (isQuestionOpen(game)) {
                 broadcastQuestion(code, game);
             } else {
                 broadcastBoard(code, game);
@@ -146,11 +153,25 @@ public class GameService {
             return;
         }
         synchronized (game) {
-            if (game.getPhase() != GamePhase.QUESTION || game.isPaused()) {
+            if (game.isPaused()) {
                 return;
             }
-            cancelTimeout(game);
-            endRound(code, roomService.getRoom(code).orElseThrow(), game, null, true);
+            Room room = roomService.getRoom(code).orElseThrow();
+            switch (game.getPhase()) {
+                case QUESTION -> {
+                    cancelTimeout(game);
+                    endRound(code, room, game, null, true);
+                }
+                case BONUS_INTRO -> {
+                    cancelTimeout(game);
+                    finish(code, room, game);
+                }
+                case BONUS_QUESTION -> {
+                    game.getBonusAnswers().clear();
+                    endBonus(code, room, game, true);
+                }
+                case SELECTION, FINISHED -> {}
+            }
         }
     }
 
@@ -189,6 +210,7 @@ public class GameService {
         }
         if (room.getSettings().mode() == GameMode.SINGLE) {
             game.getWithdrawnTeams().add(team);
+            game.getBonusAnswers().remove(team);
         }
         boolean teamIsGone = !room.isConnected(team);
         if (game.getPhase() == GamePhase.SELECTION) {
@@ -196,6 +218,10 @@ public class GameService {
                 game.setPickingTeam(nextTeam(room, game));
             }
             broadcastBoard(code, game);
+        } else if (game.getPhase() == GamePhase.BONUS_INTRO) {
+            broadcastBoard(code, game);
+        } else if (game.getPhase() == GamePhase.BONUS_QUESTION) {
+            endBonusIfEveryoneHasAnswered(code, room, game);
         } else if (teamIsGone && (game.isStealOpen() || team.equals(game.getPrimaryTeam()))) {
             handleWrongAttempt(code, room, game);
         }
@@ -255,6 +281,10 @@ public class GameService {
             return;
         }
         synchronized (game) {
+            if (game.getPhase() == GamePhase.BONUS_QUESTION) {
+                submitBonusAnswer(code, room, game, team, optionIndex);
+                return;
+            }
             if (game.getPhase() != GamePhase.QUESTION
                     || game.isPaused()
                     || game.getAttemptedTeams().contains(team)) {
@@ -284,15 +314,74 @@ public class GameService {
             return;
         }
         synchronized (game) {
-            if (game.getPhase() != GamePhase.QUESTION || game.isPaused()) {
+            if (game.isPaused()) {
                 return;
             }
-            if (!game.isStealOpen()) {
-                handleWrongAttempt(code, room, game);
-            } else {
-                resolveRound(code, room, game, null);
+            switch (game.getPhase()) {
+                case QUESTION -> {
+                    if (!game.isStealOpen()) {
+                        handleWrongAttempt(code, room, game);
+                    } else {
+                        resolveRound(code, room, game, null);
+                    }
+                }
+                case BONUS_INTRO -> openBonus(code, game);
+                case BONUS_QUESTION -> endBonus(code, room, game, false);
+                case SELECTION, FINISHED -> {}
             }
         }
+    }
+
+    /** Must be called while holding the {@code game} monitor. */
+    private void openBonus(String code, Game game) {
+        game.setCurrentQuestion(game.getBonusQuestions().getLast());
+        game.setPrimaryTeam(null);
+        game.setStealOpen(false);
+        game.setPhase(GamePhase.BONUS_QUESTION);
+        openAnswerWindow(code, game);
+    }
+
+    /** A team's first answer counts. Nobody is told who was right until the end. */
+    private void submitBonusAnswer(String code, Room room, Game game, String team, int optionIndex) {
+        if (game.isPaused() || game.getBonusAnswers().putIfAbsent(team, optionIndex) != null) {
+            return;
+        }
+        messagingTemplate.convertAndSend(
+                "/topic/rooms/" + code + "/answered",
+                new AnsweredMessage(List.copyOf(game.getBonusAnswers().keySet())));
+        endBonusIfEveryoneHasAnswered(code, room, game);
+    }
+
+    /** Must be called while holding the {@code game} monitor. */
+    private void endBonusIfEveryoneHasAnswered(String code, Room room, Game game) {
+        boolean waitingForSomeone = game.getTeamOrder().stream()
+                .anyMatch(team -> !game.getBonusAnswers().containsKey(team) && room.isConnected(team));
+        if (!waitingForSomeone) {
+            endBonus(code, room, game, false);
+        }
+    }
+
+    /** Everyone who was right gets the points. Must be called while holding the {@code game} monitor. */
+    private void endBonus(String code, Room room, Game game, boolean skipped) {
+        cancelTimeout(game);
+        Question question = game.getCurrentQuestion();
+        game.getBonusAnswers().forEach((team, optionIndex) -> {
+            if (optionIndex == question.correctOptionIndex()) {
+                game.getTeamScores().merge(team, question.points(), Integer::sum);
+            }
+        });
+        broadcastResults(code, game, null, skipped, true);
+        finish(code, room, game);
+    }
+
+    private void finish(String code, Room room, Game game) {
+        game.setPhase(GamePhase.FINISHED);
+        room.setStage(LobbyStage.FINISHED);
+        broadcastBoard(code, game);
+    }
+
+    private static boolean isQuestionOpen(Game game) {
+        return game.getPhase() == GamePhase.QUESTION || game.getPhase() == GamePhase.BONUS_QUESTION;
     }
 
     /**
@@ -327,11 +416,17 @@ public class GameService {
         }
         game.setPickingTeam(nextTeam(room, game));
         int totalCells = game.getCategories().size() * questionBank.pointValues().size();
-        boolean finished = game.getUsedCells().size() >= totalCells;
-        broadcastResults(code, game, winningTeam, skipped, finished);
-        game.setPhase(finished ? GamePhase.FINISHED : GamePhase.SELECTION);
-        if (finished) {
-            room.setStage(LobbyStage.FINISHED);
+        boolean boardIsEmpty = game.getUsedCells().size() >= totalCells;
+        broadcastResults(code, game, winningTeam, skipped, false);
+        if (boardIsEmpty) {
+            game.setPhase(GamePhase.BONUS_INTRO);
+            if (game.isPaused()) {
+                game.setTimeLeftWhenPaused(BONUS_INTRO);
+            } else {
+                startTimer(code, game, BONUS_INTRO);
+            }
+        } else {
+            game.setPhase(GamePhase.SELECTION);
         }
         broadcastBoard(code, game);
     }
@@ -393,7 +488,8 @@ public class GameService {
                 (int) Math.ceilDiv(timeLeft(game).toMillis(), 1000),
                 game.isStealOpen(),
                 game.getPrimaryTeam(),
-                game.isPaused());
+                game.isPaused(),
+                game.getPhase() == GamePhase.BONUS_QUESTION);
     }
 
     private void broadcastResults(
@@ -408,7 +504,9 @@ public class GameService {
                         winningTeam,
                         skipped,
                         scoreboard(game),
-                        finished));
+                        finished,
+                        game.getPhase() == GamePhase.BONUS_QUESTION,
+                        Map.copyOf(game.getBonusAnswers())));
     }
 
     private void broadcastBoard(String code, Game game) {
@@ -423,7 +521,8 @@ public class GameService {
                 game.getPickingTeam(),
                 scoreboard(game),
                 game.getPhase() == GamePhase.FINISHED,
-                game.isPaused());
+                game.isPaused(),
+                game.getPhase() == GamePhase.BONUS_INTRO);
     }
 
     private List<TeamScore> scoreboard(Game game) {

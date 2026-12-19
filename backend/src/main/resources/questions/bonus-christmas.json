@@ -1,0 +1,58 @@
+[
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "Where does the X in 'Xmas' come from?", "options": ["A kiss", "The Roman numeral ten", "The Greek letter chi", "A crossed-out word"]},
+    "no": {"text": "Hvor kommer X-en i det engelske ordet «Xmas» fra?", "options": ["Et kyss", "Romertallet ti", "Den greske bokstaven khi", "Et overstrøket ord"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which plant are people supposed to kiss under at Christmas?", "options": ["Mistletoe", "Holly", "Ivy", "Spruce"]},
+    "no": {"text": "Hvilken plante skal man ifølge tradisjonen kysse under i jula?", "options": ["Misteltein", "Kristtorn", "Eføy", "Gran"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "Which country does the poinsettia originally come from?", "options": ["China", "Mexico", "South Africa", "Egypt"]},
+    "no": {"text": "Hvilket land kommer planten julestjerne opprinnelig fra?", "options": ["Kina", "Mexico", "Sør-Afrika", "Egypt"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "How many gifts are given in total in 'The Twelve Days of Christmas', counting every day's gifts?", "options": ["12", "78", "144", "364"]},
+    "no": {"text": "Hvor mange gaver blir det til sammen i sangen «The Twelve Days of Christmas», når man teller gavene for hver dag?", "options": ["12", "78", "144", "364"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "In which ocean is Christmas Island?", "options": ["The Atlantic", "The Pacific", "The Indian Ocean", "The Arctic Ocean"]},
+    "no": {"text": "I hvilket hav ligger Christmas Island (Christmasøya)?", "options": ["Atlanterhavet", "Stillehavet", "Det indiske hav", "Polhavet"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "On which date is Boxing Day in Britain?", "options": ["December 24", "December 26", "December 31", "January 6"]},
+    "no": {"text": "På hvilken dato er «Boxing Day» i Storbritannia?", "options": ["24. desember", "26. desember", "31. desember", "6. januar"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "The word 'Advent' comes from Latin. What does it mean?", "options": ["Arrival", "Candle", "Winter", "Gift"]},
+    "no": {"text": "Ordet «advent» kommer fra latin. Hva betyr det?", "options": ["Ankomst", "Lys", "Vinter", "Gave"]}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which country dropped Christmas Day as a public holiday in 1969 and brought it back in the late 1990s?", "options": ["Poland", "Mexico", "The Philippines", "Cuba"]},
+    "no": {"text": "Hvilket land fjernet 1. juledag som fridag i 1969 og innførte den igjen på slutten av 1990-tallet?", "options": ["Polen", "Mexico", "Filippinene", "Cuba"]}
+  }
+]

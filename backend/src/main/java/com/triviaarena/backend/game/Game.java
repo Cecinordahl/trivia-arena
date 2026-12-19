@@ -4,6 +4,7 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -28,6 +29,8 @@ public class Game {
     private volatile ScheduledFuture<?> timeoutFuture;
     private boolean paused;
     private Duration timeLeftWhenPaused = Duration.ZERO;
+    private final List<Question> bonusQuestions;
+    private final Map<String, Integer> bonusAnswers = new LinkedHashMap<>();
     private final Set<String> withdrawnTeams = new HashSet<>();
 
     public Game(
@@ -35,12 +38,14 @@ public class Game {
             List<String> teamOrder,
             int answerDurationSeconds,
             List<String> categories,
-            Map<BoardCell, Question> questions) {
+            Map<BoardCell, Question> questions,
+            List<Question> bonusQuestions) {
         this.roomCode = roomCode;
         this.teamOrder = teamOrder;
         this.answerDurationSeconds = answerDurationSeconds;
         this.categories = categories;
         this.questions = questions;
+        this.bonusQuestions = bonusQuestions;
         this.pickingTeam = teamOrder.isEmpty() ? null : teamOrder.get(0);
         teamOrder.forEach(team -> teamScores.put(team, 0));
     }
@@ -61,6 +66,16 @@ public class Game {
     /** The question behind each square. */
     public Map<BoardCell, Question> getQuestions() {
         return questions;
+    }
+
+    /** The bonus questions of this room's games so far. The last one is this game's. */
+    public List<Question> getBonusQuestions() {
+        return bonusQuestions;
+    }
+
+    /** The option each team has chosen for the bonus question, in the order they answered. */
+    public Map<String, Integer> getBonusAnswers() {
+        return bonusAnswers;
     }
 
     public GamePhase getPhase() {

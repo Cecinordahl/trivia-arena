@@ -1698,3 +1698,37 @@ button.small {
 .tv-options li.incorrect {
   opacity: 0.45;
 }
+
+.chosen-by {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.3rem 0.8rem;
+  margin-left: auto;
+  font-size: 1.1rem;
+}
+
+.tv-answered {
+  margin: 1.5rem 0 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+/* ---------- Bonus question ---------- */
+
+.bonus-intro {
+  text-align: center;
+}
+
+.bonus-icon {
+  margin: 0;
+  font-size: 4rem;
+  line-height: 1.2;
+}
+
+.bonus-rules {
+  max-width: 32rem;
+  margin: 0 auto 0.75rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+}

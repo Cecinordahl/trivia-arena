@@ -54,6 +54,8 @@ export type BoardMessage = {
   scoreboard: TeamScore[]
   gameOver: boolean
   paused: boolean
+  /** The board is empty, and the bonus question is about to open. */
+  bonusNext: boolean
 }
 
 export type QuestionText = {
@@ -68,8 +70,10 @@ export type QuestionMessage = {
   no: QuestionText
   durationSeconds: number
   stealPhase: boolean
-  primaryTeam: string
+  /** Null for the bonus question, which everyone answers at once. */
+  primaryTeam: string | null
   paused: boolean
+  bonus: boolean
 }
 
 export type ResultsMessage = {
@@ -81,6 +85,9 @@ export type ResultsMessage = {
   skipped: boolean
   scoreboard: TeamScore[]
   gameOver: boolean
+  bonus: boolean
+  /** The option each team chose. Only for the bonus question. */
+  answers: Record<string, number>
 }
 
 export type WrongAnswerMessage = {
@@ -92,6 +99,8 @@ export type GameSnapshot = {
   board: BoardMessage
   question: QuestionMessage | null
   wrongTeams: string[]
+  /** Who has answered the bonus question. */
+  answeredTeams: string[]
 }
 
 type RoomCallbacks = {
@@ -99,6 +108,7 @@ type RoomCallbacks = {
   onBoard: (board: BoardMessage) => void
   onQuestion: (question: QuestionMessage) => void
   onWrongAnswer: (wrong: WrongAnswerMessage) => void
+  onAnswered: (teamNames: string[]) => void
   onResults: (results: ResultsMessage) => void
   onPlayerRemoved: (nickname: string) => void
   /** Sent on every (re)connect once the game has started, to catch up on anything missed. */
@@ -127,6 +137,9 @@ export function connectToRoom(code: string, nickname: string | null, callbacks: 
       })
       client.subscribe(`/topic/rooms/${code}/wrong`, (message) => {
         callbacks.onWrongAnswer(JSON.parse(message.body) as WrongAnswerMessage)
+      })
+      client.subscribe(`/topic/rooms/${code}/answered`, (message) => {
+        callbacks.onAnswered((JSON.parse(message.body) as { teamNames: string[] }).teamNames)
       })
       client.subscribe(`/topic/rooms/${code}/results`, (message) => {
         callbacks.onResults(JSON.parse(message.body) as ResultsMessage)

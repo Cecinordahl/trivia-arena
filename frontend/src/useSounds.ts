@@ -1,4 +1,5 @@
 import { useEffect, useEffectEvent, useRef } from 'react'
+import { winnersOf } from './helpers'
 import { play, type SoundName } from './sounds'
 import type { useRoom } from './useRoom'
 
@@ -7,7 +8,7 @@ const SAME_MOMENT_MS = 500
 
 /** Plays the game's sounds. Off on phones while a TV plays them, so they aren't heard from everywhere at once. */
 export function useGameSounds(room: ReturnType<typeof useRoom>, enabled: boolean): void {
-  const { view, question, results, wrongTeams } = room
+  const { view, board, question, results, wrongTeams } = room
   const wrongCount = useRef(0)
   const lastWrongAt = useRef(-Infinity)
 
@@ -33,10 +34,15 @@ export function useGameSounds(room: ReturnType<typeof useRoom>, enabled: boolean
   useEffect(() => {
     if (!results) return
     if (results.skipped) return
-    if (results.winningTeam) sound('right')
+    if (winnersOf(results).length > 0) sound('right')
     // Nobody got it. If that was because of a wrong answer, it has already been heard.
     else if (performance.now() - lastWrongAt.current > SAME_MOMENT_MS) sound('wrong')
   }, [results])
+
+  const bonusNext = view === 'board' && board?.bonusNext
+  useEffect(() => {
+    if (bonusNext) sound('bonus')
+  }, [bonusNext])
 
   useEffect(() => {
     if (view === 'finished') sound('fanfare')

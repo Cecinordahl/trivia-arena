@@ -53,4 +53,14 @@ class QuestionBankTest {
         assertThat(second.get(new BoardCell("The Nativity", 300))).isNotEqualTo(nativity);
         assertThat(second.get(new BoardCell("Geography", 300))).isIn(allGeography300);
     }
+
+    @Test
+    void everyBoardHasDifferentBonusQuestionsWorth300() {
+        for (Board board : Board.values()) {
+            List<Question> bonus = questionBank.bonusQuestions(board);
+            assertThat(bonus).hasSize(8).allMatch(question -> question.points() == 300).doesNotHaveDuplicates();
+            assertThat(questionBank.dealBonus(board, bonus.subList(1, 8))).isEqualTo(bonus.getFirst());
+            assertThat(questionBank.dealBonus(board, bonus)).isIn(bonus);
+        }
+    }
 }

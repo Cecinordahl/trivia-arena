@@ -24,6 +24,7 @@ public class QuestionBank {
 
     private final Random random = new Random();
     private final List<Question> questions = new ArrayList<>();
+    private final Map<Board, List<Question>> bonusQuestions = new EnumMap<>(Board.class);
     private final Map<Board, List<String>> categories = new EnumMap<>(Board.class);
 
     public QuestionBank() {
@@ -31,6 +32,9 @@ public class QuestionBank {
             List<Question> loaded = load(board.file());
             loaded.forEach(QuestionBank::validate);
             questions.addAll(loaded);
+            List<Question> bonus = load(board.bonusFile());
+            bonus.forEach(QuestionBank::validate);
+            bonusQuestions.put(board, bonus);
             categories.put(board, loaded.stream().map(Question::category).distinct().toList());
         }
         // Checked across all boards, so that a category name can't be used on two of them.
@@ -57,13 +61,25 @@ public class QuestionBank {
         Map<BoardCell, Question> dealt = new HashMap<>();
         for (String category : categories) {
             for (int points : POINT_VALUES) {
-                List<Question> candidates = questions(category, points);
-                List<Question> fresh = candidates.stream().filter(q -> !avoid.contains(q)).toList();
-                List<Question> pool = fresh.isEmpty() ? candidates : fresh;
-                dealt.put(new BoardCell(category, points), pool.get(random.nextInt(pool.size())));
+                dealt.put(new BoardCell(category, points), pick(questions(category, points), avoid));
             }
         }
         return dealt;
+    }
+
+    /** Picks the question that ends the game, one that isn't in {@code avoid} if there is any left. */
+    public Question dealBonus(Board board, Collection<Question> avoid) {
+        return pick(bonusQuestions(board), avoid);
+    }
+
+    List<Question> bonusQuestions(Board board) {
+        return bonusQuestions.get(board);
+    }
+
+    private Question pick(List<Question> candidates, Collection<Question> avoid) {
+        List<Question> fresh = candidates.stream().filter(q -> !avoid.contains(q)).toList();
+        List<Question> pool = fresh.isEmpty() ? candidates : fresh;
+        return pool.get(random.nextInt(pool.size()));
     }
 
     List<Question> questions(String category, int points) {
