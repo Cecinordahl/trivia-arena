@@ -27,7 +27,7 @@ class QuestionBankTest {
                 for (int points : questionBank.pointValues()) {
                     assertThat(questionBank.questions(category, points))
                             .as(category + " " + points)
-                            .hasSize(board == Board.CHRISTMAS ? 3 : 2)
+                            .hasSize(3)
                             .extracting(Question::en)
                             .doesNotHaveDuplicates();
                 }
