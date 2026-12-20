@@ -93,7 +93,7 @@
     "correctOptionIndex": 3,
     "en": {"text": "What does Ralphie want for Christmas in the American classic 'A Christmas Story' (1983)?", "options": ["A train set", "A puppy", "A bicycle", "An air rifle"]},
     "no": {"text": "Hva ønsker Ralphie seg til jul i den amerikanske klassikeren «A Christmas Story» (1983)?", "options": ["Et togsett", "En hundevalp", "En sykkel", "Et luftgevær"]},
-    "fact": {"en": "All the grown-ups say no for the same reason: they are sure he will hurt his eye.", "no": "Alle de voksne sier nei av samme grunn: De er sikre på at han kommer til å skade øyet."}
+    "fact": {"en": "His mother, his teacher and even Santa give the same warning: he will hurt his eye.", "no": "Moren, læreren og til og med julenissen advarer om det samme: at han kommer til å skade øyet."}
   },
   {
     "category": "Christmas Movies",
@@ -213,7 +213,7 @@
     "correctOptionIndex": 1,
     "en": {"text": "Who wrote and sang 'Feliz Navidad' (1970)?", "options": ["Julio Iglesias", "José Feliciano", "Carlos Santana", "Ricky Martin"]},
     "no": {"text": "Hvem skrev og sang «Feliz Navidad» (1970)?", "options": ["Julio Iglesias", "José Feliciano", "Carlos Santana", "Ricky Martin"]},
-    "fact": {"en": "He was born blind and taught himself to play the guitar.", "no": "Han ble født blind og lærte seg selv å spille gitar."}
+    "fact": {"en": "He was born blind, and got his first guitar when he was nine.", "no": "Han ble født blind, og fikk sin første gitar da han var ni år."}
   },
   {
     "category": "Christmas Songs",
@@ -1005,7 +1005,7 @@
     "correctOptionIndex": 3,
     "en": {"text": "Who were out in the fields at night when angels told them that Jesus was born?", "options": ["Farmers", "Fishermen", "Soldiers", "Shepherds"]},
     "no": {"text": "Hvem var ute på marken om natta da engler fortalte dem at Jesus var født?", "options": ["Bønder", "Fiskere", "Soldater", "Gjetere"]},
-    "fact": {"en": "Since they slept outdoors, some people think Jesus wasn't born in the winter at all.", "no": "Siden de sov ute, tror noen at Jesus slett ikke ble født om vinteren."}
+    "fact": {"en": "Because the sheep were outside at night, some people think Jesus wasn't born in winter. Others disagree.", "no": "Fordi sauene var ute om natta, tror noen at Jesus ikke ble født om vinteren. Andre er uenige."}
   },
   {
     "category": "The Nativity",
