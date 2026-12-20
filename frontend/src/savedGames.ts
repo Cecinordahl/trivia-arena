@@ -1,4 +1,5 @@
 import type { BoardType } from './api'
+import { read, write } from './storage'
 
 /** A game this browser has created or joined. */
 export type SavedGame = {
@@ -11,24 +12,6 @@ const KEY_STORAGE = 'trivia-arena-player-key'
 const GAMES_STORAGE = 'trivia-arena-games'
 const CURRENT_STORAGE = 'trivia-arena-current-game'
 const MAX_SAVED_GAMES = 20
-
-/** Storage can be blocked by the browser. The game still works then, it just isn't remembered. */
-function read<T>(storage: () => Storage, key: string): T | null {
-  try {
-    return JSON.parse(storage().getItem(key) ?? 'null') as T | null
-  } catch {
-    return null
-  }
-}
-
-function write(storage: () => Storage, key: string, value: unknown): void {
-  try {
-    if (value === null) storage().removeItem(key)
-    else storage().setItem(key, JSON.stringify(value))
-  } catch {
-    // storage is blocked
-  }
-}
 
 const local = () => localStorage
 const tab = () => sessionStorage

@@ -8,10 +8,12 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.UUID;
 import java.util.concurrent.ScheduledFuture;
 
 public class Game {
 
+    private final String id = UUID.randomUUID().toString();
     private final String roomCode;
     private final int answerDurationSeconds;
     private final List<String> categories;
@@ -51,6 +53,11 @@ public class Game {
         this.bonusQuestions = bonusQuestions;
         this.pickingTeam = teamOrder.isEmpty() ? null : teamOrder.get(0);
         teamOrder.forEach(team -> teamScores.put(team, 0));
+    }
+
+    /** Tells this game apart from the others played in the same room. */
+    public String getId() {
+        return id;
     }
 
     public String getRoomCode() {

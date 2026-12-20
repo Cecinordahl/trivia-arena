@@ -531,6 +531,7 @@ public class GameService {
 
     private BoardMessage boardMessage(Game game) {
         return new BoardMessage(
+                game.getId(),
                 game.getCategories(),
                 questionBank.pointValues(),
                 List.copyOf(game.getUsedCells()),

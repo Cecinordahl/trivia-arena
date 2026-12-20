@@ -388,12 +388,15 @@ class GameServiceTest {
         gameService.skipQuestion(code, ann.getId());
         assertThat(solo.getStage()).isEqualTo(LobbyStage.FINISHED);
         assertThat(gameService.playAgain(code, ben.getId())).isFalse();
+        String finishedId = gameService.snapshot(code).orElseThrow().board().gameId();
+        assertThat(gameService.snapshot(code).orElseThrow().board().gameId()).isEqualTo(finishedId);
 
         // Ann would normally start, but a player who isn't there can't be given the turn.
         roomService.handleDisconnect("p-1");
         assertThat(gameService.playAgain(code, ann.getId())).isTrue();
         BoardMessage board = gameService.snapshot(code).orElseThrow().board();
         assertThat(board.gameOver()).isFalse();
+        assertThat(board.gameId()).isNotEqualTo(finishedId);
         assertThat(board.usedCells()).isEmpty();
         assertThat(board.pickingTeam()).isEqualTo("ben");
         assertThat(board.scoreboard()).containsExactlyInAnyOrder(new TeamScore("ann", 0), new TeamScore("ben", 0));

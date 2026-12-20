@@ -4,11 +4,12 @@ import { useI18n, type ErrorCode } from './i18n'
 import { linkedCode, linkedTvCode, setTvAddress, tidyAddress } from './joinLink'
 import Lobby from './Lobby'
 import { currentGame, enterGame, forgetGame, leaveGame, savedGames, type SavedGame } from './savedGames'
+import MyScores from './MyScores'
 import Tv from './Tv'
 import { categoryIcon, LanguageSwitch, Title } from './ui'
 import YourGames from './YourGames'
 
-type Screen = 'choose' | 'create' | 'join' | 'tv'
+type Screen = 'choose' | 'create' | 'join' | 'tv' | 'scores'
 
 const MAX_NAME = 20
 const MAX_GAME_NAME = 40
@@ -251,6 +252,7 @@ function App() {
       <Lobby
         code={session.code}
         nickname={session.nickname}
+        boardType={session.board}
         onLeave={() => {
           leaveGame()
           setSession(null)
@@ -309,8 +311,19 @@ function App() {
               <span>{t.showOnTvHint}</span>
             </span>
           </button>
+          <button className="landing-option scores-option" onClick={() => go('scores')}>
+            <span className="landing-icon" aria-hidden>
+              🏆
+            </span>
+            <span className="landing-text">
+              <strong>{t.myScores}</strong>
+              <span>{t.myScoresHint}</span>
+            </span>
+          </button>
         </div>
       )}
+
+      {screen === 'scores' && <MyScores onBack={() => go('choose')} />}
 
       {screen === 'create' && (
         <form className="card" onSubmit={handleCreate}>

@@ -511,7 +511,8 @@ button.link:active:not(:disabled) {
 }
 
 .landing-option.join,
-.landing-option.tv-option {
+.landing-option.tv-option,
+.landing-option.scores-option {
   background: linear-gradient(180deg, #f3f7fd, #e7eefa);
   box-shadow:
     inset 0 0 0 3px #fbf0d0,
@@ -571,6 +572,30 @@ button.link:active:not(:disabled) {
   font-size: 0.9rem;
   font-weight: 400;
   color: var(--ink-muted);
+}
+
+/* ---------- My scores ---------- */
+
+.total-score {
+  margin: 0 0 0.25rem;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 3.2rem;
+  line-height: 1.1;
+  color: var(--title);
+  -webkit-text-stroke: 1.5px var(--title-outline);
+  paint-order: stroke fill;
+}
+
+.my-scores .player-list {
+  margin-top: 1.25rem;
+}
+
+.new-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
 }
 
 /* ---------- Choice options ---------- */
@@ -1102,7 +1127,9 @@ input[type='range'] {
   gap: 0.6rem;
 }
 
-.scoreboard .score {
+.scoreboard .score,
+.my-scores .score,
+.new-total .score {
   min-width: 3.5rem;
   text-align: center;
   padding: 0.05rem 0.6rem;

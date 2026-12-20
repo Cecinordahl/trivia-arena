@@ -47,6 +47,8 @@ export type BoardCell = {
 }
 
 export type BoardMessage = {
+  /** A new one every time the host plays again. */
+  gameId: string
   categories: string[]
   pointValues: number[]
   usedCells: BoardCell[]

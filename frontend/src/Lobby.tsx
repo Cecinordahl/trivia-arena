@@ -15,10 +15,12 @@ import {
   removePlayer,
 } from './stomp'
 import type { Client } from '@stomp/stompjs'
+import type { BoardType } from './api'
 import Board from './Board'
 import BonusIntro from './Bonus'
 import { ControllerBoard, MyScore } from './Controller'
 import Ending from './Ending'
+import { playedGames, saveResult, totalScore } from './history'
 import HostControls from './HostControls'
 import QuestionRound from './QuestionRound'
 import Setup, { type SetupActions } from './Setup'
@@ -31,13 +33,14 @@ import { useGameSounds } from './useSounds'
 type LobbyProps = {
   code: string
   nickname: string
+  boardType: BoardType
   onLeave: () => void
   /** The host has removed this player. */
   onRemoved: () => void
 }
 
-function Lobby({ code, nickname, onLeave, onRemoved }: LobbyProps) {
-  const { t, teamLabel } = useI18n()
+function Lobby({ code, nickname, boardType, onLeave, onRemoved }: LobbyProps) {
+  const { language, t, teamLabel } = useI18n()
   const room = useRoom(code, nickname)
   const { roomState, view, board, question, results, wrongTeams, answeredTeams, paused, removed, clientRef } = room
   // A way out if the TV is hard to see, or went to sleep without telling the server.
@@ -56,6 +59,18 @@ function Lobby({ code, nickname, onLeave, onRemoved }: LobbyProps) {
   const playing = view === 'board' || view === 'question' || view === 'results'
   const bonusNext = view === 'board' && (board?.bonusNext ?? false)
   const scoreboard = (view === 'results' ? results : board)?.scoreboard
+
+  // Saved as soon as the last answer is shown, as some will leave before the podium.
+  const finalScores = view === 'finished' ? board?.scoreboard : view === 'results' && results?.gameOver ? results.scoreboard : null
+  const gameId = board?.gameId
+  const gameName = roomState?.gameName
+  const mode = roomState?.mode
+  const [total, setTotal] = useState<number | null>(null)
+  useEffect(() => {
+    if (!finalScores || !gameId || !gameName || !mode || !myTeam) return
+    saveResult({ gameId, nickname, gameName, board: boardType, mode, myTeam, scoreboard: finalScores })
+    setTotal(finalScores.length > 1 ? totalScore(playedGames()) : null)
+  }, [finalScores, gameId, gameName, mode, myTeam, nickname, boardType])
 
   function withClient(action: (client: Client) => void) {
     if (clientRef.current) action(clientRef.current)
@@ -138,6 +153,13 @@ function Lobby({ code, nickname, onLeave, onRemoved }: LobbyProps) {
           isHost={me?.isHost ?? false}
           onPlayAgain={() => withClient((c) => playAgain(c, code))}
         />
+      )}
+
+      {view === 'finished' && total !== null && (
+        <div className="card new-total">
+          <span>{t.yourTotal}</span>
+          <strong className="score">{total.toLocaleString(language)}</strong>
+        </div>
       )}
 
       {me?.isHost && roomState && view !== 'lobby' && (
