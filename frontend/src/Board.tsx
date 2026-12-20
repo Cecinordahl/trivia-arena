@@ -16,7 +16,9 @@ function Board({ board, myTeam, onSelect }: BoardProps) {
   return (
     <div>
       <p className="board-turn">
-        {board.pickingTeam ? (
+        {board.scoreboard.length === 1 && canPick ? (
+          t.yourTurnToPick
+        ) : board.pickingTeam ? (
           <>
             <strong>{teamLabel(board.pickingTeam)}</strong>
             {t.turnToPick}

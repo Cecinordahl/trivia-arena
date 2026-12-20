@@ -30,6 +30,8 @@ type HostControlsProps = {
   players: PlayerView[]
   /** Whose turn it is to pick, when that can be skipped. */
   pickingTeam: string | null
+  /** Nobody else is playing, so there are no turns or players to manage. */
+  solo: boolean
   questionOpen: boolean
   paused: boolean
   onPause: (paused: boolean) => void
@@ -42,6 +44,7 @@ type HostControlsProps = {
 function HostControls({
   players,
   pickingTeam,
+  solo,
   questionOpen,
   paused,
   onPause,
@@ -52,6 +55,9 @@ function HostControls({
   const { t, teamLabel } = useI18n()
   const [showPlayers, setShowPlayers] = useState(false)
   const playing = players.filter((player) => player.playing)
+
+  // Nothing to control while the answer is shown.
+  if (solo && !paused && pickingTeam === null && !questionOpen) return null
 
   return (
     <section className="card host-controls">
@@ -66,7 +72,7 @@ function HostControls({
                 ⏸ {t.pause}
               </button>
             )}
-            {pickingTeam !== null && (
+            {pickingTeam !== null && !solo && (
               <button className="secondary" onClick={() => onSkipTurn(pickingTeam)}>
                 ⏭ {t.skipTurn(teamLabel(pickingTeam))}
               </button>
@@ -78,11 +84,13 @@ function HostControls({
             )}
           </>
         )}
-        <button className="link" aria-expanded={showPlayers} onClick={() => setShowPlayers(!showPlayers)}>
-          {showPlayers ? t.hidePlayers : t.showPlayers}
-        </button>
+        {!solo && (
+          <button className="link" aria-expanded={showPlayers} onClick={() => setShowPlayers(!showPlayers)}>
+            {showPlayers ? t.hidePlayers : t.showPlayers}
+          </button>
+        )}
       </div>
-      {showPlayers && (
+      {showPlayers && !solo && (
         <ul className="player-list">
           {playing.map((player) => (
             <li key={player.id}>

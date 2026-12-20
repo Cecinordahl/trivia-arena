@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { isSolo, isWin, playedGames, totalScore, type PlayedGame } from './history'
+import { isSolo, isWin, playedGames, soloRecords, totalScore, type PlayedGame } from './history'
 import { useI18n } from './i18n'
 
 function PlayedGameRow({ game }: { game: PlayedGame }) {
@@ -9,6 +9,7 @@ function PlayedGameRow({ game }: { game: PlayedGame }) {
   )
   const winners = new Intl.ListFormat(language, { type: 'conjunction' }).format(game.winners.map(teamLabel))
   const details = [date]
+  if (isSolo(game) && game.categories) details.push(t.categoriesPlayed(game.categories))
   if (game.teamName) details.push(teamLabel(game.teamName))
   if (!isSolo(game)) {
     details.push(t.placeOf(game.place, game.competitors))
@@ -35,6 +36,7 @@ function MyScores({ onBack }: { onBack: () => void }) {
   const { language, t } = useI18n()
   const [games] = useState(playedGames)
   const against = games.filter((game) => !isSolo(game))
+  const records = soloRecords(games)
 
   return (
     <div className="card my-scores">
@@ -48,6 +50,23 @@ function MyScores({ onBack }: { onBack: () => void }) {
           <p className="status-line">{t.yourTotal}</p>
           <p className="total-score">{totalScore(games).toLocaleString(language)}</p>
           <p className="status-line">{t.gamesAndWins(against.length, games.filter(isWin).length)}</p>
+          {records.length > 0 && (
+            <>
+              <h3>{t.soloRecords}</h3>
+              <ul className="player-list">
+                {records.map(({ board, categories, score }) => (
+                  <li key={`${board} ${categories}`}>
+                    <div className="your-game">
+                      <span>{board === 'CHRISTMAS' ? `🎄 ${t.christmasBoard}` : `🎯 ${t.classicBoard}`}</span>
+                      <span className="your-game-details">{t.categoriesPlayed(categories)}</span>
+                    </div>
+                    <span className="score">{score}</span>
+                  </li>
+                ))}
+              </ul>
+              <h3>{t.previousGames}</h3>
+            </>
+          )}
           <ul className="player-list">
             {games.map((game) => (
               <PlayedGameRow key={`${game.gameId} ${game.nickname}`} game={game} />

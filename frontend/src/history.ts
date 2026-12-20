@@ -16,6 +16,8 @@ export type PlayedGame = {
   place: number
   /** How many players or teams there were. One means it was played alone. */
   competitors: number
+  /** Missing from games saved before solo records existed. */
+  categories?: number
   winners: string[]
 }
 
@@ -41,7 +43,27 @@ export function isWin(game: PlayedGame): boolean {
   return !isSolo(game) && game.place === 1 && game.score > 0
 }
 
-type Result = Pick<PlayedGame, 'gameId' | 'nickname' | 'gameName' | 'board'> & {
+/** The best solo score, or null if there is none. More categories give more points, so each number has its own. */
+export function soloRecord(games: PlayedGame[], board: BoardType, categories: number): number | null {
+  const scores = games
+    .filter((game) => isSolo(game) && game.board === board && game.categories === categories)
+    .map((game) => game.score)
+  return scores.length > 0 ? Math.max(...scores) : null
+}
+
+export type SoloRecord = { board: BoardType; categories: number; score: number }
+
+export function soloRecords(games: PlayedGame[]): SoloRecord[] {
+  const records: SoloRecord[] = []
+  for (const { board, categories } of games.filter(isSolo)) {
+    if (categories === undefined) continue
+    if (records.some((record) => record.board === board && record.categories === categories)) continue
+    records.push({ board, categories, score: soloRecord(games, board, categories) ?? 0 })
+  }
+  return records.sort((a, b) => a.board.localeCompare(b.board) || a.categories - b.categories)
+}
+
+type Result = Pick<PlayedGame, 'gameId' | 'nickname' | 'gameName' | 'board' | 'categories'> & {
   mode: GameMode
   myTeam: string
   scoreboard: TeamScore[]

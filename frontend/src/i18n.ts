@@ -11,6 +11,18 @@ const en = {
   showOnTv: 'Show on TV',
   showOnTvHint: 'Use this screen as the board everyone looks at',
   showOnTvSubmit: 'Show game',
+  playSolo: 'Play solo',
+  playSoloHint: 'Just you, trying to beat your own record',
+  recordToBeat: (categories: number, score: string) =>
+    `Your record with ${categories} ${categories === 1 ? 'category' : 'categories'}: ${score}`,
+  noRecordYet: (categories: number) =>
+    `No record with ${categories} ${categories === 1 ? 'category' : 'categories'} yet`,
+  newRecord: 'New record!',
+  yourRecord: 'Your record',
+  next: 'Next',
+  soloRecords: 'Solo records',
+  previousGames: 'Previous games',
+  categoriesPlayed: (count: number) => `${count} ${count === 1 ? 'category' : 'categories'}`,
   myScores: 'My scores',
   myScoresHint: 'Your total and your previous games',
   noScoresYet: 'No scores yet. Finish a game and it shows up here.',
@@ -206,6 +218,17 @@ const no: Messages = {
   showOnTv: 'Vis på TV',
   showOnTvHint: 'Bruk denne skjermen som felles brett',
   showOnTvSubmit: 'Vis spillet',
+  playSolo: 'Spill alene',
+  playSoloHint: 'Bare deg, mot din egen rekord',
+  recordToBeat: (categories, score) =>
+    `Rekorden din med ${categories} ${categories === 1 ? 'kategori' : 'kategorier'}: ${score}`,
+  noRecordYet: (categories) => `Ingen rekord med ${categories} ${categories === 1 ? 'kategori' : 'kategorier'} ennå`,
+  newRecord: 'Ny rekord!',
+  yourRecord: 'Rekorden din',
+  next: 'Neste',
+  soloRecords: 'Solorekorder',
+  previousGames: 'Tidligere spill',
+  categoriesPlayed: (count) => `${count} ${count === 1 ? 'kategori' : 'kategorier'}`,
   myScores: 'Mine resultater',
   myScoresHint: 'Totalsummen din og tidligere spill',
   noScoresYet: 'Ingen resultater ennå. Fullfør et spill, så dukker det opp her.',
@@ -406,6 +429,40 @@ const no: Messages = {
 
 export const MESSAGES: Record<Language, Messages> = { en, no }
 
+/** Replaces the texts that assume there are others in the game. */
+const SOLO_MESSAGES: Record<Language, Partial<Messages>> = {
+  en: {
+    hostControls: 'Game controls',
+    pausedHint: 'Continue whenever you’re ready.',
+    questionSkipped: 'You skipped this question.',
+    nobodyGotIt: 'Not this time!',
+    won: (_, points) => `You won ${points} points!`,
+    canWin: (_, points) => `You can win ${points}.`,
+    winner: (name) => `Well played, ${name}!`,
+    noWinner: 'No points this time',
+    bonusRules: 'One last question, worth 300 points!',
+    everyoneAnswers: 'Last question!',
+    isAnswering: () => 'Choose an answer!',
+  },
+  no: {
+    hostControls: 'Spillkontroller',
+    pausedHint: 'Fortsett når du er klar.',
+    questionSkipped: 'Du hoppet over spørsmålet.',
+    nobodyGotIt: 'Ikke denne gangen!',
+    won: (_, points) => `Du fikk ${points} poeng!`,
+    canWin: (_, points) => `Du kan vinne ${points}.`,
+    winner: (name) => `Godt spilt, ${name}!`,
+    noWinner: 'Ingen poeng denne gangen',
+    bonusRules: 'Et siste spørsmål, verdt 300 poeng!',
+    bonusGetReady: 'Gjør deg klar...',
+    everyoneAnswers: 'Siste spørsmål!',
+    isAnswering: () => 'Velg et svar!',
+  },
+}
+
+/** True inside a game with only one player. */
+export const SoloContext = createContext(false)
+
 export const LanguageContext = createContext<{ language: Language; setLanguage: (language: Language) => void }>({
   language: 'en',
   setLanguage: () => {},
@@ -413,7 +470,8 @@ export const LanguageContext = createContext<{ language: Language; setLanguage: 
 
 export function useI18n() {
   const { language, setLanguage } = useContext(LanguageContext)
-  const t = MESSAGES[language]
+  const solo = useContext(SoloContext)
+  const t: Messages = solo ? { ...MESSAGES[language], ...SOLO_MESSAGES[language] } : MESSAGES[language]
   return {
     language,
     setLanguage,

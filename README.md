@@ -17,6 +17,7 @@ A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a
 - **Bonus question** — when the board is empty, everyone answers one last question at the same time. Everyone who gets it right wins 300 points, and a wrong answer costs nothing. The questions are in `bonus-classic.json` and `bonus-christmas.json`.
 - **Host controls** — during the game the host can pause, skip a question (the answer is shown, nobody gets points), skip a turn and remove players. Removed players can come back only while joining is open.
 - **Ending** — a podium shows the winners, and the host can play again with the same players and settings.
+- **Solo** — "Play solo" on the front page goes straight to the board, with three random categories suggested. Records are kept per board and number of categories.
 - **My scores** — the front page shows each player their finished games and a personal total. Team members get the whole team's score, and games played alone don't count towards the total. Saved in the browser only, by `frontend/src/history.ts`.
 - **Coming back** — the browser remembers its games: a refresh returns to the game, and unfinished games are listed on the front page. Games are kept in memory, so they disappear when the server restarts.
 - **Language** — each player picks Norwegian or English on their own device, so one game can mix both. Questions live in `backend/src/main/resources/questions/`; interface text is in `frontend/src/i18n.ts`.

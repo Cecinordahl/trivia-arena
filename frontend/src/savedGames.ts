@@ -6,6 +6,8 @@ export type SavedGame = {
   code: string
   nickname: string
   board: BoardType
+  /** Started from "Play solo", so there is nobody to wait for. */
+  solo?: boolean
 }
 
 const KEY_STORAGE = 'trivia-arena-player-key'

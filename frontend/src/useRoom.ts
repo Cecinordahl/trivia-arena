@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Client } from '@stomp/stompjs'
 import { connectToRoom, type BoardMessage, type QuestionMessage, type ResultsMessage, type RoomState } from './stomp'
 
@@ -20,9 +20,19 @@ export function useRoom(code: string, nickname: string | null) {
   const clientRef = useRef<Client | null>(null)
   const pendingBoardRef = useRef<BoardMessage | null>(null)
 
-  useEffect(() => {
-    let resultsTimer: number | undefined
+  const resultsTimerRef = useRef<number | undefined>(undefined)
 
+  /** Leaves the last result for the board that came after it. */
+  const moveOn = useCallback(() => {
+    window.clearTimeout(resultsTimerRef.current)
+    const nextBoard = pendingBoardRef.current
+    if (!nextBoard) return
+    pendingBoardRef.current = null
+    setBoard(nextBoard)
+    setView(nextBoard.gameOver ? 'finished' : 'board')
+  }, [])
+
+  useEffect(() => {
     function showBoard(b: BoardMessage) {
       setView((prevView) => {
         if (prevView === 'results') {
@@ -71,26 +81,19 @@ export function useRoom(code: string, nickname: string | null) {
       onResults: (r) => {
         setResults(r)
         setView('results')
-        window.clearTimeout(resultsTimer)
-        resultsTimer = window.setTimeout(() => {
-          if (pendingBoardRef.current) {
-            const nextBoard = pendingBoardRef.current
-            pendingBoardRef.current = null
-            setBoard(nextBoard)
-            setView(nextBoard.gameOver ? 'finished' : 'board')
-          }
-        }, RESULTS_DISPLAY_MS)
+        window.clearTimeout(resultsTimerRef.current)
+        resultsTimerRef.current = window.setTimeout(moveOn, RESULTS_DISPLAY_MS)
       },
     })
     clientRef.current = client
     return () => {
-      window.clearTimeout(resultsTimer)
+      window.clearTimeout(resultsTimerRef.current)
       clientRef.current = null
       void client.deactivate()
     }
-  }, [code, nickname])
+  }, [code, nickname, moveOn])
 
   const paused = (view === 'question' && question?.paused) || (view === 'board' && board?.paused) || false
 
-  return { roomState, view, board, question, results, wrongTeams, answeredTeams, paused, removed, clientRef }
+  return { roomState, view, board, question, results, wrongTeams, answeredTeams, paused, removed, moveOn, clientRef }
 }

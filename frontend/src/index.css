@@ -591,6 +591,16 @@ button.link:active:not(:disabled) {
   margin-top: 1.25rem;
 }
 
+.solo-record {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.next {
+  margin: 1.25rem 0 0;
+}
+
 .new-total {
   display: flex;
   align-items: center;

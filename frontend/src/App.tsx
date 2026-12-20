@@ -1,17 +1,19 @@
-import { useEffect, useLayoutEffect, useState, type FormEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useState, type FormEvent } from 'react'
 import { ApiError, checkJoin, createRoom, fetchCategories, fetchScreen, type BoardType, type GameMode, type TeamAssignment } from './api'
+import { BoardChoice, CategoryPicker, Choice, Field } from './fields'
+import { MAX_NAME } from './helpers'
 import { useI18n, type ErrorCode } from './i18n'
 import { linkedCode, linkedTvCode, setTvAddress, tidyAddress } from './joinLink'
 import Lobby from './Lobby'
 import { currentGame, enterGame, forgetGame, leaveGame, savedGames, type SavedGame } from './savedGames'
 import MyScores from './MyScores'
+import SoloSetup from './SoloSetup'
 import Tv from './Tv'
-import { categoryIcon, LanguageSwitch, Title } from './ui'
+import { LanguageSwitch, Title } from './ui'
 import YourGames from './YourGames'
 
-type Screen = 'choose' | 'create' | 'join' | 'tv' | 'scores'
+type Screen = 'choose' | 'create' | 'join' | 'tv' | 'scores' | 'solo'
 
-const MAX_NAME = 20
 const MAX_GAME_NAME = 40
 const MIN_TEAMS = 2
 const MAX_TEAMS = 10
@@ -31,47 +33,6 @@ function toErrorCode(err: unknown): ErrorCode {
   return code === 'NOT_FOUND' || code === 'INVALID_NAME' || code === 'NAME_TAKEN' || code === 'LOCKED' ? code : 'UNKNOWN'
 }
 
-type ChoiceProps<T extends string | boolean> = {
-  label: string
-  value: T
-  options: { value: T; label: string; hint: string }[]
-  onChange: (value: T) => void
-}
-
-function Choice<T extends string | boolean>({ label, value, options, onChange }: ChoiceProps<T>) {
-  return (
-    <fieldset className="field choice">
-      <legend>{label}</legend>
-      <div className="choice-options">
-        {options.map((option) => (
-          <button
-            key={String(option.value)}
-            type="button"
-            className={option.value === value ? 'choice-option selected' : 'choice-option'}
-            aria-pressed={option.value === value}
-            onClick={() => onChange(option.value)}
-          >
-            <span className="choice-marker" aria-hidden />
-            <span className="choice-text">
-              <strong>{option.label}</strong>
-              <span>{option.hint}</span>
-            </span>
-          </button>
-        ))}
-      </div>
-    </fieldset>
-  )
-}
-
-function Field({ id, label, children }: { id: string; label: ReactNode; children: ReactNode }) {
-  return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
-      {children}
-    </div>
-  )
-}
-
 /** The game to go back to after a refresh, unless the page was opened to join another one. */
 function gameToResume(): SavedGame | null {
   if (linkedTvCode()) return null
@@ -81,7 +42,7 @@ function gameToResume(): SavedGame | null {
 }
 
 function App() {
-  const { t, categoryName } = useI18n()
+  const { t } = useI18n()
   const [screen, setScreen] = useState<Screen>(() => (linkedTvCode() ? 'tv' : linkedCode() ? 'join' : 'choose'))
   const [session, setSession] = useState<SavedGame | null>(null)
   // The game that was open in this tab before a refresh, while we check that it still exists.
@@ -120,7 +81,7 @@ function App() {
   }, [])
 
   // The colors follow the board: the game's own, or the one being chosen on the create page.
-  const theme = (tv ?? session ?? resuming)?.board ?? (screen === 'create' ? boardType : 'CLASSIC')
+  const theme = (tv ?? session ?? resuming)?.board ?? (screen === 'create' || screen === 'solo' ? boardType : 'CLASSIC')
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme.toLowerCase()
   }, [theme])
@@ -155,18 +116,14 @@ function App() {
     setScreen(next)
   }
 
-  async function openCreate() {
-    go('create')
+  async function openSetup(next: 'create' | 'solo') {
+    go(next)
     if (boards) return
     try {
       setBoards(await fetchCategories())
     } catch {
       setError('CATEGORIES')
     }
-  }
-
-  function toggleCategory(category: string) {
-    setExcluded((prev) => (prev.includes(category) ? prev.filter((c) => c !== category) : [...prev, category]))
   }
 
   const createProblem = (() => {
@@ -197,6 +154,27 @@ function App() {
         categories,
       })
       enter({ code: room.code, nickname: hostName.trim(), board: boardType })
+    } catch (err) {
+      setError(toErrorCode(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function playSolo(nickname: string, chosen: string[]) {
+    setError(null)
+    setBusy(true)
+    try {
+      const room = await createRoom({
+        gameName: boardType === 'CHRISTMAS' ? t.christmasBoard : t.classicBoard,
+        mode: 'SINGLE',
+        hostPlays: true,
+        // Always the same, so that records can be compared.
+        answerSeconds: DEFAULT_ANSWER_SECONDS,
+        board: boardType,
+        categories: chosen,
+      })
+      enter({ code: room.code, nickname, board: boardType, solo: true })
     } catch (err) {
       setError(toErrorCode(err))
     } finally {
@@ -253,6 +231,7 @@ function App() {
         code={session.code}
         nickname={session.nickname}
         boardType={session.board}
+        startNow={session.solo ?? false}
         onLeave={() => {
           leaveGame()
           setSession(null)
@@ -284,13 +263,22 @@ function App() {
         <div className="landing">
           <YourGames disabled={busy} onEnter={(game) => void join(game.code, game.nickname)} />
           {error && <p className="error-text">{t.errors[error]}</p>}
-          <button className="landing-option create" onClick={() => void openCreate()}>
+          <button className="landing-option create" onClick={() => void openSetup('create')}>
             <span className="landing-icon" aria-hidden>
               🎤
             </span>
             <span className="landing-text">
               <strong>{t.createGame}</strong>
               <span>{t.createGameHint}</span>
+            </span>
+          </button>
+          <button className="landing-option join" onClick={() => void openSetup('solo')}>
+            <span className="landing-icon" aria-hidden>
+              🎯
+            </span>
+            <span className="landing-text">
+              <strong>{t.playSolo}</strong>
+              <span>{t.playSoloHint}</span>
             </span>
           </button>
           <button className="landing-option join" onClick={() => go('join')}>
@@ -324,6 +312,18 @@ function App() {
       )}
 
       {screen === 'scores' && <MyScores onBack={() => go('choose')} />}
+
+      {screen === 'solo' && (
+        <SoloSetup
+          boards={boards}
+          boardType={boardType}
+          onBoardChange={setBoardType}
+          busy={busy}
+          error={error}
+          onStart={(nickname, chosen) => void playSolo(nickname, chosen)}
+          onBack={() => go('choose')}
+        />
+      )}
 
       {screen === 'create' && (
         <form className="card" onSubmit={handleCreate}>
@@ -424,48 +424,9 @@ function App() {
             />
           </Field>
 
-          <Choice
-            label={t.board}
-            value={boardType}
-            onChange={setBoardType}
-            options={[
-              { value: 'CLASSIC', label: `🎯 ${t.classicBoard}`, hint: t.classicBoardHint },
-              { value: 'CHRISTMAS', label: `🎄 ${t.christmasBoard}`, hint: t.christmasBoardHint },
-            ]}
-          />
+          <BoardChoice value={boardType} onChange={setBoardType} />
 
-          {allCategories.length > 0 && (
-            <fieldset className="field choice">
-              <legend>
-                {t.categoryCount(categories.length, allCategories.length)}
-              </legend>
-              <div className="category-options">
-                {allCategories.map((category) => {
-                  const selected = !excluded.includes(category)
-                  return (
-                    <button
-                      key={category}
-                      type="button"
-                      className={selected ? 'choice-option selected' : 'choice-option'}
-                      aria-pressed={selected}
-                      onClick={() => toggleCategory(category)}
-                    >
-                      <span aria-hidden>{categoryIcon(category)}</span>
-                      {categoryName(category)}
-                    </button>
-                  )
-                })}
-              </div>
-              <div className="row">
-                <button type="button" className="link" onClick={() => setExcluded([])}>
-                  {t.selectAll}
-                </button>
-                <button type="button" className="link" onClick={() => setExcluded(allCategories)}>
-                  {t.clearAll}
-                </button>
-              </div>
-            </fieldset>
-          )}
+          <CategoryPicker all={allCategories} excluded={excluded} onChange={setExcluded} />
 
           {error && <p className="error-text">{t.errors[error]}</p>}
           <div className="row form-actions">

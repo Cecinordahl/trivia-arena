@@ -1,5 +1,7 @@
 import type { BoardMessage, ResultsMessage } from './stomp'
 
+export const MAX_NAME = 20
+
 export function isUsed(board: BoardMessage, category: string, points: number): boolean {
   return board.usedCells.some((cell) => cell.category === category && cell.points === points)
 }
