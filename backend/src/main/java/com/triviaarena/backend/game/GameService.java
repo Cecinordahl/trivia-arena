@@ -9,7 +9,6 @@ import com.triviaarena.backend.room.RoomSettings;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -80,8 +79,10 @@ public class GameService {
     private Game newGame(String code, Room room) {
         RoomSettings settings = room.getSettings();
         Game previous = games.get(code);
-        Collection<Question> alreadyPlayed =
-                previous == null ? List.of() : previous.getQuestions().values();
+        List<Question> playedQuestions =
+                new ArrayList<>(previous == null ? List.of() : previous.getPlayedQuestions());
+        Map<BoardCell, Question> questions = questionBank.deal(settings.categories(), playedQuestions);
+        playedQuestions.addAll(questions.values());
         List<Question> bonusQuestions =
                 new ArrayList<>(previous == null ? List.of() : previous.getBonusQuestions());
         bonusQuestions.add(questionBank.dealBonus(settings.board(), bonusQuestions));
@@ -90,8 +91,9 @@ public class GameService {
                 new ArrayList<>(room.competitorNames()),
                 settings.answerSeconds(),
                 settings.categories(),
-                questionBank.deal(settings.categories(), alreadyPlayed),
+                questions,
                 questionBank.dealDoubles(settings.categories()),
+                playedQuestions,
                 bonusQuestions);
         if (!room.isConnected(game.getPickingTeam())) {
             game.setPickingTeam(nextTeam(room, game));

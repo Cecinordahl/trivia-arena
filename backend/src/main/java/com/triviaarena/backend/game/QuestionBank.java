@@ -6,8 +6,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.UncheckedIOException;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -59,14 +59,16 @@ public class QuestionBank {
     }
 
     /**
-     * Picks one question at random for every square of these categories. Questions in {@code avoid} are only used where
-     * there is nothing else to choose from.
+     * Picks one question at random for every square of these categories. Where all of them have been played, it is the
+     * one played longest ago.
+     *
+     * @param played oldest first
      */
-    public Map<BoardCell, Question> deal(List<String> categories, Collection<Question> avoid) {
+    public Map<BoardCell, Question> deal(List<String> categories, List<Question> played) {
         Map<BoardCell, Question> dealt = new HashMap<>();
         for (String category : categories) {
             for (int points : POINT_VALUES) {
-                dealt.put(new BoardCell(category, points), pick(questions(category, points), avoid));
+                dealt.put(new BoardCell(category, points), pick(questions(category, points), played));
             }
         }
         return dealt;
@@ -86,19 +88,21 @@ public class QuestionBank {
         return doubles;
     }
 
-    /** Picks the question that ends the game, one that isn't in {@code avoid} if there is any left. */
-    public Question dealBonus(Board board, Collection<Question> avoid) {
-        return pick(bonusQuestions(board), avoid);
+    /** Picks the question that ends the game, one that hasn't been played if there is any left. */
+    public Question dealBonus(Board board, List<Question> played) {
+        return pick(bonusQuestions(board), played);
     }
 
     List<Question> bonusQuestions(Board board) {
         return bonusQuestions.get(board);
     }
 
-    private Question pick(List<Question> candidates, Collection<Question> avoid) {
-        List<Question> fresh = candidates.stream().filter(q -> !avoid.contains(q)).toList();
-        List<Question> pool = fresh.isEmpty() ? candidates : fresh;
-        return pool.get(random.nextInt(pool.size()));
+    private Question pick(List<Question> candidates, List<Question> played) {
+        List<Question> fresh = candidates.stream().filter(q -> !played.contains(q)).toList();
+        if (fresh.isEmpty()) {
+            return Collections.min(candidates, Comparator.comparingInt(played::lastIndexOf));
+        }
+        return fresh.get(random.nextInt(fresh.size()));
     }
 
     List<Question> questions(String category, int points) {

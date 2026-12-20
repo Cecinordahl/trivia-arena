@@ -32,6 +32,7 @@ public class Game {
     private volatile ScheduledFuture<?> timeoutFuture;
     private boolean paused;
     private Duration timeLeftWhenPaused = Duration.ZERO;
+    private final List<Question> playedQuestions;
     private final List<Question> bonusQuestions;
     private final Map<String, Integer> bonusAnswers = new LinkedHashMap<>();
     private final Set<String> withdrawnTeams = new HashSet<>();
@@ -43,6 +44,7 @@ public class Game {
             List<String> categories,
             Map<BoardCell, Question> questions,
             Set<BoardCell> doubleSquares,
+            List<Question> playedQuestions,
             List<Question> bonusQuestions) {
         this.roomCode = roomCode;
         this.teamOrder = teamOrder;
@@ -50,6 +52,7 @@ public class Game {
         this.categories = categories;
         this.questions = questions;
         this.doubleSquares = doubleSquares;
+        this.playedQuestions = playedQuestions;
         this.bonusQuestions = bonusQuestions;
         this.pickingTeam = teamOrder.isEmpty() ? null : teamOrder.get(0);
         teamOrder.forEach(team -> teamScores.put(team, 0));
@@ -81,6 +84,11 @@ public class Game {
     /** The squares worth double to whoever picks them. Kept secret from the clients until then. */
     public Set<BoardCell> getDoubleSquares() {
         return doubleSquares;
+    }
+
+    /** The questions on the boards of this room's games so far, this one's included, oldest first. */
+    public List<Question> getPlayedQuestions() {
+        return playedQuestions;
     }
 
     /** The bonus questions of this room's games so far. The last one is this game's. */

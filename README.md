@@ -9,7 +9,7 @@ A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a
 - **Question round** reveals a multiple-choice question with a countdown timer.
 - **Fun facts** — when a question is over, the answer comes with a short fact. Every question has one in its `fact` field, in both languages.
 - **Scoring** — a correct answer awards the team points; a wrong or missed answer opens a steal opportunity for the other team.
-- **Boards** — the host picks the classic board or the Christmas board (11 categories of its own). A square can have several questions; one is picked at random, and "Play again" avoids the ones just played.
+- **Boards** — the host picks the classic board or the Christmas board (11 categories of its own). A square can have several questions; one is picked at random, and "Play again" avoids the ones already played.
 - **Joining** — the lobby shows a code, a QR code and a link. The link opens the join page with the code filled in.
 - **TV view** — the host's lobby has a "Show on TV" link, or choose "Show on TV" on the front page and enter the code. The TV shows the QR code, board, questions and scores without being a player, and phones become controllers while it is connected.
 - **Sounds** — made in code in `frontend/src/sounds.ts`. They play on the TV when one is connected, otherwise on each player's device, and can be muted. With the frontend dev server running, `/sounds.html` plays each one.

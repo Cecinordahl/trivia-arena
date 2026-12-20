@@ -21,13 +21,13 @@ class QuestionBankTest {
     }
 
     @Test
-    void everySquareHasTwoDifferentQuestions() {
+    void everySquareHasSeveralDifferentQuestions() {
         for (Board board : Board.values()) {
             for (String category : questionBank.categories(board)) {
                 for (int points : questionBank.pointValues()) {
                     assertThat(questionBank.questions(category, points))
                             .as(category + " " + points)
-                            .hasSize(2)
+                            .hasSize(board == Board.CHRISTMAS ? 3 : 2)
                             .extracting(Question::en)
                             .doesNotHaveDuplicates();
                 }
@@ -67,6 +67,19 @@ class QuestionBankTest {
         Map<BoardCell, Question> second = questionBank.deal(categories, avoid);
         assertThat(second.get(new BoardCell("The Nativity", 300))).isNotEqualTo(nativity);
         assertThat(second.get(new BoardCell("Geography", 300))).isIn(allGeography300);
+    }
+
+    @Test
+    void nothingRepeatsUntilEverythingHasBeenPlayed() {
+        List<String> categories = questionBank.categories(Board.CHRISTMAS);
+        List<Question> played = new ArrayList<>();
+        for (int game = 0; game < 3; game++) {
+            played.addAll(questionBank.deal(categories, played).values());
+        }
+        assertThat(played).hasSize(165).doesNotHaveDuplicates();
+        // The fourth game is the first one over again, as that was the longest ago.
+        assertThat(questionBank.deal(categories, played).values())
+                .containsExactlyInAnyOrderElementsOf(played.subList(0, 55));
     }
 
     @Test
