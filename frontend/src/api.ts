@@ -1,7 +1,7 @@
 import { playerKey } from './savedGames'
 
 export type GameMode = 'SINGLE' | 'TEAMS'
-export type BoardType = 'CLASSIC' | 'CHRISTMAS'
+export type BoardType = 'CLASSIC' | 'CHRISTMAS' | 'YEAR_2026'
 export type TeamAssignment = 'RANDOM' | 'MANUAL'
 export type LobbyStage = 'WAITING' | 'TEAMS' | 'STARTED' | 'FINISHED'
 

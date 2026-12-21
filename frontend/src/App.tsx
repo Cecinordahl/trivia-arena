@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState, type FormEvent } from 'react'
 import { ApiError, checkJoin, createRoom, fetchCategories, fetchScreen, type BoardType, type GameMode, type TeamAssignment } from './api'
+import { BOARDS } from './boards'
 import { BoardChoice, CategoryPicker, Choice, Field } from './fields'
 import { MAX_NAME } from './helpers'
 import { useI18n, type ErrorCode } from './i18n'
@@ -81,9 +82,10 @@ function App() {
   }, [])
 
   // The colors follow the board: the game's own, or the one being chosen on the create page.
-  const theme = (tv ?? session ?? resuming)?.board ?? (screen === 'create' || screen === 'solo' ? boardType : 'CLASSIC')
+  const shownBoard = (tv ?? session ?? resuming)?.board ?? (screen === 'create' || screen === 'solo' ? boardType : 'CLASSIC')
+  const { theme } = BOARDS[shownBoard]
   useLayoutEffect(() => {
-    document.documentElement.dataset.theme = theme.toLowerCase()
+    document.documentElement.dataset.theme = theme
   }, [theme])
 
   useEffect(() => {
@@ -166,7 +168,7 @@ function App() {
     setBusy(true)
     try {
       const room = await createRoom({
-        gameName: boardType === 'CHRISTMAS' ? t.christmasBoard : t.classicBoard,
+        gameName: t.boards[boardType].name,
         mode: 'SINGLE',
         hostPlays: true,
         // Always the same, so that records can be compared.

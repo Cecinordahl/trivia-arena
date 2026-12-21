@@ -126,6 +126,43 @@
   --danger: #b8232f;
 }
 
+/* Midnight blue and champagne for games about a year, as on New Year's Eve */
+:root[data-theme='year'] {
+  --bg: #f3eee2;
+  --frame: #35407a;
+  --frame-dark: #1f2857;
+  --frame-inner: rgba(201, 156, 58, 0.6);
+  --dither: rgba(53, 64, 122, 0.06);
+  --ink: #1b2148;
+  --ink-muted: #3d4470;
+  --outline: #262f63;
+
+  --panel: #bcc4e6;
+  --panel-hi: #dfe3f5;
+  --panel-lo: #8e99cb;
+
+  --tile: #fbf6e8;
+  --tile-lo: #d9caa0;
+  --cream-border: #c3b07c;
+
+  --header-hi: #4a569a;
+  --header: #2c366f;
+  --header-text: #fff3cf;
+
+  --secondary: #dcdff0;
+  --secondary-hi: #f2f3fb;
+  --link: #35479b;
+
+  --row: #fdfaf1;
+  --row-lo: #ebe2c8;
+  --row-border: #bda972;
+  --row-shadow: #cfbf92;
+
+  --divider: #8e99cb;
+  --used: rgba(142, 153, 203, 0.4);
+  --used-border: #8e99cb;
+}
+
 * {
   box-sizing: border-box;
 }

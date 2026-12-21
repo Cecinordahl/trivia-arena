@@ -1,0 +1,66 @@
+[
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "In April, Sabastian Sawe was the first to run a marathon race in under two hours. In which city?", "options": ["Berlin", "Chicago", "Boston", "London"]},
+    "no": {"text": "I april ble Sabastian Sawe den første som løp et maratonløp på under to timer. I hvilken by?", "options": ["Berlin", "Chicago", "Boston", "London"]},
+    "fact": {"en": "He ran it in 1:59:30. Yomif Kejelcha, who came second, was also under two hours.", "no": "Han løp på 1.59.30. Yomif Kejelcha, som kom på andreplass, løp også på under to timer."}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "Who became the youngest Formula 1 world champion ever?", "options": ["Lando Norris", "Kimi Antonelli", "Oliver Bearman", "Oscar Piastri"]},
+    "no": {"text": "Hvem ble tidenes yngste verdensmester i Formel 1?", "options": ["Lando Norris", "Kimi Antonelli", "Oliver Bearman", "Oscar Piastri"]},
+    "fact": {"en": "The Italian was 20. Sebastian Vettel had the old record and was 23 when he won.", "no": "Italieneren var 20 år. Sebastian Vettel hadde den gamle rekorden og var 23 da han vant."}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "Who became the first person in the world worth more than 1,000 billion dollars?", "options": ["Bill Gates", "Mark Zuckerberg", "Elon Musk", "Jeff Bezos"]},
+    "no": {"text": "Hvem ble den første i verden som var god for mer enn 1000 milliarder dollar?", "options": ["Bill Gates", "Mark Zuckerberg", "Elon Musk", "Jeff Bezos"]},
+    "fact": {"en": "It happened in June, when people could buy shares in his company SpaceX for the first time.", "no": "Det skjedde i juni, da folk kunne kjøpe aksjer i selskapet hans SpaceX på børsen for første gang."}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "Oxford's word of the year was 'slopaganda'. What does it mean?", "options": ["Poor propaganda made with AI", "Fake news about sport", "Adverts for fast food", "Lazy politicians"]},
+    "no": {"text": "Årets ord hos Oxford ble «slopaganda». Hva betyr det?", "options": ["Dårlig propaganda laget med KI", "Falske nyheter om sport", "Reklame for gatekjøkken", "Late politikere"]},
+    "fact": {"en": "It is made from 'slop', a word for poor AI content, and 'propaganda'.", "no": "Det er satt sammen av «slop», et ord for dårlig KI-innhold, og «propaganda»."}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which AI app did OpenAI announce in March that it was shutting down?", "options": ["Sora", "Midjourney", "Gemini", "ChatGPT"]},
+    "no": {"text": "Hvilken KI-app varslet OpenAI i mars at de skulle legge ned?", "options": ["Sora", "Midjourney", "Gemini", "ChatGPT"]},
+    "fact": {"en": "The app made short videos from text. It was only about six months old.", "no": "Appen laget korte videoer av tekst. Den var bare rundt et halvt år gammel."}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which country is Anne Carson from, who won the Nobel Prize in Literature?", "options": ["Ireland", "New Zealand", "Canada", "Australia"]},
+    "no": {"text": "Hvilket land kommer Anne Carson fra, som fikk Nobelprisen i litteratur?", "options": ["Irland", "New Zealand", "Canada", "Australia"]},
+    "fact": {"en": "She is a poet, and many of her books play with stories from ancient Greece.", "no": "Hun er poet, og mange av bøkene hennes leker med fortellinger fra antikkens Hellas."}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Josh Kerr broke a world record that had stood for 27 years. Which distance did he run?", "options": ["10,000 metres", "100 metres", "A half marathon", "One mile"]},
+    "no": {"text": "Josh Kerr slo en verdensrekord som hadde stått i 27 år. Hvilken distanse løp han?", "options": ["10 000 meter", "100 meter", "Halvmaraton", "En engelsk mil"]},
+    "fact": {"en": "He ran it in 3:42.66. A mile is about 1,609 metres, or four laps of a running track.", "no": "Han løp på 3.42,66. Distansen er på 1609 meter, omtrent fire runder på en friidrettsbane."}
+  },
+  {
+    "category": "Bonus",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "Which Norwegian banknote can banks no longer order new copies of?", "options": ["200 kroner", "1000 kroner", "50 kroner", "500 kroner"]},
+    "no": {"text": "Hvilken norsk seddel kan bankene ikke lenger bestille nye av?", "options": ["200 kroner", "1000 kroner", "50 kroner", "500 kroner"]},
+    "fact": {"en": "You can still pay with it, but worn-out notes are not replaced, so there will be fewer and fewer.", "no": "Du kan fortsatt betale med den, men slitte sedler blir ikke erstattet, så det blir stadig færre av dem."}
+  }
+]

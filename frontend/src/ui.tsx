@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from 'react'
 import type { PlayerView } from './stomp'
+import { withoutYear } from './boards'
 import { useI18n, type Language } from './i18n'
 
 export const BONUS_CATEGORY = 'Bonus'
@@ -29,10 +30,16 @@ const CATEGORY_ICONS: Record<string, string> = {
   'The Nativity': '⭐',
   'True or Weird?': '🤪',
   'Nordic Christmas': '🕯️',
+  World: '🌍',
+  Norway: '🇳🇴',
+  'Winter Olympics': '🏅',
+  'World Cup': '⚽',
+  'Movies, Music & Games': '🎬',
+  'Science & Space': '🚀',
 }
 
 export function categoryIcon(category: string): string {
-  return CATEGORY_ICONS[category] ?? '❓'
+  return CATEGORY_ICONS[withoutYear(category)] ?? '❓'
 }
 
 const AVATAR_COLORS = ['#7fa6e0', '#e59a7a', '#8cc49a', '#c99ae0', '#e8c25a', '#6fc3c9', '#e58fae', '#a3a8d6']

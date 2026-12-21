@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { BOARDS } from './boards'
 import { isSolo, isWin, playedGames, soloRecords, totalScore, type PlayedGame } from './history'
 import { useI18n } from './i18n'
 
@@ -20,7 +21,7 @@ function PlayedGameRow({ game }: { game: PlayedGame }) {
     <li>
       <div className="your-game">
         <span>
-          {game.board === 'CHRISTMAS' && <span aria-hidden>🎄 </span>}
+          {game.board !== 'CLASSIC' && <span aria-hidden>{BOARDS[game.board].icon} </span>}
           {game.gameName} {isSolo(game) && <span className="chip">{t.solo}</span>}
           {isWin(game) && <span aria-hidden>🏆</span>}
         </span>
@@ -57,7 +58,7 @@ function MyScores({ onBack }: { onBack: () => void }) {
                 {records.map(({ board, categories, score }) => (
                   <li key={`${board} ${categories}`}>
                     <div className="your-game">
-                      <span>{board === 'CHRISTMAS' ? `🎄 ${t.christmasBoard}` : `🎯 ${t.classicBoard}`}</span>
+                      <span>{BOARDS[board].icon} {t.boards[board].name}</span>
                       <span className="your-game-details">{t.categoriesPlayed(categories)}</span>
                     </div>
                     <span className="score">{score}</span>

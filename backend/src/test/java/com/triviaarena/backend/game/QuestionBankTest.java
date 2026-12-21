@@ -18,16 +18,18 @@ class QuestionBankTest {
                 .hasSize(11)
                 .contains("Nordic Christmas")
                 .doesNotContainAnyElementsOf(questionBank.categories(Board.CLASSIC));
+        assertThat(questionBank.categories(Board.YEAR_2026)).hasSize(6).allMatch(category -> category.endsWith(" 2026"));
     }
 
     @Test
     void everySquareHasSeveralDifferentQuestions() {
         for (Board board : Board.values()) {
+            int perSquare = board == Board.YEAR_2026 ? 2 : 3;
             for (String category : questionBank.categories(board)) {
                 for (int points : questionBank.pointValues()) {
                     assertThat(questionBank.questions(category, points))
                             .as(category + " " + points)
-                            .hasSize(3)
+                            .hasSize(perSquare)
                             .extracting(Question::en)
                             .doesNotHaveDuplicates();
                 }
@@ -80,6 +82,16 @@ class QuestionBankTest {
         // The fourth game is the first one over again, as that was the longest ago.
         assertThat(questionBank.deal(categories, played).values())
                 .containsExactlyInAnyOrderElementsOf(played.subList(0, 55));
+    }
+
+    @Test
+    void aYearGivesTwoGamesWithoutRepeats() {
+        List<String> categories = questionBank.categories(Board.YEAR_2026);
+        List<Question> played = new ArrayList<>();
+        for (int game = 0; game < 2; game++) {
+            played.addAll(questionBank.deal(categories, played).values());
+        }
+        assertThat(played).hasSize(60).doesNotHaveDuplicates();
     }
 
     @Test

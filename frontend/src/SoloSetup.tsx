@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { BoardType } from './api'
+import { BOARD_TYPES } from './boards'
 import { BoardChoice, CategoryPicker, Field } from './fields'
 import { MAX_NAME } from './helpers'
 import { playedGames, soloRecord } from './history'
@@ -47,10 +48,9 @@ type SoloFormProps = SoloSetupProps & { boards: Record<BoardType, string[]> }
 function SoloForm({ boards, boardType, onBoardChange, busy, error, onStart, onBack }: SoloFormProps) {
   const { language, t } = useI18n()
   const [name, setName] = useState(() => savedGames()[0]?.nickname ?? '')
-  const [excluded, setExcluded] = useState(() => ({
-    CLASSIC: suggest(boards.CLASSIC),
-    CHRISTMAS: suggest(boards.CHRISTMAS),
-  }))
+  const [excluded, setExcluded] = useState(
+    () => Object.fromEntries(BOARD_TYPES.map((board) => [board, suggest(boards[board])])) as Record<BoardType, string[]>,
+  )
   const chosen = boards[boardType].filter((category) => !excluded[boardType].includes(category))
   const record = soloRecord(playedGames(), boardType, chosen.length)
   const problem = !name.trim() ? t.needYourName : chosen.length === 0 ? t.needCategory : null

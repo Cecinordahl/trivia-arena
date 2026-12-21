@@ -1,0 +1,482 @@
+[
+  {
+    "category": "World 2026",
+    "points": 100,
+    "correctOptionIndex": 1,
+    "en": {"text": "Which country swapped its old currency for the euro on January 1?", "options": ["Denmark", "Bulgaria", "Sweden", "Poland"]},
+    "no": {"text": "Hvilket land byttet ut den gamle valutaen sin med euro 1. januar?", "options": ["Danmark", "Bulgaria", "Sverige", "Polen"]},
+    "fact": {"en": "Bulgaria became the 21st country to adopt the euro. Its old currency was called the lev.", "no": "Bulgaria ble land nummer 21 i eurosamarbeidet. Den gamle valutaen het lev."}
+  },
+  {
+    "category": "World 2026",
+    "points": 100,
+    "correctOptionIndex": 0,
+    "en": {"text": "Who became prime minister of the United Kingdom in July?", "options": ["Andy Burnham", "Boris Johnson", "Nigel Farage", "Rishi Sunak"]},
+    "no": {"text": "Hvem ble statsminister i Storbritannia i juli?", "options": ["Andy Burnham", "Boris Johnson", "Nigel Farage", "Rishi Sunak"]},
+    "fact": {"en": "He had been mayor of Greater Manchester, and is the UK's seventh prime minister in about ten years.", "no": "Han hadde vært borgermester i Stor-Manchester, og er britenes sjuende statsminister på rundt ti år."}
+  },
+  {
+    "category": "World 2026",
+    "points": 200,
+    "correctOptionIndex": 1,
+    "en": {"text": "Who lost the election in Hungary after 16 years in power?", "options": ["Robert Fico", "Viktor Orbán", "Aleksandar Vučić", "Donald Tusk"]},
+    "no": {"text": "Hvem tapte valget i Ungarn etter 16 år ved makten?", "options": ["Robert Fico", "Viktor Orbán", "Aleksandar Vučić", "Donald Tusk"]},
+    "fact": {"en": "The winner was Péter Magyar. His last name means 'Hungarian' in Hungarian.", "no": "Vinneren var Péter Magyar. Etternavnet hans betyr «ungarsk» på ungarsk."}
+  },
+  {
+    "category": "World 2026",
+    "points": 200,
+    "correctOptionIndex": 1,
+    "en": {"text": "Which church in Barcelona had its tallest tower blessed by the Pope in June?", "options": ["Notre-Dame", "Sagrada Família", "Santiago de Compostela", "St. Peter's Basilica"]},
+    "no": {"text": "Hvilken kirke i Barcelona fikk det høyeste tårnet sitt velsignet av paven i juni?", "options": ["Notre-Dame", "Sagrada Família", "Santiago de Compostela", "Peterskirken"]},
+    "fact": {"en": "It happened exactly 100 years after the death of the architect, Antoni Gaudí.", "no": "Det skjedde nøyaktig 100 år etter at arkitekten Antoni Gaudí døde."}
+  },
+  {
+    "category": "World 2026",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "Sarah Mullally became the first woman ever to have which job?", "options": ["Head of Scotland Yard", "Archbishop of Canterbury", "Governor of the Bank of England", "Director of the British Museum"]},
+    "no": {"text": "Sarah Mullally ble den første kvinnen noensinne i hvilken jobb?", "options": ["Sjef for Scotland Yard", "Erkebiskop av Canterbury", "Sjef for Bank of England", "Direktør for British Museum"]},
+    "fact": {"en": "Before she became a priest she was a cancer nurse, and later the chief nurse of England.", "no": "Før hun ble prest, var hun kreftsykepleier, og senere sjefsykepleier for hele England."}
+  },
+  {
+    "category": "World 2026",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which country voted no to restarting talks about joining the EU in August?", "options": ["Georgia", "Switzerland", "Liechtenstein", "Iceland"]},
+    "no": {"text": "Hvilket land stemte nei til å starte nye samtaler om EU-medlemskap i august?", "options": ["Georgia", "Sveits", "Liechtenstein", "Island"]},
+    "fact": {"en": "It was close: about 53 percent voted no and 47 percent voted yes.", "no": "Det var jevnt: Rundt 53 prosent stemte nei og 47 prosent ja."}
+  },
+  {
+    "category": "World 2026",
+    "points": 400,
+    "correctOptionIndex": 1,
+    "en": {"text": "Who won the Nobel Peace Prize in 2026?", "options": ["António Guterres", "Navi Pillay", "Angela Merkel", "Greta Thunberg"]},
+    "no": {"text": "Hvem fikk Nobels fredspris i 2026?", "options": ["António Guterres", "Navi Pillay", "Angela Merkel", "Greta Thunberg"]},
+    "fact": {"en": "She is a judge and the first woman from South Africa to win the prize.", "no": "Hun er dommer og den første kvinnen fra Sør-Afrika som har fått prisen."}
+  },
+  {
+    "category": "World 2026",
+    "points": 400,
+    "correctOptionIndex": 0,
+    "en": {"text": "What did the UN encourage everyone to replace in September?", "options": ["The usual world map", "The metric system", "The seven-day week", "The time zones"]},
+    "no": {"text": "Hva oppfordret FN alle til å bytte ut i september?", "options": ["Det vanlige verdenskartet", "Det metriske systemet", "Sjudagersuka", "Tidssonene"]},
+    "fact": {"en": "On the usual map Greenland looks about as big as Africa. Africa is really about 14 times bigger.", "no": "På det vanlige kartet ser Grønland omtrent like stort ut som Afrika. Egentlig er Afrika rundt 14 ganger større."}
+  },
+  {
+    "category": "World 2026",
+    "points": 500,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which island country changed its name to Naoero?", "options": ["Tuvalu", "Kiribati", "Nauru", "Palau"]},
+    "no": {"text": "Hvilken øystat byttet navn til Naoero?", "options": ["Tuvalu", "Kiribati", "Nauru", "Palau"]},
+    "fact": {"en": "It is the third-smallest country in the world. Only Vatican City and Monaco are smaller.", "no": "Det er verdens tredje minste land. Bare Vatikanstaten og Monaco er mindre."}
+  },
+  {
+    "category": "World 2026",
+    "points": 500,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which African country got a new capital in January?", "options": ["Equatorial Guinea", "Kenya", "Ghana", "Gabon"]},
+    "no": {"text": "Hvilket afrikansk land fikk ny hovedstad i januar?", "options": ["Ekvatorial-Guinea", "Kenya", "Ghana", "Gabon"]},
+    "fact": {"en": "The old capital is on an island. The new one is on the mainland and called Ciudad de la Paz, 'City of Peace'.", "no": "Den gamle hovedstaden ligger på en øy. Den nye ligger på fastlandet og heter Ciudad de la Paz, «Fredens by»."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 100,
+    "correctOptionIndex": 2,
+    "en": {"text": "What is the name of Norway's new king?", "options": ["Olav VI", "Haakon VII", "Haakon VIII", "Harald VI"]},
+    "no": {"text": "Hva heter Norges nye konge?", "options": ["Olav VI", "Haakon VII", "Haakon VIII", "Harald VI"]},
+    "fact": {"en": "He became king on August 28, when King Harald died. Ingrid Alexandra is now crown princess.", "no": "Han ble konge 28. august, da kong Harald døde. Ingrid Alexandra er nå kronprinsesse."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 100,
+    "correctOptionIndex": 3,
+    "en": {"text": "What was Norway's word of the year?", "options": ["Kjipflasjon (Cheap-flation)", "Dieselbrøl (Diesel roar)", "Boktober (Book-tober)", "Ro! (Row!)"]},
+    "no": {"text": "Hva ble årets ord i Norge?", "options": ["Kjipflasjon", "Dieselbrøl", "Boktober", "Ro!"]},
+    "fact": {"en": "Football fans shouted it during the World Cup while they pretended to row a Viking ship.", "no": "Fotballfans ropte det under VM mens de lot som om de rodde et vikingskip."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 200,
+    "correctOptionIndex": 2,
+    "en": {"text": "Who won the dance show 'Skal vi danse' in December?", "options": ["Øyunn Krogh", "Alessandra Mele", "Victoria Nadine", "Astrid S"]},
+    "no": {"text": "Hvem vant «Skal vi danse» i desember?", "options": ["Øyunn Krogh", "Alessandra Mele", "Victoria Nadine", "Astrid S"]},
+    "fact": {"en": "The singer won together with the dancer Antonio Careri.", "no": "Artisten vant sammen med danseren Antonio Careri."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 200,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which song was the first from Norway to pass 3 billion plays on Spotify?", "options": ["Fairytale", "The Fox", "Firestone", "Take On Me"]},
+    "no": {"text": "Hvilken sang ble den første norske med over 3 milliarder avspillinger på Spotify?", "options": ["Fairytale", "The Fox", "Firestone", "Take On Me"]},
+    "fact": {"en": "A-ha first released it in 1984, but it became a hit with a new version the year after.", "no": "A-ha ga den ut første gang i 1984, men den ble en hit med en ny versjon året etter."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which Norwegian mountain road opened in April for the first time ever?", "options": ["Trollstigen", "Sognefjellsveien", "Valdresflye", "Aurlandsfjellet"]},
+    "no": {"text": "Hvilken norsk fjellvei åpnet i april for aller første gang?", "options": ["Trollstigen", "Sognefjellsveien", "Valdresflye", "Aurlandsfjellet"]},
+    "fact": {"en": "The road has 11 hairpin bends. It is normally closed by snow until some time in May.", "no": "Veien har 11 hårnålssvinger. Vanligvis er den stengt av snø til et stykke ut i mai."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 300,
+    "correctOptionIndex": 0,
+    "en": {"text": "What did two people with metal detectors find in a field near Rena?", "options": ["A huge Viking coin treasure", "A Viking ship", "A king's crown", "A meteorite"]},
+    "no": {"text": "Hva fant to personer med metalldetektor på et jorde ved Rena?", "options": ["En enorm myntskatt fra vikingtiden", "Et vikingskip", "En kongekrone", "En meteoritt"]},
+    "fact": {"en": "Almost 5,000 silver coins had been counted by the summer. They were hidden around the year 1047.", "no": "Nesten 5000 sølvmynter var talt opp til sommeren. De ble gjemt rundt år 1047."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 400,
+    "correctOptionIndex": 1,
+    "en": {"text": "Which song won Melodi Grand Prix and went to Eurovision for Norway?", "options": ["Into the Wild", "Ya Ya Ya", "Lighter", "Ulveham"]},
+    "no": {"text": "Hvilken sang vant Melodi Grand Prix og representerte Norge i Eurovision?", "options": ["Into the Wild", "Ya Ya Ya", "Lighter", "Ulveham"]},
+    "fact": {"en": "Jonas Lovv sang it. He won both the jury vote and the viewers' vote in the final in Lillehammer.", "no": "Jonas Lovv sang den. Han vant både juryens og seernes stemmer i finalen på Lillehammer."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 400,
+    "correctOptionIndex": 0,
+    "en": {"text": "Who won the Riverton Prize for the crime novel 'Minnesota'?", "options": ["Jo Nesbø", "Jørn Lier Horst", "Unni Lindell", "Karin Fossum"]},
+    "no": {"text": "Hvem vant Rivertonprisen for krimboka «Minnesota»?", "options": ["Jo Nesbø", "Jørn Lier Horst", "Unni Lindell", "Karin Fossum"]},
+    "fact": {"en": "He also won the prize in 1997, for 'The Bat', his first book about Harry Hole.", "no": "Han fikk prisen også i 1997, for «Flaggermusmannen», den første boka om Harry Hole."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 500,
+    "correctOptionIndex": 1,
+    "en": {"text": "How many of the new cars in Norway in October were electric?", "options": ["About 66 percent", "Almost 99 percent", "About 77 percent", "About 88 percent"]},
+    "no": {"text": "Hvor mange av de nye bilene i Norge i oktober var elektriske?", "options": ["Rundt 66 prosent", "Nesten 99 prosent", "Rundt 77 prosent", "Rundt 88 prosent"]},
+    "fact": {"en": "Out of 15,725 new cars, only 189 were not electric.", "no": "Av 15 725 nye biler var det bare 189 som ikke var elektriske."}
+  },
+  {
+    "category": "Norway 2026",
+    "points": 500,
+    "correctOptionIndex": 1,
+    "en": {"text": "From where in Norway did a rocket fly into orbit in September?", "options": ["Træna", "Andøya", "Svalbard", "Vardø"]},
+    "no": {"text": "Hvor i Norge ble en rakett skutt opp i bane rundt jorda fra i september?", "options": ["Træna", "Andøya", "Svalbard", "Vardø"]},
+    "fact": {"en": "The rocket was called Spectrum. It was the first orbital launch from mainland Europe outside Russia.", "no": "Raketten het Spectrum. Det var første gang en rakett nådde bane fra det europeiske fastlandet utenom Russland."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 100,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which two Italian cities hosted the Winter Olympics together?", "options": ["Rome and Cortina", "Turin and Bologna", "Milan and Cortina", "Milan and Turin"]},
+    "no": {"text": "Hvilke to italienske byer arrangerte vinter-OL sammen?", "options": ["Roma og Cortina", "Torino og Bologna", "Milano og Cortina", "Milano og Torino"]},
+    "fact": {"en": "It was the first time two cities officially shared the Olympics.", "no": "Det var første gang to byer offisielt delte på OL."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 100,
+    "correctOptionIndex": 2,
+    "en": {"text": "How many gold medals did Johannes Høsflot Klæbo win?", "options": ["Three", "Four", "Six", "Five"]},
+    "no": {"text": "Hvor mange gullmedaljer vant Johannes Høsflot Klæbo?", "options": ["Tre", "Fire", "Seks", "Fem"]},
+    "fact": {"en": "He won every event he entered. He now has 11 Olympic golds, and only Michael Phelps has more.", "no": "Han vant alt han stilte opp i. Han har nå 11 OL-gull, og bare Michael Phelps har flere."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 200,
+    "correctOptionIndex": 0,
+    "en": {"text": "What ran onto the cross-country course during a race?", "options": ["A dog", "A fox", "A reindeer", "A hare"]},
+    "no": {"text": "Hva løp inn i langrennsløypa midt under konkurransen?", "options": ["En hund", "En rev", "Et reinsdyr", "En hare"]},
+    "fact": {"en": "It was a wolfdog called Nazgul. He followed the skiers all the way to the finish line.", "no": "Det var en ulvehund som heter Nazgul. Han fulgte løperne helt til mål."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 200,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which country won the most medals?", "options": ["Norway", "Germany", "United States", "Italy"]},
+    "no": {"text": "Hvilket land vant flest medaljer?", "options": ["Norge", "Tyskland", "USA", "Italia"]},
+    "fact": {"en": "Norway won 41 medals, and 18 were gold. Both are records for a single Winter Olympics.", "no": "Norge vant 41 medaljer, og 18 av dem var gull. Begge deler er rekord for ett vinter-OL."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which sport was in the Winter Olympics for the first time?", "options": ["Ice climbing", "Dog sledding", "Snow volleyball", "Ski mountaineering"]},
+    "no": {"text": "Hvilken sport var med i vinter-OL for første gang?", "options": ["Isklatring", "Hundekjøring", "Snøvolleyball", "Randonee"]},
+    "fact": {"en": "In ski mountaineering you race up the mountain on skis before you ski back down.", "no": "I randonee går man om kapp opp fjellet på ski før man kjører ned igjen."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "The mascots were called Tina and Milo. What kind of animals were they?", "options": ["Squirrels", "Marmots", "Stoats", "Foxes"]},
+    "no": {"text": "Maskotene het Tina og Milo. Hva slags dyr var de?", "options": ["Ekorn", "Murmeldyr", "Røyskatter", "Rever"]},
+    "fact": {"en": "Milo was born without one paw and has learned to walk with the help of his tail.", "no": "Milo ble født uten den ene labben og har lært seg å gå ved hjelp av halen."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 400,
+    "correctOptionIndex": 1,
+    "en": {"text": "Lucas Pinheiro Braathen won gold in giant slalom. For which country?", "options": ["Argentina", "Brazil", "Norway", "Portugal"]},
+    "no": {"text": "Lucas Pinheiro Braathen vant gull i storslalåm. For hvilket land?", "options": ["Argentina", "Brasil", "Norge", "Portugal"]},
+    "fact": {"en": "He used to ski for Norway. It was the first Winter Olympic medal ever for a South American country.", "no": "Han kjørte for Norge før. Det var den første medaljen i vinter-OL noensinne til et land i Sør-Amerika."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 400,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which American star sang at the opening ceremony?", "options": ["Lady Gaga", "Billie Eilish", "Beyoncé", "Mariah Carey"]},
+    "no": {"text": "Hvilken amerikansk stjerne sang på åpningsseremonien?", "options": ["Lady Gaga", "Billie Eilish", "Beyoncé", "Mariah Carey"]},
+    "fact": {"en": "The Italian singers Andrea Bocelli and Laura Pausini performed too.", "no": "De italienske sangerne Andrea Bocelli og Laura Pausini opptrådte også."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 500,
+    "correctOptionIndex": 3,
+    "en": {"text": "The closing ceremony was held in an ancient Roman arena. In which city?", "options": ["Naples", "Rome", "Pompeii", "Verona"]},
+    "no": {"text": "Avslutningsseremonien ble holdt i en arena fra romertiden. I hvilken by?", "options": ["Napoli", "Roma", "Pompeii", "Verona"]},
+    "fact": {"en": "The arena is almost 2,000 years old and is still used for opera in the summer.", "no": "Arenaen er nesten 2000 år gammel og brukes fortsatt til opera om sommeren."}
+  },
+  {
+    "category": "Winter Olympics 2026",
+    "points": 500,
+    "correctOptionIndex": 0,
+    "en": {"text": "Klæbo broke a record from 1980 for most golds in one Winter Olympics. Who had it?", "options": ["Eric Heiden", "Ingemar Stenmark", "Ole Einar Bjørndalen", "Bjørn Dæhlie"]},
+    "no": {"text": "Klæbo slo en rekord fra 1980 for flest gull i ett vinter-OL. Hvem hadde den?", "options": ["Eric Heiden", "Ingemar Stenmark", "Ole Einar Bjørndalen", "Bjørn Dæhlie"]},
+    "fact": {"en": "The American won every men's speed skating race in Lake Placid.", "no": "Amerikaneren vant alle skøyteløpene for menn i Lake Placid."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 100,
+    "correctOptionIndex": 0,
+    "en": {"text": "Who won the World Cup?", "options": ["Spain", "Germany", "Argentina", "France"]},
+    "no": {"text": "Hvem vant fotball-VM?", "options": ["Spania", "Tyskland", "Argentina", "Frankrike"]},
+    "fact": {"en": "They beat Argentina 1-0 in the final. Ferran Torres scored in extra time.", "no": "De slo Argentina 1–0 i finalen. Ferran Torres scoret i ekstraomgangene."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 100,
+    "correctOptionIndex": 1,
+    "en": {"text": "Which three countries hosted the World Cup?", "options": ["USA, Brazil and Mexico", "USA, Canada and Mexico", "Canada, Cuba and Mexico", "Spain, Portugal and Morocco"]},
+    "no": {"text": "Hvilke tre land arrangerte VM?", "options": ["USA, Brasil og Mexico", "USA, Canada og Mexico", "Canada, Cuba og Mexico", "Spania, Portugal og Marokko"]},
+    "fact": {"en": "It was the first World Cup with three hosts. Mexico is the first country to host it three times.", "no": "Det var det første VM med tre vertsland. Mexico er det første landet som har vært vert tre ganger."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 200,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which big football nation did Norway knock out?", "options": ["Netherlands", "Italy", "Brazil", "Germany"]},
+    "no": {"text": "Hvilken stor fotballnasjon slo Norge ut?", "options": ["Nederland", "Italia", "Brasil", "Tyskland"]},
+    "fact": {"en": "Norway won 2-1 and Erling Haaland scored both goals.", "no": "Norge vant 2–1, og Erling Haaland scoret begge målene."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 200,
+    "correctOptionIndex": 2,
+    "en": {"text": "How many teams played in the World Cup?", "options": ["32", "40", "48", "64"]},
+    "no": {"text": "Hvor mange lag var med i VM?", "options": ["32", "40", "48", "64"]},
+    "fact": {"en": "There used to be 32. With the extra teams there were 104 matches.", "no": "Før var det 32. Med de ekstra lagene ble det 104 kamper."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Who knocked Norway out in the quarter-final?", "options": ["Belgium", "Morocco", "Portugal", "England"]},
+    "no": {"text": "Hvem slo ut Norge i kvartfinalen?", "options": ["Belgia", "Marokko", "Portugal", "England"]},
+    "fact": {"en": "It ended 2-1 after extra time. Jude Bellingham scored both goals against Norway.", "no": "Det endte 2–1 etter ekstraomganger. Jude Bellingham scoret begge målene mot Norge."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "What did the World Cup final have for the first time?", "options": ["Three referees", "A roof over the pitch", "Four halves", "A halftime show"]},
+    "no": {"text": "Hva hadde VM-finalen for første gang?", "options": ["Tre dommere", "Tak over banen", "Fire omganger", "Et pauseshow"]},
+    "fact": {"en": "Madonna, Shakira and BTS were among the stars, and even the Muppets joined in.", "no": "Madonna, Shakira og BTS var blant stjernene, og til og med Muppets var med."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 400,
+    "correctOptionIndex": 2,
+    "en": {"text": "Who scored the most goals in the World Cup?", "options": ["Harry Kane", "Lionel Messi", "Kylian Mbappé", "Erling Haaland"]},
+    "no": {"text": "Hvem scoret flest mål i VM?", "options": ["Harry Kane", "Lionel Messi", "Kylian Mbappé", "Erling Haaland"]},
+    "fact": {"en": "He scored 10, and has now scored more World Cup goals than anyone else in history.", "no": "Han scoret 10, og har nå flere VM-mål enn noen annen i historien."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 400,
+    "correctOptionIndex": 2,
+    "en": {"text": "The three mascots were a moose, a jaguar and...?", "options": ["A beaver", "A wolf", "A bald eagle", "A grizzly bear"]},
+    "no": {"text": "De tre maskotene var en elg, en jaguar og...?", "options": ["En bever", "En ulv", "En hvithodehavørn", "En grizzlybjørn"]},
+    "fact": {"en": "They were called Maple, Zayu and Clutch, one for each host country.", "no": "De het Maple, Zayu og Clutch, én for hvert vertsland."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 500,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which of these countries played in the World Cup for the first time?", "options": ["New Zealand", "Panama", "Haiti", "Cape Verde"]},
+    "no": {"text": "Hvilket av disse landene var med i VM for første gang?", "options": ["New Zealand", "Panama", "Haiti", "Kapp Verde"]},
+    "fact": {"en": "The small island country even took Argentina to extra time in the knockout rounds.", "no": "Den lille øystaten tvang til og med Argentina til ekstraomganger i utslagsrundene."}
+  },
+  {
+    "category": "World Cup 2026",
+    "points": 500,
+    "correctOptionIndex": 1,
+    "en": {"text": "When had Norway's men last played in a World Cup before this one?", "options": ["1994", "1998", "2002", "2006"]},
+    "no": {"text": "Når var Norges herrer sist med i VM før dette?", "options": ["1994", "1998", "2002", "2006"]},
+    "fact": {"en": "Norway had only been there three times before: in 1938, 1994 and 1998.", "no": "Norge hadde bare vært med tre ganger før: i 1938, 1994 og 1998."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 100,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which Norwegian film won an Oscar?", "options": ["Kon-Tiki", "The Worst Person in the World", "Troll", "Sentimental Value"]},
+    "no": {"text": "Hvilken norsk film vant Oscar?", "options": ["Kon-Tiki", "Verdens verste menneske", "Troll", "Affeksjonsverdi"]},
+    "fact": {"en": "It was the first Norwegian film to win the Oscar for best international film.", "no": "Den var den første norske filmen som vant Oscar for beste internasjonale film."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 100,
+    "correctOptionIndex": 0,
+    "en": {"text": "Which long-awaited video game came out in November?", "options": ["Grand Theft Auto VI", "Minecraft 2", "Red Dead Redemption 3", "Half-Life 3"]},
+    "no": {"text": "Hvilket etterlengtet videospill kom ut i november?", "options": ["Grand Theft Auto VI", "Minecraft 2", "Red Dead Redemption 3", "Half-Life 3"]},
+    "fact": {"en": "It sold for 3.79 billion dollars on the first day. Fans had waited 13 years since the last one.", "no": "Det solgte for 3,79 milliarder dollar den første dagen. Fansen hadde ventet i 13 år siden forrige spill."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 200,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which country won the Eurovision Song Contest?", "options": ["Sweden", "Finland", "Greece", "Bulgaria"]},
+    "no": {"text": "Hvilket land vant Eurovision Song Contest?", "options": ["Sverige", "Finland", "Hellas", "Bulgaria"]},
+    "fact": {"en": "Dara won with the song 'Bangaranga'. It was the country's first win ever.", "no": "Dara vant med sangen «Bangaranga». Det var landets første seier noensinne."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 200,
+    "correctOptionIndex": 0,
+    "en": {"text": "Who was the star of the Super Bowl halftime show?", "options": ["Bad Bunny", "Kendrick Lamar", "Taylor Swift", "Rihanna"]},
+    "no": {"text": "Hvem var stjernen i pauseshowet på Super Bowl?", "options": ["Bad Bunny", "Kendrick Lamar", "Taylor Swift", "Rihanna"]},
+    "fact": {"en": "He sang almost everything in Spanish, and a couple got married for real during the show.", "no": "Han sang nesten alt på spansk, og et par giftet seg på ordentlig under showet."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "Which animated film won two Oscars?", "options": ["Zootopia 2", "KPop Demon Hunters", "Elio", "Moana 2"]},
+    "no": {"text": "Hvilken animasjonsfilm vant to Oscar-priser?", "options": ["Zootopia 2", "KPop Demon Hunters", "Elio", "Vaiana 2"]},
+    "fact": {"en": "Its song 'Golden' was the first K-pop song to win an Oscar.", "no": "Sangen «Golden» fra filmen ble den første K-pop-låten som vant en Oscar."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 300,
+    "correctOptionIndex": 3,
+    "en": {"text": "Which 2026 film made the most money in the world?", "options": ["Toy Story 5", "The Super Mario Galaxy Movie", "The Odyssey", "Spider-Man: Brand New Day"]},
+    "no": {"text": "Hvilken film fra 2026 tjente mest penger i verden?", "options": ["Toy Story 5", "The Super Mario Galaxy Movie", "The Odyssey", "Spider-Man: Brand New Day"]},
+    "fact": {"en": "It had made more than 2.5 billion dollars by December.", "no": "Den hadde spilt inn over 2,5 milliarder dollar innen desember."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 400,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which film won the Oscar for Best Picture?", "options": ["Sinners", "Frankenstein", "One Battle After Another", "Hamnet"]},
+    "no": {"text": "Hvilken film vant Oscar for beste film?", "options": ["Sinners", "Frankenstein", "One Battle After Another", "Hamnet"]},
+    "fact": {"en": "It won six Oscars, including best director for Paul Thomas Anderson.", "no": "Den vant seks Oscar-priser, blant annet for beste regi til Paul Thomas Anderson."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 400,
+    "correctOptionIndex": 2,
+    "en": {"text": "Djo had the most played song on Spotify. Which TV series is he famous for acting in?", "options": ["The Bear", "Wednesday", "Stranger Things", "Euphoria"]},
+    "no": {"text": "Djo hadde den mest spilte sangen på Spotify. Hvilken TV-serie er han kjent som skuespiller fra?", "options": ["The Bear", "Wednesday", "Stranger Things", "Euphoria"]},
+    "fact": {"en": "His real name is Joe Keery and he plays Steve. The song is called 'End of Beginning'.", "no": "Han heter egentlig Joe Keery og spiller Steve. Sangen heter «End of Beginning»."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 500,
+    "correctOptionIndex": 0,
+    "en": {"text": "Renate Reinsve stars in the film that won the Cannes Film Festival. What is it called?", "options": ["Fjord", "Minotaur", "Armand", "The Dreamed Adventure"]},
+    "no": {"text": "Renate Reinsve spiller i filmen som vant filmfestivalen i Cannes. Hva heter den?", "options": ["Fjord", "Minotaur", "Armand", "The Dreamed Adventure"]},
+    "fact": {"en": "It is about a couple who move to a small Norwegian village. The director is from Romania.", "no": "Den handler om et par som flytter til ei lita norsk bygd. Regissøren er fra Romania."}
+  },
+  {
+    "category": "Movies, Music & Games 2026",
+    "points": 500,
+    "correctOptionIndex": 2,
+    "en": {"text": "Which film director has now won an Emmy, a Grammy, an Oscar and a Tony?", "options": ["Quentin Tarantino", "Martin Scorsese", "Steven Spielberg", "Christopher Nolan"]},
+    "no": {"text": "Hvilken filmregissør har nå vunnet både Emmy, Grammy, Oscar og Tony?", "options": ["Quentin Tarantino", "Martin Scorsese", "Steven Spielberg", "Christopher Nolan"]},
+    "fact": {"en": "The Grammy was the last one he needed. He got it for a film about the composer John Williams.", "no": "Grammyen var den siste han manglet. Han fikk den for en film om komponisten John Williams."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 100,
+    "correctOptionIndex": 3,
+    "en": {"text": "Where did the four astronauts on Artemis II travel in April?", "options": ["To Mars", "To the space station", "Around the Sun", "Around the Moon"]},
+    "no": {"text": "Hvor reiste de fire astronautene på Artemis II i april?", "options": ["Til Mars", "Til romstasjonen", "Rundt sola", "Rundt månen"]},
+    "fact": {"en": "They got 406,771 km away from Earth, farther than any humans before them.", "no": "De kom 406 771 km fra jorda, lenger enn noen mennesker før dem."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 100,
+    "correctOptionIndex": 3,
+    "en": {"text": "What could people in Spain see in the sky on August 12?", "options": ["An exploding star", "Two moons", "A giant comet", "A total solar eclipse"]},
+    "no": {"text": "Hva kunne folk i Spania se på himmelen 12. august?", "options": ["En stjerne som eksploderte", "To måner", "En gigantisk komet", "En total solformørkelse"]},
+    "fact": {"en": "It was the first one on the European mainland since 1999.", "no": "Det var den første på det europeiske fastlandet siden 1999."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 200,
+    "correctOptionIndex": 2,
+    "en": {"text": "What did experts vote to get rid of in October?", "options": ["Time zones", "Leap years", "Leap seconds", "Summer time"]},
+    "no": {"text": "Hva stemte eksperter for å kvitte seg med i oktober?", "options": ["Tidssoner", "Skuddår", "Skuddsekunder", "Sommertid"]},
+    "fact": {"en": "An extra second has been added to our clocks 27 times since 1972, most recently in 2016.", "no": "Klokkene våre har fått et ekstra sekund 27 ganger siden 1972, sist i 2016."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 200,
+    "correctOptionIndex": 2,
+    "en": {"text": "What kind of animal was discovered as a new species in Bolivia?", "options": ["A llama", "A wolf", "A wild cat", "A bear"]},
+    "no": {"text": "Hva slags dyr ble oppdaget som en ny art i Bolivia?", "options": ["En lama", "En ulv", "En villkatt", "En bjørn"]},
+    "fact": {"en": "It is called Leopardus tilcayo, and is the first new living cat species in about 100 years.", "no": "Den heter Leopardus tilcayo, og er den første nye nålevende kattearten på rundt 100 år."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 300,
+    "correctOptionIndex": 2,
+    "en": {"text": "How did SpaceX catch a Starship that came back from space in November?", "options": ["In a giant net", "On a ship at sea", "With big arms on a tower", "With two helicopters"]},
+    "no": {"text": "Hvordan fanget SpaceX et Starship som kom tilbake fra verdensrommet i november?", "options": ["I et gigantisk nett", "På et skip til havs", "Med store armer på et tårn", "Med to helikoptre"]},
+    "fact": {"en": "The arms are nicknamed 'chopsticks'. It was the first time a rocket's upper stage was caught back at its launch site.", "no": "Armene kalles «spisepinnene». Aldri før var det øverste trinnet av en rakett fanget der den ble skutt opp."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 300,
+    "correctOptionIndex": 1,
+    "en": {"text": "How long does it now take a radio signal to reach the space probe Voyager 1?", "options": ["A whole month", "A whole day", "About a second", "About an hour"]},
+    "no": {"text": "Hvor lang tid bruker et radiosignal nå på å nå romsonden Voyager 1?", "options": ["En hel måned", "Et helt døgn", "Rundt et sekund", "Rundt en time"]},
+    "fact": {"en": "It was launched in 1977, and nothing else made by humans has ever been as far away.", "no": "Den ble skutt opp i 1977, og ingenting annet mennesker har laget, har vært så langt unna."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 400,
+    "correctOptionIndex": 1,
+    "en": {"text": "The Nobel Prize in Medicine went to a way of switching brain cells on and off. With what?", "options": ["Magnets", "Light", "Sound", "Cold"]},
+    "no": {"text": "Nobelprisen i medisin gikk til en metode for å skru hjerneceller av og på. Med hva?", "options": ["Magneter", "Lys", "Lyd", "Kulde"]},
+    "fact": {"en": "The method is called optogenetics. It uses a protein that was first found in a tiny alga.", "no": "Metoden kalles optogenetikk. Den bruker et protein som først ble funnet i en bitteliten alge."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 400,
+    "correctOptionIndex": 0,
+    "en": {"text": "A new space telescope is named after Nancy Grace Roman. Who was she?", "options": ["NASA's first chief of astronomy", "The first woman on the Moon", "The first woman in space", "The person who found Pluto"]},
+    "no": {"text": "Et nytt romteleskop er oppkalt etter Nancy Grace Roman. Hvem var hun?", "options": ["NASAs første sjef for astronomi", "Den første kvinnen på månen", "Den første kvinnen i rommet", "Personen som fant Pluto"]},
+    "fact": {"en": "The telescope can see an area about 100 times bigger than Hubble can in one picture.", "no": "Teleskopet får med et område som er rundt 100 ganger større enn det Hubble får med på ett bilde."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 500,
+    "correctOptionIndex": 0,
+    "en": {"text": "What did the crew of Artemis II call their spacecraft?", "options": ["Integrity", "Freedom", "Discovery", "Endeavour"]},
+    "no": {"text": "Hva kalte mannskapet på Artemis II romskipet sitt?", "options": ["Integrity", "Freedom", "Discovery", "Endeavour"]},
+    "fact": {"en": "On board were Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen, who is from Canada.", "no": "Om bord var Reid Wiseman, Victor Glover, Christina Koch og Jeremy Hansen, som er fra Canada."}
+  },
+  {
+    "category": "Science & Space 2026",
+    "points": 500,
+    "correctOptionIndex": 3,
+    "en": {"text": "The Nobel Prize in Physics went to work with a giant detector. Where is it buried?", "options": ["In the Sahara", "Under Tokyo", "Under the Alps", "In the ice at the South Pole"]},
+    "no": {"text": "Nobelprisen i fysikk gikk til arbeid med en enorm detektor. Hvor er den gravd ned?", "options": ["I Sahara", "Under Tokyo", "Under Alpene", "I isen på Sydpolen"]},
+    "fact": {"en": "It is called IceCube and looks for neutrinos, tiny particles that fly right through almost everything.", "no": "Den heter IceCube og leter etter nøytrinoer, bittesmå partikler som flyr rett gjennom nesten alt."}
+  }
+]

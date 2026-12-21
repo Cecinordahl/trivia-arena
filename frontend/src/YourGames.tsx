@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ApiError, checkJoin, type JoinInfo } from './api'
+import { BOARDS } from './boards'
 import { useI18n } from './i18n'
 import { forgetGame, savedGames, type SavedGame } from './savedGames'
 
@@ -42,7 +43,7 @@ function YourGames({ disabled, onEnter }: { disabled: boolean; onEnter: (game: S
           <li key={`${game.code} ${game.nickname}`}>
             <div className="your-game">
               <span>
-                {game.board === 'CHRISTMAS' && <span aria-hidden>🎄 </span>}
+                {game.board !== 'CLASSIC' && <span aria-hidden>{BOARDS[game.board].icon} </span>}
                 {game.gameName} {game.isHost && <span className="chip host">{t.host}</span>}
               </span>
               <span className="your-game-details">

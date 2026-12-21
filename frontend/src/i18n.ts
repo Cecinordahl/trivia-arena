@@ -1,4 +1,6 @@
 import { createContext, useContext } from 'react'
+import type { BoardType } from './api'
+import { withoutYear } from './boards'
 
 export type Language = 'en' | 'no'
 
@@ -65,10 +67,11 @@ const en = {
   manualHint: 'You put each player on a team',
   answerTime: 'Answer time:',
   board: 'Board',
-  classicBoard: 'Classic',
-  classicBoardHint: 'General knowledge',
-  christmasBoard: 'Christmas',
-  christmasBoardHint: 'Christmas questions only',
+  boards: {
+    CLASSIC: { name: 'Classic', hint: 'General knowledge' },
+    YEAR_2026: { name: 'The year 2026', hint: 'News, sport, music and more' },
+    CHRISTMAS: { name: 'Christmas', hint: 'Christmas questions only' },
+  } satisfies Record<BoardType, { name: string; hint: string }>,
   categoryCount: (selected: number, total: number) => `Categories (${selected} of ${total})`,
   selectAll: 'Select all',
   clearAll: 'Clear all',
@@ -269,10 +272,11 @@ const no: Messages = {
   manualHint: 'Du setter hver spiller på et lag',
   answerTime: 'Svartid:',
   board: 'Brett',
-  classicBoard: 'Klassisk',
-  classicBoardHint: 'Allmennkunnskap',
-  christmasBoard: 'Jul',
-  christmasBoardHint: 'Bare julespørsmål',
+  boards: {
+    CLASSIC: { name: 'Klassisk', hint: 'Allmennkunnskap' },
+    YEAR_2026: { name: 'Året 2026', hint: 'Nyheter, sport, musikk og mer' },
+    CHRISTMAS: { name: 'Jul', hint: 'Bare julespørsmål' },
+  },
   categoryCount: (selected, total) => `Kategorier (${selected} av ${total})`,
   selectAll: 'Velg alle',
   clearAll: 'Fjern alle',
@@ -424,6 +428,12 @@ const no: Messages = {
     'The Nativity': 'Juleevangeliet',
     'True or Weird?': 'Sant eller sært?',
     'Nordic Christmas': 'Nordisk jul',
+    World: 'Verden',
+    Norway: 'Norge',
+    'Winter Olympics': 'Vinter-OL',
+    'World Cup': 'Fotball-VM',
+    'Movies, Music & Games': 'Film, musikk og spill',
+    'Science & Space': 'Forskning og romfart',
   },
 }
 
@@ -476,7 +486,7 @@ export function useI18n() {
     language,
     setLanguage,
     t,
-    categoryName: (category: string) => t.categories[category] ?? category,
+    categoryName: (category: string) => t.categories[withoutYear(category)] ?? withoutYear(category),
     /** Teams that haven't been renamed are called "Team 1" etc. by the server. */
     teamLabel: (name: string) => {
       const number = /^Team (\d+)$/.exec(name)?.[1]

@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import type { BoardType } from './api'
+import { BOARDS, BOARD_TYPES } from './boards'
 import { useI18n } from './i18n'
 import { categoryIcon } from './ui'
 
@@ -51,10 +52,11 @@ export function BoardChoice({ value, onChange }: { value: BoardType; onChange: (
       label={t.board}
       value={value}
       onChange={onChange}
-      options={[
-        { value: 'CLASSIC', label: `🎯 ${t.classicBoard}`, hint: t.classicBoardHint },
-        { value: 'CHRISTMAS', label: `🎄 ${t.christmasBoard}`, hint: t.christmasBoardHint },
-      ]}
+      options={BOARD_TYPES.map((board) => ({
+        value: board,
+        label: `${BOARDS[board].icon} ${t.boards[board].name}`,
+        hint: t.boards[board].hint,
+      }))}
     />
   )
 }

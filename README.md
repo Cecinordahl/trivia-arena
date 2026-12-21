@@ -1,6 +1,6 @@
 # Trivia Arena
 
-A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a shared board; teams join a room, buzz in on questions from a classic or Christmas board, and can steal points on missed answers.
+A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a shared board; teams join a room, buzz in on questions from a classic, Christmas or year board, and can steal points on missed answers.
 
 ## How it works
 
@@ -9,12 +9,13 @@ A Jeopardy-style, real-time multiplayer trivia game. A host runs the game from a
 - **Question round** reveals a multiple-choice question with a countdown timer.
 - **Fun facts** — when a question is over, the answer comes with a short fact. Every question has one in its `fact` field, in both languages.
 - **Scoring** — a correct answer awards the team points; a wrong or missed answer opens a steal opportunity for the other team.
-- **Boards** — the host picks the classic board or the Christmas board (11 categories of its own). A square can have several questions; one is picked at random, and "Play again" avoids the ones already played.
+- **Boards** — the host picks the classic board, the Christmas board or the year 2026 (what happened that year, for New Year's Eve). Each has its own categories. A square can have several questions; one is picked at random, and "Play again" avoids the ones already played.
+- **A new year** — add `2027.json` and `bonus-2027.json` with category names ending in the year ("World 2027"), a `YEAR_2027` in `Board.java` and `api.ts`, its icon in `boards.ts` and its name in `i18n.ts`. New kinds of categories also need an icon in `ui.tsx` and a translation.
 - **Joining** — the lobby shows a code, a QR code and a link. The link opens the join page with the code filled in.
 - **TV view** — the host's lobby has a "Show on TV" link, or choose "Show on TV" on the front page and enter the code. The TV shows the QR code, board, questions and scores without being a player, and phones become controllers while it is connected.
 - **Sounds** — made in code in `frontend/src/sounds.ts`. They play on the TV when one is connected, otherwise on each player's device, and can be muted. With the frontend dev server running, `/sounds.html` plays each one.
 - **Double points** — one hidden square per game, or two with six or more categories, is worth double to whoever picks it. A steal gives the normal points, and it is never a 500.
-- **Bonus question** — when the board is empty, everyone answers one last question at the same time. Everyone who gets it right wins 300 points, and a wrong answer costs nothing. The questions are in `bonus-classic.json` and `bonus-christmas.json`.
+- **Bonus question** — when the board is empty, everyone answers one last question at the same time. Everyone who gets it right wins 300 points, and a wrong answer costs nothing. The questions are in the `bonus-*.json` files.
 - **Host controls** — during the game the host can pause, skip a question (the answer is shown, nobody gets points), skip a turn and remove players. Removed players can come back only while joining is open.
 - **Ending** — a podium shows the winners, and the host can play again with the same players and settings.
 - **Solo** — "Play solo" on the front page goes straight to the board, with three random categories suggested. Records are kept per board and number of categories.
